@@ -649,16 +649,22 @@ void main() {
   });
 
   group('selection', () {
-    test('selectKind ignores kinds that are not enabled', () {
+    test('selectKind ignores RX/TX, which is not a Backpack kind', () {
       final c = containerWith();
-      controllerOf(c).selectKind(DeviceKind.timerBackpack);
+      controllerOf(c).selectKind(DeviceKind.rxTx);
       expect(stateOf(c).selectedKind, DeviceKind.txBackpack);
     });
 
-    test('selectKind accepts VRx Backpack', () {
-      final c = containerWith();
-      controllerOf(c).selectKind(DeviceKind.vrxBackpack);
-      expect(stateOf(c).selectedKind, DeviceKind.vrxBackpack);
+    test('selectKind accepts every Backpack kind', () {
+      for (final kind in [
+        DeviceKind.vrxBackpack,
+        DeviceKind.timerBackpack,
+        DeviceKind.aatBackpack,
+      ]) {
+        final c = containerWith();
+        controllerOf(c).selectKind(kind);
+        expect(stateOf(c).selectedKind, kind, reason: '$kind');
+      }
     });
 
     test('selectKind clears vendor and target', () async {

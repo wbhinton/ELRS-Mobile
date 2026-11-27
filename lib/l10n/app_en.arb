@@ -356,6 +356,38 @@
   "@backpackConnectStepVrx4": {
     "description": "Last step of the instructions for connecting to a VRx Backpack: return to the app and wait for it to detect the device."
   },
+  "backpackConnectStepTimer1": "Make sure your race timer with the Timer Backpack is powered on.",
+  "@backpackConnectStepTimer1": {
+    "description": "First step of the instructions for connecting to a Timer Backpack, the ExpressLRS Backpack attached to a race timer such as RotorHazard."
+  },
+  "backpackConnectStepTimer2": "In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.",
+  "@backpackConnectStepTimer2": {
+    "description": "Second step of the instructions for connecting to a Timer Backpack. 'RotorHazard' is a product name and 'Start Backpack WiFi' is a button label in its ExpressLRS plugin: keep both in English exactly as written, optionally followed by a translation in parentheses."
+  },
+  "backpackConnectStepTimer3": "On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".",
+  "@backpackConnectStepTimer3": {
+    "description": "Third step of the instructions for connecting to a Timer Backpack. The WiFi network name 'ExpressLRS Timer Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them."
+  },
+  "backpackConnectStepTimer4": "Come back to this app. The Backpack is found automatically.",
+  "@backpackConnectStepTimer4": {
+    "description": "Last step of the instructions for connecting to a Timer Backpack: return to the app and wait for it to detect the device."
+  },
+  "backpackConnectStepAat1": "Power on your antenna tracker.",
+  "@backpackConnectStepAat1": {
+    "description": "First step of the instructions for connecting to an AAT Backpack, the ExpressLRS Backpack in an automatic antenna tracker."
+  },
+  "backpackConnectStepAat2": "Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".",
+  "@backpackConnectStepAat2": {
+    "description": "Second step of the instructions for connecting to an AAT Backpack. 'Wifi mode' is text shown on the tracker's screen: keep it in English exactly as written."
+  },
+  "backpackConnectStepAat3": "On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".",
+  "@backpackConnectStepAat3": {
+    "description": "Third step of the instructions for connecting to an AAT Backpack. The WiFi network name 'ExpressLRS AAT Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them."
+  },
+  "backpackConnectStepAat4": "Come back to this app. The Backpack is found automatically.",
+  "@backpackConnectStepAat4": {
+    "description": "Last step of the instructions for connecting to an AAT Backpack: return to the app and wait for it to detect the device."
+  },
   "backpackFlashErrorUnconfirmed": "The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack's WiFi hotspot and check its firmware version on the dashboard. If it hasn't changed, flash again.",
   "@backpackFlashErrorUnconfirmed": {
     "description": "Warning shown when all Backpack firmware was sent but the Backpack disconnected without confirming success, so the result is unknown. The Backpack is a separate small WiFi chip with its own firmware. 'dashboard' is the app's home screen."

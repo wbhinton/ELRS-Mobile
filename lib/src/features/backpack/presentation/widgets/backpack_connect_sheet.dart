@@ -21,9 +21,19 @@ List<String>? backpackConnectSteps(DeviceKind kind, AppLocalizations l10n) =>
         l10n.backpackConnectStepVrx3,
         l10n.backpackConnectStepVrx4,
       ],
-      DeviceKind.rxTx ||
-      DeviceKind.timerBackpack ||
-      DeviceKind.aatBackpack => null,
+      DeviceKind.timerBackpack => [
+        l10n.backpackConnectStepTimer1,
+        l10n.backpackConnectStepTimer2,
+        l10n.backpackConnectStepTimer3,
+        l10n.backpackConnectStepTimer4,
+      ],
+      DeviceKind.aatBackpack => [
+        l10n.backpackConnectStepAat1,
+        l10n.backpackConnectStepAat2,
+        l10n.backpackConnectStepAat3,
+        l10n.backpackConnectStepAat4,
+      ],
+      DeviceKind.rxTx => null,
     };
 
 Future<void> showBackpackConnectSheet(BuildContext context, DeviceKind kind) {

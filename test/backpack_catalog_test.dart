@@ -120,8 +120,8 @@ void main() {
       expect(target(methods: const ['wifi', 'zip']).isSelectable, isFalse);
       expect(target(platform: 'stm8285').isSelectable, isFalse);
       expect(target(kind: DeviceKind.vrxBackpack).isSelectable, isTrue);
-      expect(target(kind: DeviceKind.timerBackpack).isSelectable, isFalse);
-      expect(target(kind: DeviceKind.aatBackpack).isSelectable, isFalse);
+      expect(target(kind: DeviceKind.timerBackpack).isSelectable, isTrue);
+      expect(target(kind: DeviceKind.aatBackpack).isSelectable, isTrue);
     });
   });
 

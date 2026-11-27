@@ -42,6 +42,17 @@ void main() {
     expect(steps[2], contains('expresslrs'));
   });
 
+  test('Timer and AAT steps name their hotspots and how to start WiFi', () {
+    final timer = backpackConnectSteps(DeviceKind.timerBackpack, _l10n)!;
+    expect(timer, hasLength(4));
+    expect(timer[1], contains('Start Backpack WiFi'));
+    expect(timer[2], contains('ExpressLRS Timer Backpack'));
+    final aat = backpackConnectSteps(DeviceKind.aatBackpack, _l10n)!;
+    expect(aat, hasLength(4));
+    expect(aat[1], contains('button'));
+    expect(aat[2], contains('ExpressLRS AAT Backpack'));
+  });
+
   testWidgets('the sheet shows its title and numbered steps', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

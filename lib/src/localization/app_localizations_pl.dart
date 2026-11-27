@@ -470,6 +470,37 @@ class AppLocalizationsPl extends AppLocalizations {
       'Come back to this app. The Backpack is found automatically.';
 
   @override
+  String get backpackConnectStepTimer1 =>
+      'Make sure your race timer with the Timer Backpack is powered on.';
+
+  @override
+  String get backpackConnectStepTimer2 =>
+      'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.';
+
+  @override
+  String get backpackConnectStepTimer3 =>
+      'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".';
+
+  @override
+  String get backpackConnectStepTimer4 =>
+      'Come back to this app. The Backpack is found automatically.';
+
+  @override
+  String get backpackConnectStepAat1 => 'Power on your antenna tracker.';
+
+  @override
+  String get backpackConnectStepAat2 =>
+      'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".';
+
+  @override
+  String get backpackConnectStepAat3 =>
+      'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".';
+
+  @override
+  String get backpackConnectStepAat4 =>
+      'Come back to this app. The Backpack is found automatically.';
+
+  @override
   String get backpackFlashErrorUnconfirmed =>
       'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
 

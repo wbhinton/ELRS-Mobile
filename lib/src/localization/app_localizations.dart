@@ -935,6 +935,54 @@ abstract class AppLocalizations {
   /// **'Come back to this app. The Backpack is found automatically.'**
   String get backpackConnectStepVrx4;
 
+  /// First step of the instructions for connecting to a Timer Backpack, the ExpressLRS Backpack attached to a race timer such as RotorHazard.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your race timer with the Timer Backpack is powered on.'**
+  String get backpackConnectStepTimer1;
+
+  /// Second step of the instructions for connecting to a Timer Backpack. 'RotorHazard' is a product name and 'Start Backpack WiFi' is a button label in its ExpressLRS plugin: keep both in English exactly as written, optionally followed by a translation in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.'**
+  String get backpackConnectStepTimer2;
+
+  /// Third step of the instructions for connecting to a Timer Backpack. The WiFi network name 'ExpressLRS Timer Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".'**
+  String get backpackConnectStepTimer3;
+
+  /// Last step of the instructions for connecting to a Timer Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepTimer4;
+
+  /// First step of the instructions for connecting to an AAT Backpack, the ExpressLRS Backpack in an automatic antenna tracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Power on your antenna tracker.'**
+  String get backpackConnectStepAat1;
+
+  /// Second step of the instructions for connecting to an AAT Backpack. 'Wifi mode' is text shown on the tracker's screen: keep it in English exactly as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".'**
+  String get backpackConnectStepAat2;
+
+  /// Third step of the instructions for connecting to an AAT Backpack. The WiFi network name 'ExpressLRS AAT Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".'**
+  String get backpackConnectStepAat3;
+
+  /// Last step of the instructions for connecting to an AAT Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepAat4;
+
   /// Warning shown when all Backpack firmware was sent but the Backpack disconnected without confirming success, so the result is unknown. The Backpack is a separate small WiFi chip with its own firmware. 'dashboard' is the app's home screen.
   ///
   /// In en, this message translates to:
