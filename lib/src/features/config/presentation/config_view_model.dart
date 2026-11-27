@@ -250,6 +250,16 @@ class ConfigViewModel extends _$ConfigViewModel {
         }),
       );
       if (!ref.mounted) return;
+      // mDNS may have found and identified a device while these probes were
+      // in flight. Its identity (type and target from TXT) is at least as
+      // good as what an HTTP-only probe yields, and a hostname such as
+      // elrs_rx.local can resolve to that same device, so the fallback result
+      // must not re-identify it and replace a known Backpack with an
+      // unidentified one.
+      if (_hasLiveDevice) {
+        _log.info('Ignoring fallback hit at $ip: a device is already connected.');
+        return;
+      }
       await _onDeviceFound(ip);
     } catch (_) {
       // No device found on this tick — poller will retry in 3 seconds.
