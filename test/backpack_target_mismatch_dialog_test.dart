@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:elrs_mobile/src/core/l10n_delegates.dart';
 import 'package:elrs_mobile/src/features/backpack/application/backpack_flash_guards.dart';
 import 'package:elrs_mobile/src/features/backpack/presentation/backpack_flash_controller.dart';
 import 'package:elrs_mobile/src/features/backpack/presentation/backpack_flash_form.dart';
@@ -7,7 +8,7 @@ import 'package:elrs_mobile/src/features/config/domain/runtime_config_model.dart
 import 'package:elrs_mobile/src/features/config/presentation/config_view_model.dart';
 import 'package:elrs_mobile/src/features/settings/presentation/settings_controller.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,7 +45,7 @@ void main() {
           settingsControllerProvider.overrideWith(_Settings.new),
         ],
         child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SingleChildScrollView(child: BackpackFlashForm()),

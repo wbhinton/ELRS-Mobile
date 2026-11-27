@@ -59,7 +59,7 @@ Future<void> _validateBackpackZip(String zipPath) async {
 }
 
 class FirmwareCacheService {
-  FirmwareCacheService({Directory? documentsDir}) : _documentsDir = documentsDir;
+  FirmwareCacheService({this._documentsDir});
 
   static final _log = Logger('FirmwareCacheService');
 

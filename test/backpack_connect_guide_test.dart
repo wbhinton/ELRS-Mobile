@@ -1,9 +1,10 @@
+import 'package:elrs_mobile/src/core/l10n_delegates.dart';
 import 'package:elrs_mobile/src/features/backpack/domain/backpack_target.dart';
 import 'package:elrs_mobile/src/features/backpack/presentation/widgets/backpack_connect_sheet.dart';
 import 'package:elrs_mobile/src/features/config/domain/device_identity.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:elrs_mobile/src/localization/app_localizations_en.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _l10n = AppLocalizationsEn();
@@ -36,7 +37,7 @@ void main() {
   testWidgets('the sheet shows its title and numbered steps', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(
           body: BackpackConnectSheet(kind: DeviceKind.txBackpack),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:elrs_mobile/src/core/l10n_delegates.dart';
 import 'package:elrs_mobile/src/core/storage/firmware_cache_service.dart';
 import 'package:elrs_mobile/src/features/backpack/application/backpack_flash_guards.dart';
 import 'package:elrs_mobile/src/features/backpack/domain/backpack_target.dart';
@@ -18,7 +19,7 @@ import 'package:elrs_mobile/src/features/flashing/presentation/flashing_screen.d
 import 'package:elrs_mobile/src/features/settings/presentation/settings_controller.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:elrs_mobile/src/localization/app_localizations_en.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -135,7 +136,7 @@ Future<ProviderContainer> _pump(
         ),
       ],
       child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) {

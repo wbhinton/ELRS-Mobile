@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'backpack_flash_controller.dart';
@@ -9,6 +9,7 @@ part of 'backpack_flash_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -26,23 +27,29 @@ $BackpackFlashStateCopyWith<BackpackFlashState> get copyWith => _$BackpackFlashS
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as BackpackFlashState;
   properties
     ..add(DiagnosticsProperty('type', 'BackpackFlashState'))
-    ..add(DiagnosticsProperty('selectedKind', selectedKind))..add(DiagnosticsProperty('selectedVendor', selectedVendor))..add(DiagnosticsProperty('selectedTarget', selectedTarget))..add(DiagnosticsProperty('selectedVersion', selectedVersion))..add(DiagnosticsProperty('catalog', catalog))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('progress', progress))..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('pendingCheck', pendingCheck))..add(DiagnosticsProperty('bindPhraseError', bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', wifiPasswordError))..add(DiagnosticsProperty('autosavingField', autosavingField));
+    ..add(DiagnosticsProperty('selectedKind', _this.selectedKind))..add(DiagnosticsProperty('selectedVendor', _this.selectedVendor))..add(DiagnosticsProperty('selectedTarget', _this.selectedTarget))..add(DiagnosticsProperty('selectedVersion', _this.selectedVersion))..add(DiagnosticsProperty('catalog', _this.catalog))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('progress', _this.progress))..add(DiagnosticsProperty('error', _this.error))..add(DiagnosticsProperty('pendingCheck', _this.pendingCheck))..add(DiagnosticsProperty('bindPhraseError', _this.bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', _this.wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', _this.wifiPasswordError))..add(DiagnosticsProperty('autosavingField', _this.autosavingField));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackFlashState&&(identical(other.selectedKind, selectedKind) || other.selectedKind == selectedKind)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, catalog)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.pendingCheck, pendingCheck) || other.pendingCheck == pendingCheck)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField));
+  final _this = this as BackpackFlashState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackFlashState&&(identical(other.selectedKind, _this.selectedKind) || other.selectedKind == _this.selectedKind)&&(identical(other.selectedVendor, _this.selectedVendor) || other.selectedVendor == _this.selectedVendor)&&(identical(other.selectedTarget, _this.selectedTarget) || other.selectedTarget == _this.selectedTarget)&&(identical(other.selectedVersion, _this.selectedVersion) || other.selectedVersion == _this.selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, _this.catalog)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.pendingCheck, _this.pendingCheck) || other.pendingCheck == _this.pendingCheck)&&(identical(other.bindPhraseError, _this.bindPhraseError) || other.bindPhraseError == _this.bindPhraseError)&&(identical(other.wifiSsidError, _this.wifiSsidError) || other.wifiSsidError == _this.wifiSsidError)&&(identical(other.wifiPasswordError, _this.wifiPasswordError) || other.wifiPasswordError == _this.wifiPasswordError)&&(identical(other.autosavingField, _this.autosavingField) || other.autosavingField == _this.autosavingField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,selectedKind,selectedVendor,selectedTarget,selectedVersion,const DeepCollectionEquality().hash(catalog),status,progress,error,pendingCheck,bindPhraseError,wifiSsidError,wifiPasswordError,autosavingField);
+int get hashCode {
+  final _this = this as BackpackFlashState;
+  return Object.hash(runtimeType,_this.selectedKind,_this.selectedVendor,_this.selectedTarget,_this.selectedVersion,const DeepCollectionEquality().hash(_this.catalog),_this.status,_this.progress,_this.error,_this.pendingCheck,_this.bindPhraseError,_this.wifiSsidError,_this.wifiPasswordError,_this.autosavingField);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'BackpackFlashState(selectedKind: $selectedKind, selectedVendor: $selectedVendor, selectedTarget: $selectedTarget, selectedVersion: $selectedVersion, catalog: $catalog, status: $status, progress: $progress, error: $error, pendingCheck: $pendingCheck, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError, autosavingField: $autosavingField)';
+  final _this = this as BackpackFlashState;
+  return 'BackpackFlashState(selectedKind: ${_this.selectedKind}, selectedVendor: ${_this.selectedVendor}, selectedTarget: ${_this.selectedTarget}, selectedVersion: ${_this.selectedVersion}, catalog: ${_this.catalog}, status: ${_this.status}, progress: ${_this.progress}, error: ${_this.error}, pendingCheck: ${_this.pendingCheck}, bindPhraseError: ${_this.bindPhraseError}, wifiSsidError: ${_this.wifiSsidError}, wifiPasswordError: ${_this.wifiPasswordError}, autosavingField: ${_this.autosavingField})';
 }
 
 
@@ -71,7 +78,7 @@ class _$BackpackFlashStateCopyWithImpl<$Res>
 /// Create a copy of BackpackFlashState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? selectedKind = null,Object? selectedVendor = freezed,Object? selectedTarget = freezed,Object? selectedVersion = freezed,Object? catalog = null,Object? status = null,Object? progress = null,Object? error = freezed,Object? pendingCheck = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? autosavingField = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BackpackFlashState(
 selectedKind: null == selectedKind ? _self.selectedKind : selectedKind // ignore: cast_nullable_to_non_nullable
 as DeviceKind,selectedVendor: freezed == selectedVendor ? _self.selectedVendor : selectedVendor // ignore: cast_nullable_to_non_nullable
 as String?,selectedTarget: freezed == selectedTarget ? _self.selectedTarget : selectedTarget // ignore: cast_nullable_to_non_nullable
@@ -238,7 +245,7 @@ return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_th
 
 
 class _BackpackFlashState with DiagnosticableTreeMixin implements BackpackFlashState {
-  const _BackpackFlashState({this.selectedKind = DeviceKind.txBackpack, this.selectedVendor, this.selectedTarget, this.selectedVersion, final  List<BackpackTarget> catalog = const [], this.status = BackpackFlashStatus.idle, this.progress = 0.0, this.error, this.pendingCheck, this.bindPhraseError, this.wifiSsidError, this.wifiPasswordError, this.autosavingField}): _catalog = catalog;
+  const _BackpackFlashState({this.selectedKind = DeviceKind.txBackpack, this.selectedVendor, this.selectedTarget, this.selectedVersion,  List<BackpackTarget> catalog = const [], this.status = BackpackFlashStatus.idle, this.progress = 0.0, this.error, this.pendingCheck, this.bindPhraseError, this.wifiSsidError, this.wifiPasswordError, this.autosavingField}): _catalog = catalog;
   
 
 @override@JsonKey() final  DeviceKind selectedKind;
@@ -273,23 +280,25 @@ _$BackpackFlashStateCopyWith<_BackpackFlashState> get copyWith => __$BackpackFla
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'BackpackFlashState'))
     ..add(DiagnosticsProperty('selectedKind', selectedKind))..add(DiagnosticsProperty('selectedVendor', selectedVendor))..add(DiagnosticsProperty('selectedTarget', selectedTarget))..add(DiagnosticsProperty('selectedVersion', selectedVersion))..add(DiagnosticsProperty('catalog', catalog))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('progress', progress))..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('pendingCheck', pendingCheck))..add(DiagnosticsProperty('bindPhraseError', bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', wifiPasswordError))..add(DiagnosticsProperty('autosavingField', autosavingField));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackFlashState&&(identical(other.selectedKind, selectedKind) || other.selectedKind == selectedKind)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&const DeepCollectionEquality().equals(other._catalog, _catalog)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.pendingCheck, pendingCheck) || other.pendingCheck == pendingCheck)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackFlashState&&(identical(other.selectedKind, selectedKind) || other.selectedKind == selectedKind)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, _catalog)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.pendingCheck, pendingCheck) || other.pendingCheck == pendingCheck)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,selectedKind,selectedVendor,selectedTarget,selectedVersion,const DeepCollectionEquality().hash(_catalog),status,progress,error,pendingCheck,bindPhraseError,wifiSsidError,wifiPasswordError,autosavingField);
+int get hashCode {
+    return Object.hash(runtimeType,selectedKind,selectedVendor,selectedTarget,selectedVersion,const DeepCollectionEquality().hash(_catalog),status,progress,error,pendingCheck,bindPhraseError,wifiSsidError,wifiPasswordError,autosavingField);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'BackpackFlashState(selectedKind: $selectedKind, selectedVendor: $selectedVendor, selectedTarget: $selectedTarget, selectedVersion: $selectedVersion, catalog: $catalog, status: $status, progress: $progress, error: $error, pendingCheck: $pendingCheck, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError, autosavingField: $autosavingField)';
+    return 'BackpackFlashState(selectedKind: $selectedKind, selectedVendor: $selectedVendor, selectedTarget: $selectedTarget, selectedVersion: $selectedVersion, catalog: $catalog, status: $status, progress: $progress, error: $error, pendingCheck: $pendingCheck, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError, autosavingField: $autosavingField)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'backpack_release.dart';
@@ -9,6 +9,7 @@ part of 'backpack_release.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $BackpackReleaseCopyWith<BackpackRelease> get copyWith => _$BackpackReleaseCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackRelease&&(identical(other.version, version) || other.version == version)&&(identical(other.hash, hash) || other.hash == hash));
+  final _this = this as BackpackRelease;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackRelease&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.hash, _this.hash) || other.hash == _this.hash));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,version,hash);
+int get hashCode {
+  final _this = this as BackpackRelease;
+  return Object.hash(runtimeType,_this.version,_this.hash);
+}
 
 @override
 String toString() {
-  return 'BackpackRelease(version: $version, hash: $hash)';
+  final _this = this as BackpackRelease;
+  return 'BackpackRelease(version: ${_this.version}, hash: ${_this.hash})';
 }
 
 
@@ -63,7 +69,7 @@ class _$BackpackReleaseCopyWithImpl<$Res>
 /// Create a copy of BackpackRelease
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? hash = null,}) {
-  return _then(_self.copyWith(
+  return _then(BackpackRelease(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as String,hash: null == hash ? _self.hash : hash // ignore: cast_nullable_to_non_nullable
 as String,
@@ -223,16 +229,18 @@ _$BackpackReleaseCopyWith<_BackpackRelease> get copyWith => __$BackpackReleaseCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackRelease&&(identical(other.version, version) || other.version == version)&&(identical(other.hash, hash) || other.hash == hash));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackRelease&&(identical(other.version, version) || other.version == version)&&(identical(other.hash, hash) || other.hash == hash));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,version,hash);
+int get hashCode {
+    return Object.hash(runtimeType,version,hash);
+}
 
 @override
 String toString() {
-  return 'BackpackRelease(version: $version, hash: $hash)';
+    return 'BackpackRelease(version: $version, hash: $hash)';
 }
 
 

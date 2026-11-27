@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:elrs_mobile/src/core/l10n_delegates.dart';
 import 'package:elrs_mobile/src/core/storage/firmware_cache_service.dart';
 import 'package:elrs_mobile/src/features/backpack/domain/backpack_release.dart';
 import 'package:elrs_mobile/src/features/backpack/presentation/backpack_releases_controller.dart';
@@ -9,7 +10,7 @@ import 'package:elrs_mobile/src/features/firmware_manager/presentation/firmware_
 import 'package:elrs_mobile/src/features/settings/presentation/settings_controller.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:elrs_mobile/src/localization/app_localizations_en.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' as riverpod;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -89,7 +90,7 @@ Future<({_FakeRxTx rxTx, _FakeBackpack backpack})> _pump(
         backpackReleasesControllerProvider.overrideWith(() => backpack),
       ],
       child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: FirmwareManagerScreen(initialTab: initialTab),
       ),

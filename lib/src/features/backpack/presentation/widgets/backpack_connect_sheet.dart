@@ -1,5 +1,5 @@
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../config/domain/device_identity.dart';
 import '../../../config/presentation/device_kind_text.dart';

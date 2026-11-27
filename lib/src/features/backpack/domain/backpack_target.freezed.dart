@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'backpack_target.dart';
@@ -9,6 +9,7 @@ part of 'backpack_target.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $BackpackTargetCopyWith<BackpackTarget> get copyWith => _$BackpackTargetCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackTarget&&(identical(other.vendorKey, vendorKey) || other.vendorKey == vendorKey)&&(identical(other.vendorName, vendorName) || other.vendorName == vendorName)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.targetKey, targetKey) || other.targetKey == targetKey)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.platform, platform) || other.platform == platform)&&const DeepCollectionEquality().equals(other.uploadMethods, uploadMethods));
+  final _this = this as BackpackTarget;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackTarget&&(identical(other.vendorKey, _this.vendorKey) || other.vendorKey == _this.vendorKey)&&(identical(other.vendorName, _this.vendorName) || other.vendorName == _this.vendorName)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.targetKey, _this.targetKey) || other.targetKey == _this.targetKey)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.firmware, _this.firmware) || other.firmware == _this.firmware)&&(identical(other.platform, _this.platform) || other.platform == _this.platform)&&const DeepCollectionEquality().equals(other.uploadMethods, _this.uploadMethods));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,vendorKey,vendorName,kind,targetKey,productName,firmware,platform,const DeepCollectionEquality().hash(uploadMethods));
+int get hashCode {
+  final _this = this as BackpackTarget;
+  return Object.hash(runtimeType,_this.vendorKey,_this.vendorName,_this.kind,_this.targetKey,_this.productName,_this.firmware,_this.platform,const DeepCollectionEquality().hash(_this.uploadMethods));
+}
 
 @override
 String toString() {
-  return 'BackpackTarget(vendorKey: $vendorKey, vendorName: $vendorName, kind: $kind, targetKey: $targetKey, productName: $productName, firmware: $firmware, platform: $platform, uploadMethods: $uploadMethods)';
+  final _this = this as BackpackTarget;
+  return 'BackpackTarget(vendorKey: ${_this.vendorKey}, vendorName: ${_this.vendorName}, kind: ${_this.kind}, targetKey: ${_this.targetKey}, productName: ${_this.productName}, firmware: ${_this.firmware}, platform: ${_this.platform}, uploadMethods: ${_this.uploadMethods})';
 }
 
 
@@ -63,7 +69,7 @@ class _$BackpackTargetCopyWithImpl<$Res>
 /// Create a copy of BackpackTarget
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? vendorKey = null,Object? vendorName = null,Object? kind = null,Object? targetKey = null,Object? productName = null,Object? firmware = null,Object? platform = null,Object? uploadMethods = null,}) {
-  return _then(_self.copyWith(
+  return _then(BackpackTarget(
 vendorKey: null == vendorKey ? _self.vendorKey : vendorKey // ignore: cast_nullable_to_non_nullable
 as String,vendorName: null == vendorName ? _self.vendorName : vendorName // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -213,7 +219,7 @@ return $default(_that.vendorKey,_that.vendorName,_that.kind,_that.targetKey,_tha
 
 
 class _BackpackTarget extends BackpackTarget {
-  const _BackpackTarget({required this.vendorKey, required this.vendorName, required this.kind, required this.targetKey, required this.productName, required this.firmware, required this.platform, required final  List<String> uploadMethods}): _uploadMethods = uploadMethods,super._();
+  const _BackpackTarget({required this.vendorKey, required this.vendorName, required this.kind, required this.targetKey, required this.productName, required this.firmware, required this.platform, required  List<String> uploadMethods}): _uploadMethods = uploadMethods,super._();
   
 
 @override final  String vendorKey;
@@ -241,16 +247,18 @@ _$BackpackTargetCopyWith<_BackpackTarget> get copyWith => __$BackpackTargetCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackTarget&&(identical(other.vendorKey, vendorKey) || other.vendorKey == vendorKey)&&(identical(other.vendorName, vendorName) || other.vendorName == vendorName)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.targetKey, targetKey) || other.targetKey == targetKey)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.platform, platform) || other.platform == platform)&&const DeepCollectionEquality().equals(other._uploadMethods, _uploadMethods));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackTarget&&(identical(other.vendorKey, vendorKey) || other.vendorKey == vendorKey)&&(identical(other.vendorName, vendorName) || other.vendorName == vendorName)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.targetKey, targetKey) || other.targetKey == targetKey)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.firmware, firmware) || other.firmware == firmware)&&(identical(other.platform, platform) || other.platform == platform)&&const DeepCollectionEquality().equals(other.uploadMethods, _uploadMethods));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,vendorKey,vendorName,kind,targetKey,productName,firmware,platform,const DeepCollectionEquality().hash(_uploadMethods));
+int get hashCode {
+    return Object.hash(runtimeType,vendorKey,vendorName,kind,targetKey,productName,firmware,platform,const DeepCollectionEquality().hash(_uploadMethods));
+}
 
 @override
 String toString() {
-  return 'BackpackTarget(vendorKey: $vendorKey, vendorName: $vendorName, kind: $kind, targetKey: $targetKey, productName: $productName, firmware: $firmware, platform: $platform, uploadMethods: $uploadMethods)';
+    return 'BackpackTarget(vendorKey: $vendorKey, vendorName: $vendorName, kind: $kind, targetKey: $targetKey, productName: $productName, firmware: $firmware, platform: $platform, uploadMethods: $uploadMethods)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'device_identity.dart';
@@ -9,6 +9,7 @@ part of 'device_identity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $BackpackIdentityCopyWith<BackpackIdentity> get copyWith => _$BackpackIdentityCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackIdentity&&(identical(other.ip, ip) || other.ip == ip)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.target, target) || other.target == target)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.version, version) || other.version == version)&&(identical(other.source, source) || other.source == source));
+  final _this = this as BackpackIdentity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackIdentity&&(identical(other.ip, _this.ip) || other.ip == _this.ip)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.target, _this.target) || other.target == _this.target)&&(identical(other.productName, _this.productName) || other.productName == _this.productName)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.source, _this.source) || other.source == _this.source));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ip,kind,target,productName,version,source);
+int get hashCode {
+  final _this = this as BackpackIdentity;
+  return Object.hash(runtimeType,_this.ip,_this.kind,_this.target,_this.productName,_this.version,_this.source);
+}
 
 @override
 String toString() {
-  return 'BackpackIdentity(ip: $ip, kind: $kind, target: $target, productName: $productName, version: $version, source: $source)';
+  final _this = this as BackpackIdentity;
+  return 'BackpackIdentity(ip: ${_this.ip}, kind: ${_this.kind}, target: ${_this.target}, productName: ${_this.productName}, version: ${_this.version}, source: ${_this.source})';
 }
 
 
@@ -63,7 +69,7 @@ class _$BackpackIdentityCopyWithImpl<$Res>
 /// Create a copy of BackpackIdentity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ip = null,Object? kind = freezed,Object? target = freezed,Object? productName = freezed,Object? version = freezed,Object? source = null,}) {
-  return _then(_self.copyWith(
+  return _then(BackpackIdentity(
 ip: null == ip ? _self.ip : ip // ignore: cast_nullable_to_non_nullable
 as String,kind: freezed == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as DeviceKind?,target: freezed == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ _$BackpackIdentityCopyWith<_BackpackIdentity> get copyWith => __$BackpackIdentit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackIdentity&&(identical(other.ip, ip) || other.ip == ip)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.target, target) || other.target == target)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.version, version) || other.version == version)&&(identical(other.source, source) || other.source == source));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackIdentity&&(identical(other.ip, ip) || other.ip == ip)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.target, target) || other.target == target)&&(identical(other.productName, productName) || other.productName == productName)&&(identical(other.version, version) || other.version == version)&&(identical(other.source, source) || other.source == source));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,ip,kind,target,productName,version,source);
+int get hashCode {
+    return Object.hash(runtimeType,ip,kind,target,productName,version,source);
+}
 
 @override
 String toString() {
-  return 'BackpackIdentity(ip: $ip, kind: $kind, target: $target, productName: $productName, version: $version, source: $source)';
+    return 'BackpackIdentity(ip: $ip, kind: $kind, target: $target, productName: $productName, version: $version, source: $source)';
 }
 
 

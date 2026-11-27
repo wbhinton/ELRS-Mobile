@@ -64,7 +64,7 @@ abstract class _$BackpackReleasesController
   BackpackReleasesState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BackpackReleasesState, BackpackReleasesState>;
     final element =
         ref.element
@@ -74,6 +74,6 @@ abstract class _$BackpackReleasesController
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

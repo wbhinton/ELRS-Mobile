@@ -51,7 +51,7 @@ final class BackpackFlashControllerProvider
 }
 
 String _$backpackFlashControllerHash() =>
-    r'5bff7030c0e7f2dcce5676804c221a67b97dec50';
+    r'd6b00767a85b4fc3c5268cc398226e4661f7ea88';
 
 /// Flashes a Backpack from a cached release. Bind phrase, Wi-Fi and interval
 /// are read from the active profile when the flash runs, never from this
@@ -61,7 +61,7 @@ abstract class _$BackpackFlashController extends $Notifier<BackpackFlashState> {
   BackpackFlashState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BackpackFlashState, BackpackFlashState>;
     final element =
         ref.element
@@ -71,6 +71,6 @@ abstract class _$BackpackFlashController extends $Notifier<BackpackFlashState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

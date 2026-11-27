@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'backpack_releases_controller.dart';
@@ -9,6 +9,7 @@ part of 'backpack_releases_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -28,16 +29,21 @@ $BackpackReleasesStateCopyWith<BackpackReleasesState> get copyWith => _$Backpack
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackReleasesState&&const DeepCollectionEquality().equals(other.releases, releases)&&const DeepCollectionEquality().equals(other.cachedVersions, cachedVersions)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isOffline, isOffline) || other.isOffline == isOffline)&&const DeepCollectionEquality().equals(other.downloadProgress, downloadProgress)&&(identical(other.cacheSizeMb, cacheSizeMb) || other.cacheSizeMb == cacheSizeMb)&&(identical(other.error, error) || other.error == error));
+  final _this = this as BackpackReleasesState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackReleasesState&&const DeepCollectionEquality().equals(other.releases, _this.releases)&&const DeepCollectionEquality().equals(other.cachedVersions, _this.cachedVersions)&&(identical(other.selectedVersion, _this.selectedVersion) || other.selectedVersion == _this.selectedVersion)&&(identical(other.isLoading, _this.isLoading) || other.isLoading == _this.isLoading)&&(identical(other.isOffline, _this.isOffline) || other.isOffline == _this.isOffline)&&const DeepCollectionEquality().equals(other.downloadProgress, _this.downloadProgress)&&(identical(other.cacheSizeMb, _this.cacheSizeMb) || other.cacheSizeMb == _this.cacheSizeMb)&&(identical(other.error, _this.error) || other.error == _this.error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(releases),const DeepCollectionEquality().hash(cachedVersions),selectedVersion,isLoading,isOffline,const DeepCollectionEquality().hash(downloadProgress),cacheSizeMb,error);
+int get hashCode {
+  final _this = this as BackpackReleasesState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.releases),const DeepCollectionEquality().hash(_this.cachedVersions),_this.selectedVersion,_this.isLoading,_this.isOffline,const DeepCollectionEquality().hash(_this.downloadProgress),_this.cacheSizeMb,_this.error);
+}
 
 @override
 String toString() {
-  return 'BackpackReleasesState(releases: $releases, cachedVersions: $cachedVersions, selectedVersion: $selectedVersion, isLoading: $isLoading, isOffline: $isOffline, downloadProgress: $downloadProgress, cacheSizeMb: $cacheSizeMb, error: $error)';
+  final _this = this as BackpackReleasesState;
+  return 'BackpackReleasesState(releases: ${_this.releases}, cachedVersions: ${_this.cachedVersions}, selectedVersion: ${_this.selectedVersion}, isLoading: ${_this.isLoading}, isOffline: ${_this.isOffline}, downloadProgress: ${_this.downloadProgress}, cacheSizeMb: ${_this.cacheSizeMb}, error: ${_this.error})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BackpackReleasesStateCopyWithImpl<$Res>
 /// Create a copy of BackpackReleasesState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? releases = null,Object? cachedVersions = null,Object? selectedVersion = freezed,Object? isLoading = null,Object? isOffline = null,Object? downloadProgress = null,Object? cacheSizeMb = null,Object? error = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BackpackReleasesState(
 releases: null == releases ? _self.releases : releases // ignore: cast_nullable_to_non_nullable
 as List<BackpackRelease>,cachedVersions: null == cachedVersions ? _self.cachedVersions : cachedVersions // ignore: cast_nullable_to_non_nullable
 as List<String>,selectedVersion: freezed == selectedVersion ? _self.selectedVersion : selectedVersion // ignore: cast_nullable_to_non_nullable
@@ -216,7 +222,7 @@ return $default(_that.releases,_that.cachedVersions,_that.selectedVersion,_that.
 
 
 class _BackpackReleasesState implements BackpackReleasesState {
-  const _BackpackReleasesState({final  List<BackpackRelease> releases = const [], final  List<String> cachedVersions = const [], this.selectedVersion, this.isLoading = false, this.isOffline = false, final  Map<String, double> downloadProgress = const {}, this.cacheSizeMb = 0.0, this.error}): _releases = releases,_cachedVersions = cachedVersions,_downloadProgress = downloadProgress;
+  const _BackpackReleasesState({ List<BackpackRelease> releases = const [],  List<String> cachedVersions = const [], this.selectedVersion, this.isLoading = false, this.isOffline = false,  Map<String, double> downloadProgress = const {}, this.cacheSizeMb = 0.0, this.error}): _releases = releases,_cachedVersions = cachedVersions,_downloadProgress = downloadProgress;
   
 
 /// Online releases at or above the minimum, newest first. Empty offline.
@@ -260,16 +266,18 @@ _$BackpackReleasesStateCopyWith<_BackpackReleasesState> get copyWith => __$Backp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackReleasesState&&const DeepCollectionEquality().equals(other._releases, _releases)&&const DeepCollectionEquality().equals(other._cachedVersions, _cachedVersions)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isOffline, isOffline) || other.isOffline == isOffline)&&const DeepCollectionEquality().equals(other._downloadProgress, _downloadProgress)&&(identical(other.cacheSizeMb, cacheSizeMb) || other.cacheSizeMb == cacheSizeMb)&&(identical(other.error, error) || other.error == error));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackReleasesState&&const DeepCollectionEquality().equals(other.releases, _releases)&&const DeepCollectionEquality().equals(other.cachedVersions, _cachedVersions)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isOffline, isOffline) || other.isOffline == isOffline)&&const DeepCollectionEquality().equals(other.downloadProgress, _downloadProgress)&&(identical(other.cacheSizeMb, cacheSizeMb) || other.cacheSizeMb == cacheSizeMb)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_releases),const DeepCollectionEquality().hash(_cachedVersions),selectedVersion,isLoading,isOffline,const DeepCollectionEquality().hash(_downloadProgress),cacheSizeMb,error);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_releases),const DeepCollectionEquality().hash(_cachedVersions),selectedVersion,isLoading,isOffline,const DeepCollectionEquality().hash(_downloadProgress),cacheSizeMb,error);
+}
 
 @override
 String toString() {
-  return 'BackpackReleasesState(releases: $releases, cachedVersions: $cachedVersions, selectedVersion: $selectedVersion, isLoading: $isLoading, isOffline: $isOffline, downloadProgress: $downloadProgress, cacheSizeMb: $cacheSizeMb, error: $error)';
+    return 'BackpackReleasesState(releases: $releases, cachedVersions: $cachedVersions, selectedVersion: $selectedVersion, isLoading: $isLoading, isOffline: $isOffline, downloadProgress: $downloadProgress, cacheSizeMb: $cacheSizeMb, error: $error)';
 }
 
 

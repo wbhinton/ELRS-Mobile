@@ -1,5 +1,5 @@
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../config/presentation/config_view_model.dart';

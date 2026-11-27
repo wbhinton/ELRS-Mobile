@@ -64,7 +64,7 @@ abstract class _$ConnectedBackpack extends $Notifier<BackpackIdentity?> {
   BackpackIdentity? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BackpackIdentity?, BackpackIdentity?>;
     final element =
         ref.element
@@ -74,6 +74,6 @@ abstract class _$ConnectedBackpack extends $Notifier<BackpackIdentity?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
