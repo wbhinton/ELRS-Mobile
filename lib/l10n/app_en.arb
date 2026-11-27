@@ -340,6 +340,22 @@
   "@backpackConnectStepTx4": {
     "description": "Last step of the instructions for connecting to a TX Backpack: return to the app and wait for it to detect the device."
   },
+  "backpackConnectStepVrx1": "Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.",
+  "@backpackConnectStepVrx1": {
+    "description": "First step of the instructions for connecting to a VRx Backpack, the ExpressLRS Backpack in FPV goggles or a video receiver. The radio is the handheld RC transmitter; the TX module is the ExpressLRS transmitter in it."
+  },
+  "backpackConnectStepVrx2": "In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.",
+  "@backpackConnectStepVrx2": {
+    "description": "Second step of the instructions for connecting to a VRx Backpack. 'WiFi Connectivity' and 'Enable VRx WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses."
+  },
+  "backpackConnectStepVrx3": "On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".",
+  "@backpackConnectStepVrx3": {
+    "description": "Third step of the instructions for connecting to a VRx Backpack. The WiFi network name 'ExpressLRS VRx Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them."
+  },
+  "backpackConnectStepVrx4": "Come back to this app. The Backpack is found automatically.",
+  "@backpackConnectStepVrx4": {
+    "description": "Last step of the instructions for connecting to a VRx Backpack: return to the app and wait for it to detect the device."
+  },
   "backpackFlashErrorUnconfirmed": "The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack's WiFi hotspot and check its firmware version on the dashboard. If it hasn't changed, flash again.",
   "@backpackFlashErrorUnconfirmed": {
     "description": "Warning shown when all Backpack firmware was sent but the Backpack disconnected without confirming success, so the result is unknown. The Backpack is a separate small WiFi chip with its own firmware. 'dashboard' is the app's home screen."

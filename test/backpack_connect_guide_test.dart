@@ -34,6 +34,14 @@ void main() {
     expect(steps[2], contains('expresslrs'));
   });
 
+  test('VRx Backpack steps name the VRx hotspot and Lua command', () {
+    final steps = backpackConnectSteps(DeviceKind.vrxBackpack, _l10n)!;
+    expect(steps, hasLength(4));
+    expect(steps[1], contains('Enable VRx WiFi'));
+    expect(steps[2], contains('ExpressLRS VRx Backpack'));
+    expect(steps[2], contains('expresslrs'));
+  });
+
   testWidgets('the sheet shows its title and numbered steps', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

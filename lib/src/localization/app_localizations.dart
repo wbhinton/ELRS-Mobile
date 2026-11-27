@@ -911,6 +911,30 @@ abstract class AppLocalizations {
   /// **'Come back to this app. The Backpack is found automatically.'**
   String get backpackConnectStepTx4;
 
+  /// First step of the instructions for connecting to a VRx Backpack, the ExpressLRS Backpack in FPV goggles or a video receiver. The radio is the handheld RC transmitter; the TX module is the ExpressLRS transmitter in it.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.'**
+  String get backpackConnectStepVrx1;
+
+  /// Second step of the instructions for connecting to a VRx Backpack. 'WiFi Connectivity' and 'Enable VRx WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.'**
+  String get backpackConnectStepVrx2;
+
+  /// Third step of the instructions for connecting to a VRx Backpack. The WiFi network name 'ExpressLRS VRx Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".'**
+  String get backpackConnectStepVrx3;
+
+  /// Last step of the instructions for connecting to a VRx Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepVrx4;
+
   /// Warning shown when all Backpack firmware was sent but the Backpack disconnected without confirming success, so the result is unknown. The Backpack is a separate small WiFi chip with its own firmware. 'dashboard' is the app's home screen.
   ///
   /// In en, this message translates to:

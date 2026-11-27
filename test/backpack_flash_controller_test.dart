@@ -651,8 +651,14 @@ void main() {
   group('selection', () {
     test('selectKind ignores kinds that are not enabled', () {
       final c = containerWith();
-      controllerOf(c).selectKind(DeviceKind.vrxBackpack);
+      controllerOf(c).selectKind(DeviceKind.timerBackpack);
       expect(stateOf(c).selectedKind, DeviceKind.txBackpack);
+    });
+
+    test('selectKind accepts VRx Backpack', () {
+      final c = containerWith();
+      controllerOf(c).selectKind(DeviceKind.vrxBackpack);
+      expect(stateOf(c).selectedKind, DeviceKind.vrxBackpack);
     });
 
     test('selectKind clears vendor and target', () async {

@@ -15,8 +15,13 @@ List<String>? backpackConnectSteps(DeviceKind kind, AppLocalizations l10n) =>
         l10n.backpackConnectStepTx3,
         l10n.backpackConnectStepTx4,
       ],
+      DeviceKind.vrxBackpack => [
+        l10n.backpackConnectStepVrx1,
+        l10n.backpackConnectStepVrx2,
+        l10n.backpackConnectStepVrx3,
+        l10n.backpackConnectStepVrx4,
+      ],
       DeviceKind.rxTx ||
-      DeviceKind.vrxBackpack ||
       DeviceKind.timerBackpack ||
       DeviceKind.aatBackpack => null,
     };

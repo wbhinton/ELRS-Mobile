@@ -450,6 +450,22 @@ class AppLocalizationsEs extends AppLocalizations {
       'Come back to this app. The Backpack is found automatically.';
 
   @override
+  String get backpackConnectStepVrx1 =>
+      'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.';
+
+  @override
+  String get backpackConnectStepVrx2 =>
+      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.';
+
+  @override
+  String get backpackConnectStepVrx3 =>
+      'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".';
+
+  @override
+  String get backpackConnectStepVrx4 =>
+      'Come back to this app. The Backpack is found automatically.';
+
+  @override
   String get backpackFlashErrorUnconfirmed =>
       'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
 

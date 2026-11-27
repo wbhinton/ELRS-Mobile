@@ -6,7 +6,7 @@ part 'backpack_target.freezed.dart';
 
 /// Backpack kinds the app can flash today. Adding a kind here is all it takes
 /// for the catalog to offer its targets.
-const kEnabledBackpackKinds = {DeviceKind.txBackpack};
+const kEnabledBackpackKinds = {DeviceKind.txBackpack, DeviceKind.vrxBackpack};
 
 /// One entry of a release's `firmware/hardware/targets.json`.
 ///

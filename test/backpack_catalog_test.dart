@@ -57,7 +57,9 @@ void main() {
 
   group('selectableTargetsByVendor', () {
     test('1.5.9 yields 65 txbp targets grouped by vendor and sorted', () {
-      final grouped = selectableTargetsByVendor(_fixture('1.5.9'));
+      final grouped = selectableTargetsByVendor(
+        _fixture('1.5.9').where((t) => t.kind == DeviceKind.txBackpack),
+      );
       final all = grouped.values.expand((p) => p).toList();
       expect(all, hasLength(65));
       expect(all.every((t) => t.kind == DeviceKind.txBackpack), isTrue);
@@ -117,8 +119,22 @@ void main() {
       expect(target(methods: const ['uart']).isSelectable, isFalse);
       expect(target(methods: const ['wifi', 'zip']).isSelectable, isFalse);
       expect(target(platform: 'stm8285').isSelectable, isFalse);
-      expect(target(kind: DeviceKind.vrxBackpack).isSelectable, isFalse);
+      expect(target(kind: DeviceKind.vrxBackpack).isSelectable, isTrue);
+      expect(target(kind: DeviceKind.timerBackpack).isSelectable, isFalse);
+      expect(target(kind: DeviceKind.aatBackpack).isSelectable, isFalse);
     });
+  });
+
+  test('1.5.9 offers VRx targets, including the HDZero Goggles', () {
+    final vrx = selectableTargetsByVendor(
+      _fixture('1.5.9').where((t) => t.kind == DeviceKind.vrxBackpack),
+    ).values.expand((p) => p).toList();
+    expect(vrx, isNotEmpty);
+    expect(vrx.every((t) => t.kind == DeviceKind.vrxBackpack), isTrue);
+    expect(
+      vrx.where((t) => t.firmware == 'HDZero_Goggle_ESP32_Backpack'),
+      isNotEmpty,
+    );
   });
 
   group('resolveBackpackChip', () {
