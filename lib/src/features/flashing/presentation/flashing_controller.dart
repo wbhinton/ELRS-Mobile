@@ -30,7 +30,10 @@ import '../../config/presentation/config_view_model.dart';
 import '../../config/domain/runtime_config_model.dart';
 import '../data/targets_provider.dart';
 import '../utils/chip_family.dart';
+import '../domain/device_kind_guard.dart';
 import '../domain/flash_error.dart';
+import '../../config/domain/device_identity.dart';
+import '../../config/state/connected_backpack_provider.dart';
 
 part 'flashing_controller.freezed.dart';
 part 'flashing_controller.g.dart';
@@ -709,6 +712,20 @@ class FlashingController extends _$FlashingController {
     bool force = false,
     bool ignoreMissingBindPhrase = false,
   }) async {
+    final configState = ref.read(configViewModelProvider);
+
+    // Kind Guard: RX/TX firmware on a Backpack would leave it unusable. A hard
+    // block, checked first so it never reaches the target-mismatch prompt.
+    final wrongKind = wrongDeviceKindFor(
+      expected: DeviceKind.rxTx,
+      rxTxConnected: configState.value != null,
+      backpack: ref.read(connectedBackpackProvider),
+    );
+    if (wrongKind != null) {
+      state = state.copyWith(status: FlashingStatus.error, error: wrongKind);
+      return;
+    }
+
     if (state.selectedTarget == null) {
       state = state.copyWith(error: const NoTargetSelected());
       return;
@@ -718,7 +735,6 @@ class FlashingController extends _$FlashingController {
       return;
     }
 
-    final configState = ref.read(configViewModelProvider);
     if (!configState.hasValue || configState.value == null) {
       state = state.copyWith(error: const NoDeviceConnected());
       return;

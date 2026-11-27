@@ -379,6 +379,85 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get flashModeRxTx => 'RX/TX';
+
+  @override
+  String get flashModeBackpack => 'Backpack';
+
+  @override
+  String get deviceKindRxTx => 'receiver or transmitter';
+
+  @override
+  String get deviceKindBackpack => 'Backpack';
+
+  @override
+  String get deviceKindTxBackpack => 'TX Backpack';
+
+  @override
+  String get deviceKindVrxBackpack => 'VRx Backpack';
+
+  @override
+  String get deviceKindTimerBackpack => 'Timer Backpack';
+
+  @override
+  String get deviceKindAatBackpack => 'AAT Backpack';
+
+  @override
+  String get flashErrorBackpackFirmwareOnRxTx =>
+      'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.';
+
+  @override
+  String flashErrorRxTxFirmwareOnBackpack(String kind) {
+    return 'The connected device is a $kind, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.';
+  }
+
+  @override
+  String flashErrorWrongBackpackType(String found, String expected) {
+    return 'The connected device is a $found, but this firmware is for a $expected. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.';
+  }
+
+  @override
+  String get backpackTypeLabel => 'Backpack Type';
+
+  @override
+  String get backpackConnectHelpLink => 'How do I connect to my Backpack?';
+
+  @override
+  String backpackConnectTitle(String kind) {
+    return 'Connect to your $kind';
+  }
+
+  @override
+  String get backpackConnectStepTx1 =>
+      'Turn on your radio with the TX module installed.';
+
+  @override
+  String get backpackConnectStepTx2 =>
+      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.';
+
+  @override
+  String get backpackConnectStepTx3 =>
+      'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.';
+
+  @override
+  String get backpackConnectStepTx4 =>
+      'Come back to this app. The Backpack is found automatically.';
+
+  @override
+  String get backpackFlashErrorUnconfirmed =>
+      'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
+
+  @override
+  String get targetUnverifiedTitle => 'Target Not Verified';
+
+  @override
+  String get targetUnverifiedMessage =>
+      'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.';
+
+  @override
+  String get flashAnywayLabel => 'Flash Anyway';
+
+  @override
   String get flashErrorOfflineFlash =>
       'Sem acesso à internet para obter os ficheiros em falta. Por favor, desconecte-se do dispositivo ELRS, transfira este firmware através do Gestor de Firmware para completar a sua cache, e tente novamente.';
 
@@ -413,6 +492,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get targetMismatchMessage =>
       'O alvo de firmware selecionado não corresponde ao hardware atualmente em execução no dispositivo. Tem certeza de que deseja forçar a gravação?';
+
+  @override
+  String backpackTargetMismatchMessage(
+    String deviceTarget,
+    String selectedProduct,
+  ) {
+    return 'The Backpack is running the $deviceTarget firmware target, but you selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+  }
+
+  @override
+  String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
+    return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+  }
 
   @override
   String get forceFlashLabel => 'FORÇAR GRAVAÇÃO';

@@ -33,6 +33,14 @@ class FirmwareManagerController extends _$FirmwareManagerController {
     return const FirmwareManagerState();
   }
 
+  /// Cache size without Backpack files, so a Backpack download never changes
+  /// the RX/TX header.
+  Future<double> _rxTxCacheSizeMb(FirmwareCacheService cache) async {
+    final total = await cache.getCacheSizeMb();
+    final backpack = await cache.getBackpackCacheSizeMb();
+    return (total - backpack).clamp(0.0, double.infinity);
+  }
+
   Future<void> load() async {
     state = state.copyWith(isLoading: true, error: null);
     try {
@@ -50,7 +58,7 @@ class FirmwareManagerController extends _$FirmwareManagerController {
       }
 
       final cached = await cacheService.getCachedVersions();
-      final size = await cacheService.getCacheSizeMb();
+      final size = await _rxTxCacheSizeMb(cacheService);
 
       state = state.copyWith(
         isLoading: false,
@@ -147,7 +155,7 @@ class FirmwareManagerController extends _$FirmwareManagerController {
 
       // Refresh cache list
       final cached = await cacheService.getCachedVersions();
-      final size = await cacheService.getCacheSizeMb();
+      final size = await _rxTxCacheSizeMb(cacheService);
 
       state = state.copyWith(
         cachedVersions: cached,
@@ -204,7 +212,7 @@ class FirmwareManagerController extends _$FirmwareManagerController {
       await cacheService.deleteCachedZip(version);
 
       final cached = await cacheService.getCachedVersions();
-      final size = await cacheService.getCacheSizeMb();
+      final size = await _rxTxCacheSizeMb(cacheService);
 
       state = state.copyWith(cachedVersions: cached, cacheSizeMb: size);
     } catch (e) {

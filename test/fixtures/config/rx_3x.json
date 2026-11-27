@@ -1,0 +1,28 @@
+{
+  "options": {
+    "uid": [1, 2, 3, 4, 5, 6],
+    "wifi-on-interval": 60,
+    "wifi-ssid": "fieldnet",
+    "wifi-password": "secret123",
+    "tlm-interval": 240,
+    "lock-on-first-connection": true,
+    "rcvr-uart-baud": 420000,
+    "domain": 1,
+    "customised": true
+  },
+  "config": {
+    "ssid": "fieldnet",
+    "mode": "STA",
+    "modelid": 255,
+    "force-tlm": false,
+    "vbind": 1,
+    "serial-protocol": 0,
+    "pwm": [],
+    "product_name": "RadioMaster RP1 2.4GHz",
+    "lua_name": "RM RP1",
+    "reg_domain": "FCC",
+    "uidtype": "Bind Phrase",
+    "version": "3.3.0",
+    "target": "Unified_ESP8285_2400_RX"
+  }
+}

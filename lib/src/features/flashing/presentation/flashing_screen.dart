@@ -8,6 +8,14 @@ import 'widgets/options_card.dart';
 import 'package:go_router/go_router.dart';
 import 'flashing_controller.dart';
 import 'flash_error_text.dart';
+import 'widgets/flash_mode_selector.dart';
+import '../domain/device_kind_guard.dart';
+import '../domain/flash_mode.dart';
+import '../state/flash_mode_controller.dart';
+import '../../backpack/presentation/backpack_flash_controller.dart';
+import '../../backpack/presentation/backpack_flash_form.dart';
+import '../../config/domain/device_identity.dart';
+import '../../config/state/connected_backpack_provider.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../config/presentation/config_view_model.dart';
 import '../../config/domain/runtime_config_model.dart';
@@ -27,6 +35,10 @@ class FlashingScreen extends HookConsumerWidget {
       Future.microtask(() {
         ref.read(flashingControllerProvider.notifier).loadSavedOptions();
         ref.read(flashingControllerProvider.notifier).autoSelectFromConnectedDevice();
+        ref.read(flashModeControllerProvider.notifier).syncToConnectedDevice();
+        ref
+            .read(backpackFlashControllerProvider.notifier)
+            .autoSelectFromConnectedBackpack();
       });
       
       return () {
@@ -36,10 +48,7 @@ class FlashingScreen extends HookConsumerWidget {
     }, []);
 
     final l10n = AppLocalizations.of(context)!;
-    final state = ref.watch(flashingControllerProvider);
-    final settings = ref.watch(settingsControllerProvider);
-    final configAsync = ref.watch(configViewModelProvider);
-    final isConnected = configAsync.hasValue && configAsync.value != null;
+    final mode = ref.watch(flashModeControllerProvider);
 
     ref.listen<AsyncValue<RuntimeConfig?>>(
       configViewModelProvider,
@@ -48,6 +57,17 @@ class FlashingScreen extends HookConsumerWidget {
           ref
               .read(flashingControllerProvider.notifier)
               .autoSelectFromConnectedDevice();
+        }
+      },
+    );
+
+    ref.listen<BackpackIdentity?>(
+      connectedBackpackProvider,
+      (previous, next) {
+        if (next != null) {
+          ref
+              .read(backpackFlashControllerProvider.notifier)
+              .autoSelectFromConnectedBackpack();
         }
       },
     );
@@ -125,13 +145,6 @@ class FlashingScreen extends HookConsumerWidget {
       },
     );
 
-    // Amber when the outcome is unknown rather than a definite failure.
-    final errorColor =
-        state.error is FlashUnconfirmed ? Colors.orange : Colors.red;
-
-    final selectedTarget = state.selectedTarget;
-    final isStm32 = selectedTarget?.platform == 'stm32';
-
     return Scaffold(
       appBar: AppBar(
         title: const Text(appName),
@@ -148,178 +161,12 @@ class FlashingScreen extends HookConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // 1. Target Selection Card
-              const TargetSelectionCard(),
+              const FlashModeSelector(),
               const SizedBox(height: 16),
-
-              // 2. Options Card
-              const OptionsCard(),
-              const SizedBox(height: 24),
-
-              // 3. Action Button & Progress
-              // The bind-phrase prompt is a dialog, not an inline error.
-              if (state.error != null &&
-                  state.error is! NoBindPhrase &&
-                  state.status != FlashingStatus.mismatch)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16.0),
-                  child: Column(
-                    children: [
-                      Text(
-                        state.error!.message(l10n),
-                        style: TextStyle(color: errorColor),
-                        textAlign: TextAlign.center,
-                      ),
-                      if (state.error!.detail != null) ...[
-                        const SizedBox(height: 4),
-                        SelectableText(
-                          state.error!.detail!,
-                          style: TextStyle(
-                            color: errorColor.shade200,
-                            fontSize: 12,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-
-              if (state.status == FlashingStatus.success)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16.0),
-                  child: Text(
-                    l10n.flashSuccessMessage,
-                    style: const TextStyle(
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-
-              if (state.status != FlashingStatus.idle &&
-                  state.status != FlashingStatus.error &&
-                  state.status != FlashingStatus.success &&
-                  state.status != FlashingStatus.mismatch)
-                Column(
-                  children: [
-                    LinearProgressIndicator(
-                      // Finalizing has no progress signal from the device —
-                      // show an indeterminate bar instead of a stalled 100%.
-                      value: state.status == FlashingStatus.finalizing
-                          ? null
-                          : state.progress,
-                      minHeight: 6, // Slightly thicker for better outdoor visibility
-                      color: const Color(0xFF00E5FF), // Bright Cyan
-                      backgroundColor: Colors.grey.withValues(alpha: 0.3), // Neutral dark track
-                      borderRadius: BorderRadius.circular(4), // Rounded edges
-                    ),
-                    const SizedBox(height: 8),
-                    Text(_flashingStatusLabel(context, state.status)),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-
-              if (isStm32)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16.0),
-                  child: Card(
-                    color: Colors.amber.withValues(alpha: 0.1),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Colors.amber.withValues(alpha: 0.4)),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: Row(
-                        children: [
-                          Icon(Icons.warning_amber_rounded,
-                              color: Colors.amber.shade400),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              l10n.stm32OtaWarning,
-                              style: TextStyle(
-                                fontSize: 13,
-                                height: 1.4,
-                                color: Colors.amber.shade100,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-              if (settings.expertMode)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12.0),
-                  child: OutlinedButton(
-                    onPressed:
-                        (state.status == FlashingStatus.idle ||
-                            state.status == FlashingStatus.error ||
-                            state.status == FlashingStatus.success ||
-                            state.status == FlashingStatus.downloadSuccess ||
-                            state.status == FlashingStatus.mismatch)
-                        ? () => ref
-                              .read(flashingControllerProvider.notifier)
-                              .downloadFirmware()
-                        : null,
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                    ),
-                    child: Text(l10n.downloadBinaryLabel.toUpperCase()),
-                  ),
-                ),
-
-              ElevatedButton(
-                onPressed: (isConnected &&
-                        !isStm32 &&
-                        (state.status == FlashingStatus.idle ||
-                            state.status == FlashingStatus.error ||
-                            state.status == FlashingStatus.success ||
-                            state.status == FlashingStatus.downloadSuccess ||
-                            state.status == FlashingStatus.mismatch))
-                    ? () {
-                        if (state.status == FlashingStatus.success) {
-                          ref
-                              .read(flashingControllerProvider.notifier)
-                              .resetStatus();
-                        } else if (state.status == FlashingStatus.mismatch) {
-                          // Re-trigger mismatch dialog if they click the button again
-                          ref
-                              .read(flashingControllerProvider.notifier)
-                              .resetStatus();
-                          Future.microtask(
-                            () => ref
-                                .read(flashingControllerProvider.notifier)
-                                .flash(),
-                          );
-                        } else {
-                          ref.read(flashingControllerProvider.notifier).flash();
-                        }
-                      }
-                    : null,
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  backgroundColor: state.status == FlashingStatus.success
-                      ? Colors.green
-                      : null,
-                ),
-                child: Text(
-                  (!isConnected
-                          ? l10n.waitingForDeviceLabel
-                          : isStm32
-                          ? l10n.otaUnavailableLabel
-                          : state.status == FlashingStatus.success
-                          ? l10n.doneLabel
-                          : l10n.flashingButtonLabel)
-                      .toUpperCase(),
-                ),
-              ),
+              if (mode == FlashMode.rxTx)
+                const _RxTxFlashForm()
+              else
+                const BackpackFlashForm(),
             ],
           ),
         ),
@@ -327,6 +174,218 @@ class FlashingScreen extends HookConsumerWidget {
     );
   }
 }
+/// Today's RX/TX form, unchanged except that a connected Backpack blocks FLASH
+/// and says why in the error slot.
+class _RxTxFlashForm extends ConsumerWidget {
+  const _RxTxFlashForm();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final state = ref.watch(flashingControllerProvider);
+    final settings = ref.watch(settingsControllerProvider);
+    final configAsync = ref.watch(configViewModelProvider);
+    final isConnected = configAsync.hasValue && configAsync.value != null;
+    final wrongKind = wrongDeviceKindFor(
+      expected: DeviceKind.rxTx,
+      rxTxConnected: isConnected,
+      backpack: ref.watch(connectedBackpackProvider),
+    );
+
+    // The bind-phrase prompt is a dialog, not an inline error.
+    final FlashError? shownError =
+        wrongKind ??
+        (state.error is! NoBindPhrase && state.status != FlashingStatus.mismatch
+            ? state.error
+            : null);
+
+    // Amber when the outcome is unknown rather than a definite failure.
+    final errorColor = shownError is FlashUnconfirmed
+        ? Colors.orange
+        : Colors.red;
+
+    final selectedTarget = state.selectedTarget;
+    final isStm32 = selectedTarget?.platform == 'stm32';
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // 1. Target Selection Card
+        const TargetSelectionCard(),
+        const SizedBox(height: 16),
+
+        // 2. Options Card
+        const OptionsCard(),
+        const SizedBox(height: 24),
+
+        // 3. Action Button & Progress
+        // The bind-phrase prompt is a dialog, not an inline error.
+        if (shownError != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16.0),
+            child: Column(
+              children: [
+                Text(
+                  shownError.message(l10n),
+                  style: TextStyle(color: errorColor),
+                  textAlign: TextAlign.center,
+                ),
+                if (shownError.detail != null) ...[
+                  const SizedBox(height: 4),
+                  SelectableText(
+                    shownError.detail!,
+                    style: TextStyle(color: errorColor.shade200, fontSize: 12),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ],
+            ),
+          ),
+
+        if (state.status == FlashingStatus.success)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16.0),
+            child: Text(
+              l10n.flashSuccessMessage,
+              style: const TextStyle(
+                color: Colors.green,
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+
+        if (state.status != FlashingStatus.idle &&
+            state.status != FlashingStatus.error &&
+            state.status != FlashingStatus.success &&
+            state.status != FlashingStatus.mismatch)
+          Column(
+            children: [
+              LinearProgressIndicator(
+                // Finalizing has no progress signal from the device —
+                // show an indeterminate bar instead of a stalled 100%.
+                value: state.status == FlashingStatus.finalizing
+                    ? null
+                    : state.progress,
+                minHeight: 6, // Slightly thicker for better outdoor visibility
+                color: const Color(0xFF00E5FF), // Bright Cyan
+                backgroundColor: Colors.grey.withValues(
+                  alpha: 0.3,
+                ), // Neutral dark track
+                borderRadius: BorderRadius.circular(4), // Rounded edges
+              ),
+              const SizedBox(height: 8),
+              Text(_flashingStatusLabel(context, state.status)),
+              const SizedBox(height: 16),
+            ],
+          ),
+
+        if (isStm32)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16.0),
+            child: Card(
+              color: Colors.amber.withValues(alpha: 0.1),
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                side: BorderSide(color: Colors.amber.withValues(alpha: 0.4)),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      color: Colors.amber.shade400,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        l10n.stm32OtaWarning,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.4,
+                          color: Colors.amber.shade100,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+        if (settings.expertMode)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12.0),
+            child: OutlinedButton(
+              onPressed:
+                  (state.status == FlashingStatus.idle ||
+                      state.status == FlashingStatus.error ||
+                      state.status == FlashingStatus.success ||
+                      state.status == FlashingStatus.downloadSuccess ||
+                      state.status == FlashingStatus.mismatch)
+                  ? () => ref
+                        .read(flashingControllerProvider.notifier)
+                        .downloadFirmware()
+                  : null,
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              child: Text(l10n.downloadBinaryLabel.toUpperCase()),
+            ),
+          ),
+
+        ElevatedButton(
+          onPressed:
+              (isConnected &&
+                  wrongKind == null &&
+                  !isStm32 &&
+                  (state.status == FlashingStatus.idle ||
+                      state.status == FlashingStatus.error ||
+                      state.status == FlashingStatus.success ||
+                      state.status == FlashingStatus.downloadSuccess ||
+                      state.status == FlashingStatus.mismatch))
+              ? () {
+                  if (state.status == FlashingStatus.success) {
+                    ref.read(flashingControllerProvider.notifier).resetStatus();
+                  } else if (state.status == FlashingStatus.mismatch) {
+                    // Re-trigger mismatch dialog if they click the button again
+                    ref.read(flashingControllerProvider.notifier).resetStatus();
+                    Future.microtask(
+                      () =>
+                          ref.read(flashingControllerProvider.notifier).flash(),
+                    );
+                  } else {
+                    ref.read(flashingControllerProvider.notifier).flash();
+                  }
+                }
+              : null,
+          style: ElevatedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            backgroundColor: state.status == FlashingStatus.success
+                ? Colors.green
+                : null,
+          ),
+          child: Text(
+            (wrongKind != null
+                    ? l10n.flashingButtonLabel
+                    : !isConnected
+                    ? l10n.waitingForDeviceLabel
+                    : isStm32
+                    ? l10n.otaUnavailableLabel
+                    : state.status == FlashingStatus.success
+                    ? l10n.doneLabel
+                    : l10n.flashingButtonLabel)
+                .toUpperCase(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 
 String _flashingStatusLabel(BuildContext context, FlashingStatus status) {
   final l10n = AppLocalizations.of(context)!;

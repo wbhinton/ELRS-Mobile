@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
@@ -18,6 +19,7 @@ import 'package:archive/archive.dart';
 import 'dart:convert';
 import 'package:logging/logging.dart';
 import '../../features/flashing/utils/hardware_config_merger.dart';
+import '../utils/version_utils.dart';
 
 part 'firmware_cache_service.g.dart';
 
@@ -26,11 +28,45 @@ FirmwareCacheService firmwareCacheService(Ref ref) {
   return FirmwareCacheService();
 }
 
+const _backpackPrefix = 'backpack_v';
+final _backpackZipName = RegExp(r'^backpack_v(\d+\.\d+\.\d+)\.zip$');
+const _backpackCatalogEntry = 'firmware/hardware/targets.json';
+
+/// Throws [FormatException] unless [zipPath] is a readable zip whose
+/// `firmware/hardware/targets.json` is a JSON object. Top-level so it can run
+/// under `compute`.
+Future<void> _validateBackpackZip(String zipPath) async {
+  final bytes = await File(zipPath).readAsBytes();
+  final Archive archive;
+  try {
+    archive = ZipDecoder().decodeBytes(bytes);
+  } catch (_) {
+    throw const FormatException('Backpack package is not a valid zip');
+  }
+  final catalog = archive.findFile(_backpackCatalogEntry);
+  if (catalog == null) {
+    throw const FormatException('Backpack package has no target catalog');
+  }
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(utf8.decode(catalog.content as List<int>));
+  } catch (_) {
+    throw const FormatException('Backpack target catalog is not valid JSON');
+  }
+  if (decoded is! Map) {
+    throw const FormatException('Backpack target catalog is not a JSON object');
+  }
+}
+
 class FirmwareCacheService {
+  FirmwareCacheService({Directory? documentsDir}) : _documentsDir = documentsDir;
+
   static final _log = Logger('FirmwareCacheService');
 
+  final Directory? _documentsDir;
+
   Future<String> _getCacheDir() async {
-    final docsDir = await getApplicationDocumentsDirectory();
+    final docsDir = _documentsDir ?? await getApplicationDocumentsDirectory();
     final cacheDir = Directory(p.join(docsDir.path, 'firmware_cache'));
     if (!await cacheDir.exists()) {
       await cacheDir.create(recursive: true);
@@ -194,6 +230,110 @@ class FirmwareCacheService {
         if (entity is File) {
           totalBytes += await entity.length();
         }
+      }
+    }
+    return totalBytes / (1024 * 1024);
+  }
+
+  // --- Backpack firmware (backpack_v<version>.zip), separate from RX/TX ---
+
+  static String? _backpackVersionOf(String filename) =>
+      _backpackZipName.firstMatch(filename)?.group(1);
+
+  /// Cached Backpack versions at or above [kMinBackpackVersion], newest first.
+  /// Deletes stale `.part` files left by interrupted downloads.
+  Future<List<String>> getCachedBackpackVersions() async {
+    final dir = Directory(await _getCacheDir());
+    final found = <String>[];
+
+    await for (final entity in dir.list()) {
+      if (entity is! File) continue;
+      final filename = p.basename(entity.path);
+      if (filename.startsWith(_backpackPrefix) && filename.endsWith('.zip.part')) {
+        try {
+          await entity.delete();
+        } catch (e, st) {
+          _log.warning('Failed to delete stale backpack download $filename', e, st);
+        }
+        continue;
+      }
+      final version = _backpackVersionOf(filename);
+      if (version == null || compareVersions(version, kMinBackpackVersion) < 0) {
+        continue;
+      }
+      found.add(version);
+    }
+
+    found.sort((a, b) => compareVersions(b, a));
+    return found;
+  }
+
+  /// Where an in-progress download of Backpack [version] is written before
+  /// [commitBackpackDownload] validates and renames it.
+  Future<File> getBackpackPartFile(String version) async =>
+      File(p.join(await _getCacheDir(), '$_backpackPrefix$version.zip.part'));
+
+  Future<File?> getBackpackZipFile(String version) async {
+    final file = File(p.join(await _getCacheDir(), '$_backpackPrefix$version.zip'));
+    return await file.exists() ? file : null;
+  }
+
+  /// Validates the downloaded [partFile] and atomically renames it to
+  /// `backpack_v<version>.zip`. An invalid package is deleted and rejected with
+  /// [FormatException], so it never appears in the cache.
+  Future<File> commitBackpackDownload(String version, File partFile) async {
+    try {
+      await compute(_validateBackpackZip, partFile.path);
+    } catch (e) {
+      try {
+        if (await partFile.exists()) await partFile.delete();
+      } catch (deleteError, st) {
+        _log.warning('Failed to delete rejected backpack download', deleteError, st);
+      }
+      rethrow;
+    }
+    final target = p.join(await _getCacheDir(), '$_backpackPrefix$version.zip');
+    return partFile.rename(target);
+  }
+
+  Future<void> deleteBackpackZip(String version) async {
+    final file = await getBackpackZipFile(version);
+    if (file == null) return;
+    try {
+      await file.delete();
+    } catch (e, st) {
+      _log.warning('Failed to delete cached backpack zip for $version', e, st);
+    }
+  }
+
+  /// Evicts the oldest Backpack versions (by modification time) beyond [max].
+  /// Never touches RX/TX files.
+  Future<void> evictOldestBackpackVersions(int max) async {
+    final versions = await getCachedBackpackVersions();
+    if (versions.length <= max) return;
+
+    final stats = <({String version, DateTime modified})>[];
+    for (final version in versions) {
+      final file = await getBackpackZipFile(version);
+      if (file != null) {
+        stats.add((version: version, modified: await file.lastModified()));
+      }
+    }
+    stats.sort((a, b) => a.modified.compareTo(b.modified));
+
+    final numToDelete = stats.length - max;
+    for (var i = 0; i < numToDelete; i++) {
+      await deleteBackpackZip(stats[i].version);
+    }
+  }
+
+  /// Size of Backpack cache entries only, in megabytes.
+  Future<double> getBackpackCacheSizeMb() async {
+    final dir = Directory(await _getCacheDir());
+    var totalBytes = 0;
+    await for (final entity in dir.list()) {
+      if (entity is File && p.basename(entity.path).startsWith(_backpackPrefix)) {
+        totalBytes += await entity.length();
       }
     }
     return totalBytes / (1024 * 1024);

@@ -246,6 +246,116 @@
       }
     }
   },
+  "flashModeRxTx": "RX/TX",
+  "@flashModeRxTx": {
+    "description": "Short label for the receiver and transmitter (RX/TX) firmware choice. Used on tabs and switches that separate RX/TX firmware from Backpack firmware."
+  },
+  "flashModeBackpack": "Backpack",
+  "@flashModeBackpack": {
+    "description": "Short label for the ExpressLRS Backpack firmware choice. A Backpack is a separate small WiFi chip with its own firmware. Used on tabs and switches that separate it from RX/TX firmware."
+  },
+  "deviceKindRxTx": "receiver or transmitter",
+  "@deviceKindRxTx": {
+    "description": "Name of a device family, used inside sentences such as 'this is a {kind}'. Covers ExpressLRS receivers and transmitter modules (RX/TX), as opposed to a Backpack."
+  },
+  "deviceKindBackpack": "Backpack",
+  "@deviceKindBackpack": {
+    "description": "Name of the ExpressLRS Backpack device family, used when the specific Backpack type is not known. A Backpack is a separate small WiFi chip on a transmitter or other ExpressLRS hardware with its own firmware."
+  },
+  "deviceKindTxBackpack": "TX Backpack",
+  "@deviceKindTxBackpack": {
+    "description": "Name of the ExpressLRS Backpack that is built into a transmitter or transmitter module. 'TX' means transmitter."
+  },
+  "deviceKindVrxBackpack": "VRx Backpack",
+  "@deviceKindVrxBackpack": {
+    "description": "Name of the ExpressLRS Backpack that is built into a video receiver (VRx), such as FPV goggles."
+  },
+  "deviceKindTimerBackpack": "Timer Backpack",
+  "@deviceKindTimerBackpack": {
+    "description": "Name of the ExpressLRS Backpack used in a race lap timer."
+  },
+  "deviceKindAatBackpack": "AAT Backpack",
+  "@deviceKindAatBackpack": {
+    "description": "Name of the ExpressLRS Backpack used in an automatic antenna tracker (AAT)."
+  },
+  "flashErrorBackpackFirmwareOnRxTx": "The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack's own hotspot, or switch to receiver/transmitter firmware.",
+  "@flashErrorBackpackFirmwareOnRxTx": {
+    "description": "Error shown when the user tries to flash Backpack firmware but the connected device is an ExpressLRS receiver or transmitter. Explains that a Backpack is a separate WiFi chip with its own firmware and what to do next."
+  },
+  "flashErrorRxTxFirmwareOnBackpack": "The connected device is a {kind}, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver's or transmitter's own hotspot.",
+  "@flashErrorRxTxFirmwareOnBackpack": {
+    "description": "Error shown when the user tries to flash receiver or transmitter firmware but the connected device is an ExpressLRS Backpack. The placeholder is the Backpack type name, such as 'TX Backpack', or 'Backpack' when its type is unknown.",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "TX Backpack"
+      }
+    }
+  },
+  "flashErrorWrongBackpackType": "The connected device is a {found}, but this firmware is for a {expected}. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.",
+  "@flashErrorWrongBackpackType": {
+    "description": "Error shown when the selected Backpack firmware is for a different Backpack type than the connected one. The placeholders are Backpack type names such as 'TX Backpack' and 'VRx Backpack'.",
+    "placeholders": {
+      "found": {
+        "type": "String",
+        "example": "VRx Backpack"
+      },
+      "expected": {
+        "type": "String",
+        "example": "TX Backpack"
+      }
+    }
+  },
+  "backpackTypeLabel": "Backpack Type",
+  "@backpackTypeLabel": {
+    "description": "Label of the dropdown that chooses which kind of ExpressLRS Backpack to flash, such as a transmitter (TX) Backpack. A Backpack is a separate small WiFi chip with its own firmware."
+  },
+  "backpackConnectHelpLink": "How do I connect to my Backpack?",
+  "@backpackConnectHelpLink": {
+    "description": "Text of a help link under the FLASH button. It opens step-by-step instructions for joining the WiFi hotspot of an ExpressLRS Backpack, which is a separate small WiFi chip with its own firmware."
+  },
+  "backpackConnectTitle": "Connect to your {kind}",
+  "@backpackConnectTitle": {
+    "description": "Title of a bottom sheet with instructions for joining the WiFi hotspot of an ExpressLRS Backpack. The placeholder is the Backpack type name, such as 'TX Backpack'.",
+    "placeholders": {
+      "kind": {
+        "type": "String",
+        "example": "TX Backpack"
+      }
+    }
+  },
+  "backpackConnectStepTx1": "Turn on your radio with the TX module installed.",
+  "@backpackConnectStepTx1": {
+    "description": "First step of the instructions for connecting to a TX Backpack, the ExpressLRS Backpack built into a transmitter module. The radio is the handheld RC transmitter."
+  },
+  "backpackConnectStepTx2": "In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.",
+  "@backpackConnectStepTx2": {
+    "description": "Second step of the instructions for connecting to a TX Backpack. 'WiFi Connectivity' and 'Enable Backpack WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses."
+  },
+  "backpackConnectStepTx3": "On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.",
+  "@backpackConnectStepTx3": {
+    "description": "Third step of the instructions for connecting to a TX Backpack. The WiFi network names 'ExpressLRS TX Backpack' and 'ExpressLRS TX' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them."
+  },
+  "backpackConnectStepTx4": "Come back to this app. The Backpack is found automatically.",
+  "@backpackConnectStepTx4": {
+    "description": "Last step of the instructions for connecting to a TX Backpack: return to the app and wait for it to detect the device."
+  },
+  "backpackFlashErrorUnconfirmed": "The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack's WiFi hotspot and check its firmware version on the dashboard. If it hasn't changed, flash again.",
+  "@backpackFlashErrorUnconfirmed": {
+    "description": "Warning shown when all Backpack firmware was sent but the Backpack disconnected without confirming success, so the result is unknown. The Backpack is a separate small WiFi chip with its own firmware. 'dashboard' is the app's home screen."
+  },
+  "targetUnverifiedTitle": "Target Not Verified",
+  "@targetUnverifiedTitle": {
+    "description": "Title of a dialog warning that the selected Backpack firmware target could not be checked against the connected Backpack."
+  },
+  "targetUnverifiedMessage": "The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.",
+  "@targetUnverifiedMessage": {
+    "description": "Body of a dialog shown before flashing a Backpack that did not report its firmware target. The user may continue at their own risk."
+  },
+  "flashAnywayLabel": "Flash Anyway",
+  "@flashAnywayLabel": {
+    "description": "Label of the dialog button that continues flashing even though the selected target could not be verified."
+  },
   "flashErrorOfflineFlash": "No internet access to fetch missing files. Please disconnect from the ELRS device, download this firmware via the Firmware Manager to complete your cache, and try again.",
   "@flashErrorOfflineFlash": {
     "description": "Error shown when flashing needs firmware files that are not cached and cannot be downloaded, usually because the phone is joined to the device's own WiFi hotspot. 'Firmware Manager' is the title of a screen in the app: use exactly the same translation as firmwareManagerLabel, inflected only as grammar requires."
@@ -285,6 +395,30 @@
   "targetMismatchMessage": "The selected firmware target does not match the hardware currently running on the device. Are you sure you want to force flash?",
   "@targetMismatchMessage": {
     "description": "Body of the target mismatch warning dialog. 'Force flash' means flashing anyway, overriding the safety check."
+  },
+  "backpackTargetMismatchMessage": "The Backpack is running the {deviceTarget} firmware target, but you selected {selectedProduct}. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?",
+  "@backpackTargetMismatchMessage": {
+    "description": "Body of the warning dialog shown before flashing a Backpack when the firmware target it is running differs from the selected product. 'Force flash' means flashing anyway, overriding the safety check.",
+    "placeholders": {
+      "deviceTarget": {
+        "type": "String",
+        "example": "ESP_TX_Backpack"
+      },
+      "selectedProduct": {
+        "type": "String",
+        "example": "RadioMaster Zorro Backpack"
+      }
+    }
+  },
+  "backpackTargetMismatchUnknownDeviceMessage": "The Backpack refused this firmware because it does not match the hardware it is running. You selected {selectedProduct}. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?",
+  "@backpackTargetMismatchUnknownDeviceMessage": {
+    "description": "Body of the warning dialog shown when the Backpack itself rejected the upload as a target mismatch and did not report which target it runs. The placeholder is the selected product. 'Force flash' means flashing anyway, overriding the safety check.",
+    "placeholders": {
+      "selectedProduct": {
+        "type": "String",
+        "example": "RadioMaster Zorro Backpack"
+      }
+    }
   },
   "forceFlashLabel": "Force Flash",
   "@forceFlashLabel": {
@@ -472,9 +606,9 @@
   "@regDomainUnknown": {
     "description": "Shown when a stored regulatory domain value is not recognised."
   },
-  "maxCachedVersionsCount": "{count, plural, =1{1 version} other{{count} versions}}",
+  "maxCachedVersionsCount": "{count, plural, =1{1 version each for RX/TX and Backpack firmware} other{{count} versions each for RX/TX and Backpack firmware}}",
   "@maxCachedVersionsCount": {
-    "description": "How many firmware versions the app keeps cached offline.",
+    "description": "How many firmware versions the app keeps cached offline. The limit applies separately to receiver/transmitter (RX/TX) firmware and to Backpack firmware.",
     "placeholders": {
       "count": {
         "type": "int",
