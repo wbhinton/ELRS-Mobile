@@ -205,44 +205,48 @@ class ConfigViewModel extends _$ConfigViewModel {
   }
 
   /// Probes [elrs_rx.local], [elrs_tx.local], [10.0.0.1], and [_manualIp]
-  /// (if set) in parallel. The first address to respond triggers [_onDeviceFound].
-  ///
-  /// Uses [Future.any] on a fixed, known set of addresses — racing is safe here
-  /// because all candidates are static targets we control. mDNS-discovered IPs
-  /// are handled by the stream listener, not this method.
+  /// (if set). The first address to respond triggers [_onDeviceFound].
+  /// mDNS-discovered IPs are handled by the stream listener, not this method.
   Future<void> _probeFallbackAddresses() async {
     if (_isHeartbeating) return;
     if (ref.read(isFlashingProvider)) return;
     _isHeartbeating = true;
     _heartbeatCancelToken = CancelToken();
 
-    final candidates = <String>{
-      'elrs_rx.local',
-      'elrs_tx.local',
-      '10.0.0.1',
-      if (_manualIp != null && _manualIp!.isNotEmpty) _manualIp!,
-    };
-
     try {
-      final service = ref.read(deviceConfigServiceProvider);
-      final ip = await Future.any(
-        candidates.map((candidate) async {
-          _probeIp = candidate;
-          final alive = await service.probeDeviceHead(
-            candidate,
-            cancelToken: _heartbeatCancelToken,
-          );
-          if (alive) return candidate;
-          throw Exception('No response from $candidate');
-        }),
-      );
-      if (!ref.mounted) return;
+      final ip = await _firstLiveAddress(_fallbackAddresses());
+      if (ip == null || !ref.mounted) return;
       await _onDeviceFound(ip);
-    } catch (_) {
-      // No device found on this tick — poller will retry in 3 seconds.
     } finally {
       _isHeartbeating = false;
     }
+  }
+
+  Set<String> _fallbackAddresses() => {
+    'elrs_rx.local',
+    'elrs_tx.local',
+    '10.0.0.1',
+    if (_manualIp != null && _manualIp!.isNotEmpty) _manualIp!,
+  };
+
+  /// Probes [candidates] in order and returns the first that answers.
+  ///
+  /// One at a time on purpose: every device request already goes through a
+  /// one-at-a-time queue (see `SequentialRequestInterceptor`), so racing them
+  /// is no faster, and the losing probes to unreachable addresses would stay
+  /// queued after a winner, delaying every request behind them.
+  Future<String?> _firstLiveAddress(Iterable<String> candidates) async {
+    final service = ref.read(deviceConfigServiceProvider);
+    for (final candidate in candidates) {
+      if (!ref.mounted || ref.read(isFlashingProvider)) return null;
+      _probeIp = candidate;
+      final alive = await service.probeDeviceHead(
+        candidate,
+        cancelToken: _heartbeatCancelToken,
+      );
+      if (alive) return candidate;
+    }
+    return null;
   }
 
   /// Shared success handler invoked by both the mDNS stream listener and the
@@ -287,10 +291,15 @@ class ConfigViewModel extends _$ConfigViewModel {
 
   /// Post-connection keepalive heartbeat.
   ///
-  /// Probes [_connectedIp] (the confirmed live IP), [elrs_rx.local],
-  /// [elrs_tx.local], and [10.0.0.1] in parallel for DHCP resilience.
-  /// On 3 consecutive misses, declares the device lost and restarts the
-  /// pre-connection discovery poller.
+  /// Reads `/config` from [_connectedIp]: one request that both shows the
+  /// device is alive and says which device it is. Every ELRS receiver serves
+  /// 10.0.0.1 on its own hotspot and answers to `elrs_rx.local` on home Wi-Fi,
+  /// so swapping receivers looks like the same device unless its identity is
+  /// checked; a different config replaces the stored one.
+  ///
+  /// If the connected address doesn't answer, the fallback addresses are
+  /// probed for DHCP resilience. On 3 consecutive misses, declares the device
+  /// lost and restarts the pre-connection discovery poller.
   ///
   /// During [_inPostFlashGrace], missed probes are silently swallowed — the
   /// device is rebooting and will re-advertise via mDNS when ready.
@@ -301,38 +310,27 @@ class ConfigViewModel extends _$ConfigViewModel {
     _heartbeatCancelToken = CancelToken();
 
     try {
-      final service = ref.read(deviceConfigServiceProvider);
-      
       // Ensure we are bound to WiFi if we have a connected device
       // This heals the connection handle if a network 'blip' unbound the process.
       if (_connectedIp != null) {
         await ref.read(connectivityServiceProvider.notifier).ensureBound();
       }
-      
-      final candidates = <String>{
-        ?_connectedIp,
-        'elrs_rx.local',
-        'elrs_tx.local',
-        '10.0.0.1',
-        if (_manualIp != null && _manualIp!.isNotEmpty) _manualIp!,
-      };
 
-      final ip = await Future.any(
-        candidates.map((candidate) async {
-          final alive = await service.probeDeviceHead(
-            candidate,
-            cancelToken: _heartbeatCancelToken,
-          );
-          if (alive) return candidate;
-          throw Exception('No response from $candidate');
-        }),
+      final connected = _connectedIp;
+      if (connected != null && await _readConnectedConfig(connected)) {
+        _missedHeartbeats = 0;
+        return;
+      }
+
+      final ip = await _firstLiveAddress(
+        _fallbackAddresses().difference({?connected}),
       );
-
       if (!ref.mounted) return;
-      _missedHeartbeats = 0;
-      _connectedIp = ip; // update in case DHCP reassigned the address
-    } catch (_) {
-      if (!ref.mounted) return;
+      if (ip != null && await _readConnectedConfig(ip)) {
+        _missedHeartbeats = 0;
+        _connectedIp = ip; // update in case DHCP reassigned the address
+        return;
+      }
 
       // During the post-flash grace period the device is rebooting — don't
       // count misses or drop state. The mDNS listener will call _onDeviceFound
@@ -366,6 +364,33 @@ class ConfigViewModel extends _$ConfigViewModel {
       }
     } finally {
       _isHeartbeating = false;
+    }
+  }
+
+  /// Reads the config of the device at [ip] for the heartbeat, replacing the
+  /// stored config when it differs (another receiver, or settings changed).
+  /// Returns whether the device answered.
+  Future<bool> _readConnectedConfig(String ip) async {
+    try {
+      final config = await ref
+          .read(deviceConfigServiceProvider)
+          .fetchConfig(ip, cancelToken: _heartbeatCancelToken, quick: true);
+      if (!ref.mounted) return false;
+      final fresh = config.copyWith(activeIp: ip);
+      if (fresh != state.value) {
+        final previous = state.value?.effectiveProductName;
+        if (previous != null && previous != fresh.effectiveProductName) {
+          _log.info(
+            'Connected device changed: $previous → '
+            '${fresh.effectiveProductName}.',
+          );
+        }
+        ref.read(targetIpProvider.notifier).updateIp(ip);
+        state = AsyncValue.data(fresh);
+      }
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 

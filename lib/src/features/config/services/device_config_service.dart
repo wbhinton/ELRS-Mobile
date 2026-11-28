@@ -20,6 +20,11 @@ class DeviceConfigService {
 
   DeviceConfigService(this._dio);
 
+  /// Connect timeout for short probes. Without it an unreachable address
+  /// holds the shared, one-at-a-time device request queue for the Dio
+  /// default of 30s.
+  static const _probeConnectTimeout = Duration(seconds: 3);
+
   /// Probes the device with a lightweight GET request for hardware metadata to securely verify heartbeat.
   ///
   /// `/hardware.json` only exists on unified-target firmware (3.2.x+ with
@@ -32,6 +37,7 @@ class DeviceConfigService {
         'http://$ip/hardware.json',
         cancelToken: cancelToken,
         options: Options(
+          connectTimeout: _probeConnectTimeout,
           sendTimeout: const Duration(seconds: 2),
           receiveTimeout: const Duration(seconds: 2),
         ),
@@ -51,6 +57,7 @@ class DeviceConfigService {
         'http://$ip/',
         cancelToken: cancelToken,
         options: Options(
+          connectTimeout: _probeConnectTimeout,
           sendTimeout: const Duration(seconds: 2),
           receiveTimeout: const Duration(seconds: 2),
         ),
@@ -68,15 +75,29 @@ class DeviceConfigService {
   /// falls back to [_fetchLegacyConfig], which reconstructs an equivalent
   /// config from `/target` (and best-effort `/mode.json`) — the endpoints
   /// 3.0.x firmware actually serves.
-  Future<RuntimeConfig> fetchConfig(String ip, {CancelToken? cancelToken}) async {
+  ///
+  /// [quick] bounds the request with probe-length timeouts and skips logging
+  /// the raw JSON, for the periodic heartbeat read of a connected device.
+  Future<RuntimeConfig> fetchConfig(
+    String ip, {
+    CancelToken? cancelToken,
+    bool quick = false,
+  }) async {
     try {
       final response = await _dio.get(
         'http://$ip/config',
         cancelToken: cancelToken,
+        options: quick
+            ? Options(
+                connectTimeout: _probeConnectTimeout,
+                sendTimeout: const Duration(seconds: 2),
+                receiveTimeout: const Duration(seconds: 5),
+              )
+            : null,
       );
       if (response.statusCode == 200) {
         final data = response.data;
-        _log.info('Raw Device Config JSON: $data');
+        if (!quick) _log.info('Raw Device Config JSON: $data');
 
         if (data is Map<String, dynamic>) {
           _normalizeV3Config(data);
@@ -150,6 +171,7 @@ class DeviceConfigService {
         'http://$ip/mode.json',
         cancelToken: cancelToken,
         options: Options(
+          connectTimeout: _probeConnectTimeout,
           sendTimeout: const Duration(seconds: 2),
           receiveTimeout: const Duration(seconds: 2),
         ),

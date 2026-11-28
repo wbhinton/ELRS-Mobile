@@ -30,6 +30,7 @@ import '../../config/presentation/config_view_model.dart';
 import '../../config/domain/runtime_config_model.dart';
 import '../data/targets_provider.dart';
 import '../utils/chip_family.dart';
+import '../utils/device_target_match.dart';
 import '../domain/flash_error.dart';
 
 part 'flashing_controller.freezed.dart';
@@ -56,6 +57,11 @@ abstract class FlashingState with _$FlashingState {
     String? selectedVendor,
     String? selectedFrequency,
     TargetDefinition? selectedTarget,
+
+    /// True while [selectedTarget] was filled in from the connected device
+    /// rather than picked by the pilot. Only an auto-filled target is
+    /// replaced when a different device connects.
+    @Default(false) bool targetAutoSelected,
     String? selectedVersion,
     @Default(FlashingStatus.idle) FlashingStatus status,
     @Default(0.0) double progress,
@@ -162,49 +168,74 @@ class FlashingController extends _$FlashingController {
     );
   }
 
+  /// Fills the target in from the connected device.
+  ///
+  /// Runs whenever the device config arrives. A target the pilot picked by
+  /// hand is never replaced; one that was itself auto-filled is replaced when
+  /// a different product connects, so moving between receivers doesn't leave
+  /// the previous one's target behind.
   Future<void> autoSelectFromConnectedDevice() async {
-    // Only auto-select if nothing is currently selected in the UI
-    if (state.selectedTarget != null) return;
+    if (state.selectedTarget != null && !state.targetAutoSelected) return;
+    await _selectConnectedDeviceTarget();
+  }
+
+  /// Switches to the connected device's target, replacing whatever is
+  /// selected — including a target the pilot picked by hand.
+  ///
+  /// Returns whether a target was found for the device.
+  Future<bool> useConnectedDeviceTarget() => _selectConnectedDeviceTarget();
+
+  Future<bool> _selectConnectedDeviceTarget() async {
+    // Never swap the target out from under an upload in progress.
+    if (_isFlashInProgress) return false;
 
     final configState = ref.read(configViewModelProvider);
-    if (!configState.hasValue || configState.value == null) return;
-    final config = configState.value!;
+    if (!configState.hasValue || configState.value == null) return false;
+    final deviceName = configState.value!.effectiveProductName;
+    if (isGenericDeviceName(deviceName)) return false;
 
-    // ELRS V3/V4 uses product_name, fallback to effectiveProductName
-    final deviceName = config.effectiveProductName;
-    if (deviceName == 'Unknown Device' || deviceName.isEmpty) return;
+    final current = state.selectedTarget;
+    if (current != null && targetMatchesDevice(current, deviceName)) {
+      return true;
+    }
 
     try {
       final targets = await ref.read(targetsProvider.future);
-
-      // Find the target where the parsed name matches the connected device
-      TargetDefinition? match;
-      try {
-        match = targets.firstWhere(
-          (t) =>
-              t.name.toLowerCase() == deviceName.toLowerCase() ||
-              (t.productCode != null &&
-                  t.productCode!.toLowerCase() == deviceName.toLowerCase()),
-        );
-      } catch (_) {
-        // Catch StateError if no match is found in the iterable
-      }
-
-      if (match != null) {
-        state = state.copyWith(
-          selectedDeviceType: match.deviceType,
-          selectedVendor: match.vendor,
-          selectedFrequency: match.frequencyType,
-          selectedTarget: match,
-        );
-        _log.info('Auto-selected target: ${match.name}');
-      } else {
+      final match = findTargetForDevice(targets, deviceName);
+      if (match == null) {
         _log.warning('No matching target found for device name: $deviceName');
+        return false;
       }
+      if (_isFlashInProgress) return false;
+
+      selectTarget(match);
+      state = state.copyWith(
+        selectedDeviceType: match.deviceType,
+        selectedVendor: match.vendor,
+        selectedFrequency: match.frequencyType,
+        targetAutoSelected: true,
+      );
+      _log.info('Auto-selected target: ${match.name}');
+      return true;
     } catch (e) {
       _log.warning('Could not auto-select target, Error: $e');
+      return false;
     }
   }
+
+  bool get _isFlashInProgress => switch (state.status) {
+    FlashingStatus.locating ||
+    FlashingStatus.unpacking ||
+    FlashingStatus.downloading ||
+    FlashingStatus.building ||
+    FlashingStatus.uploading ||
+    FlashingStatus.finalizing => true,
+    FlashingStatus.idle ||
+    FlashingStatus.success ||
+    FlashingStatus.downloadSuccess ||
+    FlashingStatus.error ||
+    FlashingStatus.mismatch => false,
+  };
 
   void selectDeviceType(String? type) {
     state = state.copyWith(
@@ -212,6 +243,7 @@ class FlashingController extends _$FlashingController {
       selectedVendor: null,
       selectedFrequency: null,
       selectedTarget: null,
+      targetAutoSelected: false,
       status: FlashingStatus.idle,
       error: null,
     );
@@ -222,6 +254,7 @@ class FlashingController extends _$FlashingController {
       selectedVendor: vendor,
       selectedFrequency: null,
       selectedTarget: null,
+      targetAutoSelected: false,
       status: FlashingStatus.idle,
       error: null,
     );
@@ -231,6 +264,7 @@ class FlashingController extends _$FlashingController {
     state = state.copyWith(
       selectedFrequency: freq,
       selectedTarget: null,
+      targetAutoSelected: false,
       status: FlashingStatus.idle,
       error: null,
     );
@@ -260,6 +294,7 @@ class FlashingController extends _$FlashingController {
 
     state = state.copyWith(
       selectedTarget: target,
+      targetAutoSelected: false,
       selectedVersion: updatedVersion,
       regulatoryDomain: regDomain,
       status: FlashingStatus.idle,
@@ -761,20 +796,9 @@ class FlashingController extends _$FlashingController {
     // Multiple products share the same unified target (e.g. UNIFIED_ESP8285_2400_RX)
     // so we must compare product_name to catch cross-product mismatches.
     if (!force) {
-      final deviceConfig = configState.value!;
-      final deviceProductName = deviceConfig.effectiveProductName;
-      final selectedProductName =
-          state.selectedTarget!.config['product_name'] as String? ??
-          state.selectedTarget!.name;
-
-      // Normalize for comparison
-      final normalizedDevice = deviceProductName.toLowerCase().trim();
-      final normalizedSelected = selectedProductName.toLowerCase().trim();
-
+      final deviceProductName = configState.value!.effectiveProductName;
       final isMismatch =
-          normalizedDevice != normalizedSelected &&
-          normalizedDevice !=
-              'elrs device'; // Skip check if device didn't report a name
+          !targetMatchesDevice(state.selectedTarget!, deviceProductName);
 
       if (isMismatch) {
         state = state.copyWith(status: FlashingStatus.mismatch);
