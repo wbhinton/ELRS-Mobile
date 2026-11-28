@@ -290,6 +290,30 @@
   "@forceFlashLabel": {
     "description": "Dangerous dialog button that flashes firmware even though the target does not match the device, overriding the safety check. Displayed in uppercase."
   },
+  "useConnectedDeviceLabel": "Use Connected Device",
+  "@useConnectedDeviceLabel": {
+    "description": "Button that replaces the selected firmware target with the target matching the device currently connected over Wi-Fi. Shown on the target card and in the target mismatch dialog, where it is displayed in uppercase."
+  },
+  "connectedDeviceTargetHint": "Connected device: {targetName}",
+  "@connectedDeviceTargetHint": {
+    "description": "Note on the target card when the connected device is a different product from the selected target. targetName is the matching firmware target's name, e.g. 'RadioMaster RP1 2.4GHz RX'.",
+    "placeholders": {
+      "targetName": {
+        "type": "String",
+        "example": "RadioMaster RP1 2.4GHz RX"
+      }
+    }
+  },
+  "targetAutoUpdatedSnackbar": "Target set to {targetName} for the connected device",
+  "@targetAutoUpdatedSnackbar": {
+    "description": "Snackbar shown when a newly connected device is a different product, so the app replaced the previously auto-filled firmware target with the new device's target.",
+    "placeholders": {
+      "targetName": {
+        "type": "String",
+        "example": "RadioMaster RP1 2.4GHz RX"
+      }
+    }
+  },
   "noBindPhraseTitle": "No Binding Phrase",
   "@noBindPhraseTitle": {
     "description": "Title of the dialog asking whether to flash without a binding phrase. A binding phrase is the shared secret that pairs an ExpressLRS transmitter and receiver."

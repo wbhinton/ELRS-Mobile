@@ -181,3 +181,62 @@ final class AvailableTargetsListProvider
 
 String _$availableTargetsListHash() =>
     r'a2f6962ee04c2ba372400b495da71ea555665e1f';
+
+/// The catalog target for the product the connected device reports, or null
+/// when no device is connected, it reports no product name, or the catalog
+/// has no entry for it.
+
+@ProviderFor(connectedDeviceTarget)
+final connectedDeviceTargetProvider = ConnectedDeviceTargetProvider._();
+
+/// The catalog target for the product the connected device reports, or null
+/// when no device is connected, it reports no product name, or the catalog
+/// has no entry for it.
+
+final class ConnectedDeviceTargetProvider
+    extends
+        $FunctionalProvider<
+          TargetDefinition?,
+          TargetDefinition?,
+          TargetDefinition?
+        >
+    with $Provider<TargetDefinition?> {
+  /// The catalog target for the product the connected device reports, or null
+  /// when no device is connected, it reports no product name, or the catalog
+  /// has no entry for it.
+  ConnectedDeviceTargetProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'connectedDeviceTargetProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$connectedDeviceTargetHash();
+
+  @$internal
+  @override
+  $ProviderElement<TargetDefinition?> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  TargetDefinition? create(Ref ref) {
+    return connectedDeviceTarget(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TargetDefinition? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TargetDefinition?>(value),
+    );
+  }
+}
+
+String _$connectedDeviceTargetHash() =>
+    r'2a113d7af33b5864357777fa1fe81c31aebaa43a';

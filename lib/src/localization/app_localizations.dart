@@ -868,6 +868,24 @@ abstract class AppLocalizations {
   /// **'Force Flash'**
   String get forceFlashLabel;
 
+  /// Button that replaces the selected firmware target with the target matching the device currently connected over Wi-Fi. Shown on the target card and in the target mismatch dialog, where it is displayed in uppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Connected Device'**
+  String get useConnectedDeviceLabel;
+
+  /// Note on the target card when the connected device is a different product from the selected target. targetName is the matching firmware target's name, e.g. 'RadioMaster RP1 2.4GHz RX'.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected device: {targetName}'**
+  String connectedDeviceTargetHint(String targetName);
+
+  /// Snackbar shown when a newly connected device is a different product, so the app replaced the previously auto-filled firmware target with the new device's target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target set to {targetName} for the connected device'**
+  String targetAutoUpdatedSnackbar(String targetName);
+
   /// Title of the dialog asking whether to flash without a binding phrase. A binding phrase is the shared secret that pairs an ExpressLRS transmitter and receiver.
   ///
   /// In en, this message translates to:
