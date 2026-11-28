@@ -1,3 +1,25 @@
+## [v1.0.47] - Unreleased
+
+### New Features
+
+*   **Backpack Flashing:** Flash ExpressLRS Backpack firmware over the Backpack's own Wi-Fi hotspot, the same way you flash receivers and transmitters. A new RX/TX | Backpack switch on the Flash screen covers all four Backpack types: TX Backpacks, VRx Backpacks (goggles and video receivers, such as HDZero Goggles), Timer Backpacks (started from RotorHazard's ExpressLRS plugin) and AAT Backpacks. Pick the Backpack type, vendor and product, and the app shows the steps to put that Backpack into Wi-Fi mode and join its hotspot. Your binding phrase, Wi-Fi credentials and Wi-Fi-on interval are applied to the Backpack as the ExpressLRS Web Flasher does. Backpack releases from 1.5.0 onward are supported.
+*   **Offline Backpack Firmware:** Download Backpack releases while online, then flash at the field with no internet, just as with receiver firmware.
+*   **Backpack Safety Checks:** The app recognises whether the connected device is a receiver/transmitter or a Backpack, and which Backpack type it is, and refuses to flash firmware meant for a different kind of device. If the firmware target doesn't match the Backpack, you're asked before anything is sent.
+
+### Improvements
+
+*   **Firmware Manager Tabs:** Downloaded firmware is split into RX/TX and Backpack tabs. The "Max Cached Versions" limit now applies to each tab separately, so downloading a Backpack release never removes receiver firmware.
+*   **Connected Backpack on the Dashboard:** The dashboard shows when a Backpack, rather than a receiver or transmitter, is connected.
+*   **Target Follows the Connected Device:** When you move on to a different receiver, transmitter or Backpack, the target picked automatically for the previous one is replaced with the new device's, and a message says so. A target you chose yourself is never changed. A new "Use Connected Device" button on the target card, and in the target mismatch dialog, switches to the connected device's target in one tap.
+*   **Platform Updates:** Built with Flutter 3.50.1 and updated Android build tools.
+
+### Bug Fixes
+
+*   **New Device Not Recognised After a Swap:** Every ExpressLRS device uses the same address on its own hotspot, and receivers share the same name on home Wi-Fi, so after swapping devices the app kept showing the first one until it was restarted. The app now checks which device is connected every 10 seconds and picks up a swap within about 10 seconds.
+*   **Slower Device Responses Over Time:** Connection checks to addresses that weren't in use could queue up and delay every request to the device the longer the app ran. Unused addresses are now only tried when the device stops answering, and each attempt gives up after 3 seconds instead of 30.
+
+---
+
 ## [v1.0.46] - 2026-11-27
 
 ### Bug Fixes
