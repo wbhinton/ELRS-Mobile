@@ -84,13 +84,15 @@ abstract class FlashingState with _$FlashingState {
     FieldValidationError? bindPhraseError,
     FieldValidationError? wifiSsidError,
     FieldValidationError? wifiPasswordError,
-    Uint8List? cachedPayload, // NEW: Retain binary across lifecycles
   }) = _FlashingState;
 }
 
 @Riverpod(keepAlive: true)
 class FlashingController extends _$FlashingController {
   static final _log = Logger('FlashingController');
+
+  /// Size of the last payload built, for the flash error event.
+  int? _lastImageSize;
 
   // The device write/verify/reboot that happens after the upload finishes
   // has no progress signal of its own, so the upload phase is capped below
@@ -646,12 +648,14 @@ class FlashingController extends _$FlashingController {
     return (bytes: finalBytes, filename: firmwareData.filename);
   }
 
+  /// Builds the upload for the current selection.
+  ///
+  /// Always built afresh, never reused: the target, version and options can
+  /// all change between flashes (the target follows the connected device),
+  /// and a reused payload once sent one receiver's firmware to the next. A
+  /// build from the local cache takes well under a second.
   Future<({Uint8List bytes, String filename})> _buildFinalPayload() async {
-    // Return cached bytes immediately if already compiled to prevent duplicates
-    if (state.cachedPayload != null) {
-      return (bytes: state.cachedPayload!, filename: 'firmware.gz');
-    }
-
+    _lastImageSize = null;
     final firmware = await _prepareFirmware();
     final finalBytes = firmware.bytes;
     final filename = firmware.filename;
@@ -729,8 +733,7 @@ class FlashingController extends _$FlashingController {
       isTx: isTx,
     );
 
-    // Save to persistent state before returning
-    state = state.copyWith(cachedPayload: payload.bytes);
+    _lastImageSize = payload.bytes.length;
     return payload;
   }
 
@@ -951,7 +954,7 @@ class FlashingController extends _$FlashingController {
         detail,
         errorCode: failureCode(e),
         force: force,
-        imageSize: state.cachedPayload?.length,
+        imageSize: _lastImageSize,
       );
     } finally {
       // Restore connectivity binding and release wake lock.
@@ -1017,7 +1020,6 @@ class FlashingController extends _$FlashingController {
       status: FlashingStatus.idle,
       error: null,
       progress: 0.0,
-      cachedPayload: null,
     );
   }
 

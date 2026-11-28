@@ -18,7 +18,7 @@ mixin _$FlashingState implements DiagnosticableTreeMixin {
  String? get selectedDeviceType; String? get selectedVendor; String? get selectedFrequency; TargetDefinition? get selectedTarget;/// True while [selectedTarget] was filled in from the connected device
 /// rather than picked by the pilot. Only an auto-filled target is
 /// replaced when a different device connects.
- bool get targetAutoSelected; String? get selectedVersion; FlashingStatus get status; double get progress; FlashError? get error; String get bindPhrase; String get wifiSsid; String get wifiPassword; int get regulatoryDomain; int get wifiOnInterval; String? get autosavingField; FieldValidationError? get bindPhraseError; FieldValidationError? get wifiSsidError; FieldValidationError? get wifiPasswordError; Uint8List? get cachedPayload;
+ bool get targetAutoSelected; String? get selectedVersion; FlashingStatus get status; double get progress; FlashError? get error; String get bindPhrase; String get wifiSsid; String get wifiPassword; int get regulatoryDomain; int get wifiOnInterval; String? get autosavingField; FieldValidationError? get bindPhraseError; FieldValidationError? get wifiSsidError; FieldValidationError? get wifiPasswordError;
 /// Create a copy of FlashingState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,26 +31,26 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   final _this = this as FlashingState;
   properties
     ..add(DiagnosticsProperty('type', 'FlashingState'))
-    ..add(DiagnosticsProperty('selectedDeviceType', _this.selectedDeviceType))..add(DiagnosticsProperty('selectedVendor', _this.selectedVendor))..add(DiagnosticsProperty('selectedFrequency', _this.selectedFrequency))..add(DiagnosticsProperty('selectedTarget', _this.selectedTarget))..add(DiagnosticsProperty('targetAutoSelected', _this.targetAutoSelected))..add(DiagnosticsProperty('selectedVersion', _this.selectedVersion))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('progress', _this.progress))..add(DiagnosticsProperty('error', _this.error))..add(DiagnosticsProperty('bindPhrase', _this.bindPhrase))..add(DiagnosticsProperty('wifiSsid', _this.wifiSsid))..add(DiagnosticsProperty('wifiPassword', _this.wifiPassword))..add(DiagnosticsProperty('regulatoryDomain', _this.regulatoryDomain))..add(DiagnosticsProperty('wifiOnInterval', _this.wifiOnInterval))..add(DiagnosticsProperty('autosavingField', _this.autosavingField))..add(DiagnosticsProperty('bindPhraseError', _this.bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', _this.wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', _this.wifiPasswordError))..add(DiagnosticsProperty('cachedPayload', _this.cachedPayload));
+    ..add(DiagnosticsProperty('selectedDeviceType', _this.selectedDeviceType))..add(DiagnosticsProperty('selectedVendor', _this.selectedVendor))..add(DiagnosticsProperty('selectedFrequency', _this.selectedFrequency))..add(DiagnosticsProperty('selectedTarget', _this.selectedTarget))..add(DiagnosticsProperty('targetAutoSelected', _this.targetAutoSelected))..add(DiagnosticsProperty('selectedVersion', _this.selectedVersion))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('progress', _this.progress))..add(DiagnosticsProperty('error', _this.error))..add(DiagnosticsProperty('bindPhrase', _this.bindPhrase))..add(DiagnosticsProperty('wifiSsid', _this.wifiSsid))..add(DiagnosticsProperty('wifiPassword', _this.wifiPassword))..add(DiagnosticsProperty('regulatoryDomain', _this.regulatoryDomain))..add(DiagnosticsProperty('wifiOnInterval', _this.wifiOnInterval))..add(DiagnosticsProperty('autosavingField', _this.autosavingField))..add(DiagnosticsProperty('bindPhraseError', _this.bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', _this.wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', _this.wifiPasswordError));
 }
 
 @override
 bool operator ==(Object other) {
   final _this = this as FlashingState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashingState&&(identical(other.selectedDeviceType, _this.selectedDeviceType) || other.selectedDeviceType == _this.selectedDeviceType)&&(identical(other.selectedVendor, _this.selectedVendor) || other.selectedVendor == _this.selectedVendor)&&(identical(other.selectedFrequency, _this.selectedFrequency) || other.selectedFrequency == _this.selectedFrequency)&&(identical(other.selectedTarget, _this.selectedTarget) || other.selectedTarget == _this.selectedTarget)&&(identical(other.targetAutoSelected, _this.targetAutoSelected) || other.targetAutoSelected == _this.targetAutoSelected)&&(identical(other.selectedVersion, _this.selectedVersion) || other.selectedVersion == _this.selectedVersion)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.bindPhrase, _this.bindPhrase) || other.bindPhrase == _this.bindPhrase)&&(identical(other.wifiSsid, _this.wifiSsid) || other.wifiSsid == _this.wifiSsid)&&(identical(other.wifiPassword, _this.wifiPassword) || other.wifiPassword == _this.wifiPassword)&&(identical(other.regulatoryDomain, _this.regulatoryDomain) || other.regulatoryDomain == _this.regulatoryDomain)&&(identical(other.wifiOnInterval, _this.wifiOnInterval) || other.wifiOnInterval == _this.wifiOnInterval)&&(identical(other.autosavingField, _this.autosavingField) || other.autosavingField == _this.autosavingField)&&(identical(other.bindPhraseError, _this.bindPhraseError) || other.bindPhraseError == _this.bindPhraseError)&&(identical(other.wifiSsidError, _this.wifiSsidError) || other.wifiSsidError == _this.wifiSsidError)&&(identical(other.wifiPasswordError, _this.wifiPasswordError) || other.wifiPasswordError == _this.wifiPasswordError)&&const DeepCollectionEquality().equals(other.cachedPayload, _this.cachedPayload));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashingState&&(identical(other.selectedDeviceType, _this.selectedDeviceType) || other.selectedDeviceType == _this.selectedDeviceType)&&(identical(other.selectedVendor, _this.selectedVendor) || other.selectedVendor == _this.selectedVendor)&&(identical(other.selectedFrequency, _this.selectedFrequency) || other.selectedFrequency == _this.selectedFrequency)&&(identical(other.selectedTarget, _this.selectedTarget) || other.selectedTarget == _this.selectedTarget)&&(identical(other.targetAutoSelected, _this.targetAutoSelected) || other.targetAutoSelected == _this.targetAutoSelected)&&(identical(other.selectedVersion, _this.selectedVersion) || other.selectedVersion == _this.selectedVersion)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.bindPhrase, _this.bindPhrase) || other.bindPhrase == _this.bindPhrase)&&(identical(other.wifiSsid, _this.wifiSsid) || other.wifiSsid == _this.wifiSsid)&&(identical(other.wifiPassword, _this.wifiPassword) || other.wifiPassword == _this.wifiPassword)&&(identical(other.regulatoryDomain, _this.regulatoryDomain) || other.regulatoryDomain == _this.regulatoryDomain)&&(identical(other.wifiOnInterval, _this.wifiOnInterval) || other.wifiOnInterval == _this.wifiOnInterval)&&(identical(other.autosavingField, _this.autosavingField) || other.autosavingField == _this.autosavingField)&&(identical(other.bindPhraseError, _this.bindPhraseError) || other.bindPhraseError == _this.bindPhraseError)&&(identical(other.wifiSsidError, _this.wifiSsidError) || other.wifiSsidError == _this.wifiSsidError)&&(identical(other.wifiPasswordError, _this.wifiPasswordError) || other.wifiPasswordError == _this.wifiPasswordError));
 }
 
 
 @override
 int get hashCode {
   final _this = this as FlashingState;
-  return Object.hashAll([runtimeType,_this.selectedDeviceType,_this.selectedVendor,_this.selectedFrequency,_this.selectedTarget,_this.targetAutoSelected,_this.selectedVersion,_this.status,_this.progress,_this.error,_this.bindPhrase,_this.wifiSsid,_this.wifiPassword,_this.regulatoryDomain,_this.wifiOnInterval,_this.autosavingField,_this.bindPhraseError,_this.wifiSsidError,_this.wifiPasswordError,const DeepCollectionEquality().hash(_this.cachedPayload)]);
+  return Object.hash(runtimeType,_this.selectedDeviceType,_this.selectedVendor,_this.selectedFrequency,_this.selectedTarget,_this.targetAutoSelected,_this.selectedVersion,_this.status,_this.progress,_this.error,_this.bindPhrase,_this.wifiSsid,_this.wifiPassword,_this.regulatoryDomain,_this.wifiOnInterval,_this.autosavingField,_this.bindPhraseError,_this.wifiSsidError,_this.wifiPasswordError);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   final _this = this as FlashingState;
-  return 'FlashingState(selectedDeviceType: ${_this.selectedDeviceType}, selectedVendor: ${_this.selectedVendor}, selectedFrequency: ${_this.selectedFrequency}, selectedTarget: ${_this.selectedTarget}, targetAutoSelected: ${_this.targetAutoSelected}, selectedVersion: ${_this.selectedVersion}, status: ${_this.status}, progress: ${_this.progress}, error: ${_this.error}, bindPhrase: ${_this.bindPhrase}, wifiSsid: ${_this.wifiSsid}, wifiPassword: ${_this.wifiPassword}, regulatoryDomain: ${_this.regulatoryDomain}, wifiOnInterval: ${_this.wifiOnInterval}, autosavingField: ${_this.autosavingField}, bindPhraseError: ${_this.bindPhraseError}, wifiSsidError: ${_this.wifiSsidError}, wifiPasswordError: ${_this.wifiPasswordError}, cachedPayload: ${_this.cachedPayload})';
+  return 'FlashingState(selectedDeviceType: ${_this.selectedDeviceType}, selectedVendor: ${_this.selectedVendor}, selectedFrequency: ${_this.selectedFrequency}, selectedTarget: ${_this.selectedTarget}, targetAutoSelected: ${_this.targetAutoSelected}, selectedVersion: ${_this.selectedVersion}, status: ${_this.status}, progress: ${_this.progress}, error: ${_this.error}, bindPhrase: ${_this.bindPhrase}, wifiSsid: ${_this.wifiSsid}, wifiPassword: ${_this.wifiPassword}, regulatoryDomain: ${_this.regulatoryDomain}, wifiOnInterval: ${_this.wifiOnInterval}, autosavingField: ${_this.autosavingField}, bindPhraseError: ${_this.bindPhraseError}, wifiSsidError: ${_this.wifiSsidError}, wifiPasswordError: ${_this.wifiPasswordError})';
 }
 
 
@@ -61,7 +61,7 @@ abstract mixin class $FlashingStateCopyWith<$Res>  {
   factory $FlashingStateCopyWith(FlashingState value, $Res Function(FlashingState) _then) = _$FlashingStateCopyWithImpl;
 @useResult
 $Res call({
- String? selectedDeviceType, String? selectedVendor, String? selectedFrequency, TargetDefinition? selectedTarget, bool targetAutoSelected, String? selectedVersion, FlashingStatus status, double progress, FlashError? error, String bindPhrase, String wifiSsid, String wifiPassword, int regulatoryDomain, int wifiOnInterval, String? autosavingField, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError, Uint8List? cachedPayload
+ String? selectedDeviceType, String? selectedVendor, String? selectedFrequency, TargetDefinition? selectedTarget, bool targetAutoSelected, String? selectedVersion, FlashingStatus status, double progress, FlashError? error, String bindPhrase, String wifiSsid, String wifiPassword, int regulatoryDomain, int wifiOnInterval, String? autosavingField, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError
 });
 
 
@@ -78,7 +78,7 @@ class _$FlashingStateCopyWithImpl<$Res>
 
 /// Create a copy of FlashingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? selectedDeviceType = freezed,Object? selectedVendor = freezed,Object? selectedFrequency = freezed,Object? selectedTarget = freezed,Object? targetAutoSelected = null,Object? selectedVersion = freezed,Object? status = null,Object? progress = null,Object? error = freezed,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? regulatoryDomain = null,Object? wifiOnInterval = null,Object? autosavingField = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? cachedPayload = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? selectedDeviceType = freezed,Object? selectedVendor = freezed,Object? selectedFrequency = freezed,Object? selectedTarget = freezed,Object? targetAutoSelected = null,Object? selectedVersion = freezed,Object? status = null,Object? progress = null,Object? error = freezed,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? regulatoryDomain = null,Object? wifiOnInterval = null,Object? autosavingField = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,}) {
   return _then(FlashingState(
 selectedDeviceType: freezed == selectedDeviceType ? _self.selectedDeviceType : selectedDeviceType // ignore: cast_nullable_to_non_nullable
 as String?,selectedVendor: freezed == selectedVendor ? _self.selectedVendor : selectedVendor // ignore: cast_nullable_to_non_nullable
@@ -98,8 +98,7 @@ as int,autosavingField: freezed == autosavingField ? _self.autosavingField : aut
 as String?,bindPhraseError: freezed == bindPhraseError ? _self.bindPhraseError : bindPhraseError // ignore: cast_nullable_to_non_nullable
 as FieldValidationError?,wifiSsidError: freezed == wifiSsidError ? _self.wifiSsidError : wifiSsidError // ignore: cast_nullable_to_non_nullable
 as FieldValidationError?,wifiPasswordError: freezed == wifiPasswordError ? _self.wifiPasswordError : wifiPasswordError // ignore: cast_nullable_to_non_nullable
-as FieldValidationError?,cachedPayload: freezed == cachedPayload ? _self.cachedPayload : cachedPayload // ignore: cast_nullable_to_non_nullable
-as Uint8List?,
+as FieldValidationError?,
   ));
 }
 /// Create a copy of FlashingState
@@ -196,10 +195,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? selectedDeviceType,  String? selectedVendor,  String? selectedFrequency,  TargetDefinition? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  FlashingStatus status,  double progress,  FlashError? error,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int regulatoryDomain,  int wifiOnInterval,  String? autosavingField,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  Uint8List? cachedPayload)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? selectedDeviceType,  String? selectedVendor,  String? selectedFrequency,  TargetDefinition? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  FlashingStatus status,  double progress,  FlashError? error,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int regulatoryDomain,  int wifiOnInterval,  String? autosavingField,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FlashingState() when $default != null:
-return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFrequency,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.status,_that.progress,_that.error,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.regulatoryDomain,_that.wifiOnInterval,_that.autosavingField,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.cachedPayload);case _:
+return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFrequency,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.status,_that.progress,_that.error,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.regulatoryDomain,_that.wifiOnInterval,_that.autosavingField,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError);case _:
   return orElse();
 
 }
@@ -217,10 +216,10 @@ return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFreq
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? selectedDeviceType,  String? selectedVendor,  String? selectedFrequency,  TargetDefinition? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  FlashingStatus status,  double progress,  FlashError? error,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int regulatoryDomain,  int wifiOnInterval,  String? autosavingField,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  Uint8List? cachedPayload)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? selectedDeviceType,  String? selectedVendor,  String? selectedFrequency,  TargetDefinition? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  FlashingStatus status,  double progress,  FlashError? error,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int regulatoryDomain,  int wifiOnInterval,  String? autosavingField,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError)  $default,) {final _that = this;
 switch (_that) {
 case _FlashingState():
-return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFrequency,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.status,_that.progress,_that.error,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.regulatoryDomain,_that.wifiOnInterval,_that.autosavingField,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.cachedPayload);case _:
+return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFrequency,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.status,_that.progress,_that.error,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.regulatoryDomain,_that.wifiOnInterval,_that.autosavingField,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -237,10 +236,10 @@ return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFreq
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? selectedDeviceType,  String? selectedVendor,  String? selectedFrequency,  TargetDefinition? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  FlashingStatus status,  double progress,  FlashError? error,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int regulatoryDomain,  int wifiOnInterval,  String? autosavingField,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  Uint8List? cachedPayload)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? selectedDeviceType,  String? selectedVendor,  String? selectedFrequency,  TargetDefinition? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  FlashingStatus status,  double progress,  FlashError? error,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int regulatoryDomain,  int wifiOnInterval,  String? autosavingField,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError)?  $default,) {final _that = this;
 switch (_that) {
 case _FlashingState() when $default != null:
-return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFrequency,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.status,_that.progress,_that.error,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.regulatoryDomain,_that.wifiOnInterval,_that.autosavingField,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.cachedPayload);case _:
+return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFrequency,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.status,_that.progress,_that.error,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.regulatoryDomain,_that.wifiOnInterval,_that.autosavingField,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError);case _:
   return null;
 
 }
@@ -252,7 +251,7 @@ return $default(_that.selectedDeviceType,_that.selectedVendor,_that.selectedFreq
 
 
 class _FlashingState with DiagnosticableTreeMixin implements FlashingState {
-  const _FlashingState({this.selectedDeviceType, this.selectedVendor, this.selectedFrequency, this.selectedTarget, this.targetAutoSelected = false, this.selectedVersion, this.status = FlashingStatus.idle, this.progress = 0.0, this.error, this.bindPhrase = '', this.wifiSsid = '', this.wifiPassword = '', this.regulatoryDomain = 0, this.wifiOnInterval = 60, this.autosavingField, this.bindPhraseError, this.wifiSsidError, this.wifiPasswordError, this.cachedPayload});
+  const _FlashingState({this.selectedDeviceType, this.selectedVendor, this.selectedFrequency, this.selectedTarget, this.targetAutoSelected = false, this.selectedVersion, this.status = FlashingStatus.idle, this.progress = 0.0, this.error, this.bindPhrase = '', this.wifiSsid = '', this.wifiPassword = '', this.regulatoryDomain = 0, this.wifiOnInterval = 60, this.autosavingField, this.bindPhraseError, this.wifiSsidError, this.wifiPasswordError});
   
 
 @override final  String? selectedDeviceType;
@@ -276,7 +275,6 @@ class _FlashingState with DiagnosticableTreeMixin implements FlashingState {
 @override final  FieldValidationError? bindPhraseError;
 @override final  FieldValidationError? wifiSsidError;
 @override final  FieldValidationError? wifiPasswordError;
-@override final  Uint8List? cachedPayload;
 
 /// Create a copy of FlashingState
 /// with the given fields replaced by the non-null parameter values.
@@ -289,23 +287,23 @@ _$FlashingStateCopyWith<_FlashingState> get copyWith => __$FlashingStateCopyWith
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties
     ..add(DiagnosticsProperty('type', 'FlashingState'))
-    ..add(DiagnosticsProperty('selectedDeviceType', selectedDeviceType))..add(DiagnosticsProperty('selectedVendor', selectedVendor))..add(DiagnosticsProperty('selectedFrequency', selectedFrequency))..add(DiagnosticsProperty('selectedTarget', selectedTarget))..add(DiagnosticsProperty('targetAutoSelected', targetAutoSelected))..add(DiagnosticsProperty('selectedVersion', selectedVersion))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('progress', progress))..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('bindPhrase', bindPhrase))..add(DiagnosticsProperty('wifiSsid', wifiSsid))..add(DiagnosticsProperty('wifiPassword', wifiPassword))..add(DiagnosticsProperty('regulatoryDomain', regulatoryDomain))..add(DiagnosticsProperty('wifiOnInterval', wifiOnInterval))..add(DiagnosticsProperty('autosavingField', autosavingField))..add(DiagnosticsProperty('bindPhraseError', bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', wifiPasswordError))..add(DiagnosticsProperty('cachedPayload', cachedPayload));
+    ..add(DiagnosticsProperty('selectedDeviceType', selectedDeviceType))..add(DiagnosticsProperty('selectedVendor', selectedVendor))..add(DiagnosticsProperty('selectedFrequency', selectedFrequency))..add(DiagnosticsProperty('selectedTarget', selectedTarget))..add(DiagnosticsProperty('targetAutoSelected', targetAutoSelected))..add(DiagnosticsProperty('selectedVersion', selectedVersion))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('progress', progress))..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('bindPhrase', bindPhrase))..add(DiagnosticsProperty('wifiSsid', wifiSsid))..add(DiagnosticsProperty('wifiPassword', wifiPassword))..add(DiagnosticsProperty('regulatoryDomain', regulatoryDomain))..add(DiagnosticsProperty('wifiOnInterval', wifiOnInterval))..add(DiagnosticsProperty('autosavingField', autosavingField))..add(DiagnosticsProperty('bindPhraseError', bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', wifiPasswordError));
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlashingState&&(identical(other.selectedDeviceType, selectedDeviceType) || other.selectedDeviceType == selectedDeviceType)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedFrequency, selectedFrequency) || other.selectedFrequency == selectedFrequency)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.targetAutoSelected, targetAutoSelected) || other.targetAutoSelected == targetAutoSelected)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.bindPhrase, bindPhrase) || other.bindPhrase == bindPhrase)&&(identical(other.wifiSsid, wifiSsid) || other.wifiSsid == wifiSsid)&&(identical(other.wifiPassword, wifiPassword) || other.wifiPassword == wifiPassword)&&(identical(other.regulatoryDomain, regulatoryDomain) || other.regulatoryDomain == regulatoryDomain)&&(identical(other.wifiOnInterval, wifiOnInterval) || other.wifiOnInterval == wifiOnInterval)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError)&&const DeepCollectionEquality().equals(other.cachedPayload, cachedPayload));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlashingState&&(identical(other.selectedDeviceType, selectedDeviceType) || other.selectedDeviceType == selectedDeviceType)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedFrequency, selectedFrequency) || other.selectedFrequency == selectedFrequency)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.targetAutoSelected, targetAutoSelected) || other.targetAutoSelected == targetAutoSelected)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.bindPhrase, bindPhrase) || other.bindPhrase == bindPhrase)&&(identical(other.wifiSsid, wifiSsid) || other.wifiSsid == wifiSsid)&&(identical(other.wifiPassword, wifiPassword) || other.wifiPassword == wifiPassword)&&(identical(other.regulatoryDomain, regulatoryDomain) || other.regulatoryDomain == regulatoryDomain)&&(identical(other.wifiOnInterval, wifiOnInterval) || other.wifiOnInterval == wifiOnInterval)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError));
 }
 
 
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,selectedDeviceType,selectedVendor,selectedFrequency,selectedTarget,targetAutoSelected,selectedVersion,status,progress,error,bindPhrase,wifiSsid,wifiPassword,regulatoryDomain,wifiOnInterval,autosavingField,bindPhraseError,wifiSsidError,wifiPasswordError,const DeepCollectionEquality().hash(cachedPayload)]);
+    return Object.hash(runtimeType,selectedDeviceType,selectedVendor,selectedFrequency,selectedTarget,targetAutoSelected,selectedVersion,status,progress,error,bindPhrase,wifiSsid,wifiPassword,regulatoryDomain,wifiOnInterval,autosavingField,bindPhraseError,wifiSsidError,wifiPasswordError);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'FlashingState(selectedDeviceType: $selectedDeviceType, selectedVendor: $selectedVendor, selectedFrequency: $selectedFrequency, selectedTarget: $selectedTarget, targetAutoSelected: $targetAutoSelected, selectedVersion: $selectedVersion, status: $status, progress: $progress, error: $error, bindPhrase: $bindPhrase, wifiSsid: $wifiSsid, wifiPassword: $wifiPassword, regulatoryDomain: $regulatoryDomain, wifiOnInterval: $wifiOnInterval, autosavingField: $autosavingField, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError, cachedPayload: $cachedPayload)';
+    return 'FlashingState(selectedDeviceType: $selectedDeviceType, selectedVendor: $selectedVendor, selectedFrequency: $selectedFrequency, selectedTarget: $selectedTarget, targetAutoSelected: $targetAutoSelected, selectedVersion: $selectedVersion, status: $status, progress: $progress, error: $error, bindPhrase: $bindPhrase, wifiSsid: $wifiSsid, wifiPassword: $wifiPassword, regulatoryDomain: $regulatoryDomain, wifiOnInterval: $wifiOnInterval, autosavingField: $autosavingField, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError)';
 }
 
 
@@ -316,7 +314,7 @@ abstract mixin class _$FlashingStateCopyWith<$Res> implements $FlashingStateCopy
   factory _$FlashingStateCopyWith(_FlashingState value, $Res Function(_FlashingState) _then) = __$FlashingStateCopyWithImpl;
 @override @useResult
 $Res call({
- String? selectedDeviceType, String? selectedVendor, String? selectedFrequency, TargetDefinition? selectedTarget, bool targetAutoSelected, String? selectedVersion, FlashingStatus status, double progress, FlashError? error, String bindPhrase, String wifiSsid, String wifiPassword, int regulatoryDomain, int wifiOnInterval, String? autosavingField, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError, Uint8List? cachedPayload
+ String? selectedDeviceType, String? selectedVendor, String? selectedFrequency, TargetDefinition? selectedTarget, bool targetAutoSelected, String? selectedVersion, FlashingStatus status, double progress, FlashError? error, String bindPhrase, String wifiSsid, String wifiPassword, int regulatoryDomain, int wifiOnInterval, String? autosavingField, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError
 });
 
 
@@ -333,7 +331,7 @@ class __$FlashingStateCopyWithImpl<$Res>
 
 /// Create a copy of FlashingState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? selectedDeviceType = freezed,Object? selectedVendor = freezed,Object? selectedFrequency = freezed,Object? selectedTarget = freezed,Object? targetAutoSelected = null,Object? selectedVersion = freezed,Object? status = null,Object? progress = null,Object? error = freezed,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? regulatoryDomain = null,Object? wifiOnInterval = null,Object? autosavingField = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? cachedPayload = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? selectedDeviceType = freezed,Object? selectedVendor = freezed,Object? selectedFrequency = freezed,Object? selectedTarget = freezed,Object? targetAutoSelected = null,Object? selectedVersion = freezed,Object? status = null,Object? progress = null,Object? error = freezed,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? regulatoryDomain = null,Object? wifiOnInterval = null,Object? autosavingField = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,}) {
   return _then(_FlashingState(
 selectedDeviceType: freezed == selectedDeviceType ? _self.selectedDeviceType : selectedDeviceType // ignore: cast_nullable_to_non_nullable
 as String?,selectedVendor: freezed == selectedVendor ? _self.selectedVendor : selectedVendor // ignore: cast_nullable_to_non_nullable
@@ -353,8 +351,7 @@ as int,autosavingField: freezed == autosavingField ? _self.autosavingField : aut
 as String?,bindPhraseError: freezed == bindPhraseError ? _self.bindPhraseError : bindPhraseError // ignore: cast_nullable_to_non_nullable
 as FieldValidationError?,wifiSsidError: freezed == wifiSsidError ? _self.wifiSsidError : wifiSsidError // ignore: cast_nullable_to_non_nullable
 as FieldValidationError?,wifiPasswordError: freezed == wifiPasswordError ? _self.wifiPasswordError : wifiPasswordError // ignore: cast_nullable_to_non_nullable
-as FieldValidationError?,cachedPayload: freezed == cachedPayload ? _self.cachedPayload : cachedPayload // ignore: cast_nullable_to_non_nullable
-as Uint8List?,
+as FieldValidationError?,
   ));
 }
 
