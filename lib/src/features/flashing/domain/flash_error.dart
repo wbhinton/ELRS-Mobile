@@ -90,6 +90,43 @@ final class FlashUnconfirmed extends FlashError {
   String get code => 'flash_unconfirmed';
 }
 
+/// The connected device's address was lost (for example after a Wi-Fi
+/// change), so there is nowhere to send the firmware.
+final class DeviceAddressMissing extends FlashError {
+  const DeviceAddressMissing();
+  @override
+  String get code => 'no_device_address';
+}
+
+/// The firmware image built for upload failed the app's own header check, so
+/// it was not sent.
+final class InvalidFirmwareImage extends FlashError {
+  const InvalidFirmwareImage(this.detail);
+  @override
+  final String detail;
+  @override
+  String get code => 'invalid_image';
+}
+
+/// The device refused the image because it doesn't start with the header its
+/// chip expects ("Wrong Magic Byte"). Nothing was written.
+final class ImageRejectedByDevice extends FlashError {
+  const ImageRejectedByDevice(this.detail);
+  @override
+  final String detail;
+  @override
+  String get code => 'wrong_magic_byte';
+}
+
+/// The device has no room for the image ("Not Enough Space").
+final class ImageTooLargeForDevice extends FlashError {
+  const ImageTooLargeForDevice(this.detail);
+  @override
+  final String detail;
+  @override
+  String get code => 'not_enough_space';
+}
+
 final class DownloadFailed extends FlashError {
   const DownloadFailed(this.detail);
   @override
@@ -102,3 +139,29 @@ final class DownloadFailed extends FlashError {
 /// underlying message readable.
 String describeFailure(Object error) =>
     error.toString().replaceAll('Exception: ', '');
+
+/// A stable, language-independent class for a failure, for analytics.
+///
+/// Device and network messages vary in wording and case between firmware
+/// versions and platforms; this maps the ones that matter to fixed codes so
+/// the dashboard doesn't have to match message text.
+String failureCode(Object error) {
+  final msg = error.toString().toLowerCase();
+  if (msg.contains('no host specified')) return 'no_host';
+  if (msg.contains('magic byte')) return 'wrong_magic_byte';
+  if (msg.contains('not enough space')) return 'not_enough_space';
+  if (msg.contains('mismatch')) return 'target_mismatch';
+  if (msg.contains('connection refused')) return 'connection_refused';
+  if (msg.contains('connection reset') ||
+      msg.contains('connection closed') ||
+      msg.contains('broken pipe')) {
+    return 'connection_reset';
+  }
+  if (msg.contains('timed out') || msg.contains('timeout')) return 'timeout';
+  if (msg.contains('failed host lookup')) return 'host_lookup';
+  if (msg.contains('network is unreachable') ||
+      msg.contains('no route to host')) {
+    return 'unreachable';
+  }
+  return 'other';
+}

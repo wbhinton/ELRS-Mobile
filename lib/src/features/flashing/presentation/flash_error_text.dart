@@ -22,5 +22,9 @@ extension FlashErrorText on FlashError {
     FlashFailed() => l10n.flashErrorFlashFailed,
     FlashUnconfirmed() => l10n.flashErrorUnconfirmed,
     DownloadFailed() => l10n.flashErrorDownloadFailed,
+    DeviceAddressMissing() => l10n.flashErrorDeviceAddressMissing,
+    InvalidFirmwareImage() => l10n.flashErrorInvalidImage,
+    ImageRejectedByDevice() => l10n.flashErrorWrongMagicByte,
+    ImageTooLargeForDevice() => l10n.flashErrorNotEnoughSpace,
   };
 }

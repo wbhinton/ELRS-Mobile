@@ -402,6 +402,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Herunterladen der Firmware fehlgeschlagen.';
 
   @override
+  String get flashErrorDeviceAddressMissing =>
+      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+
+  @override
+  String get flashErrorInvalidImage =>
+      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+
+  @override
+  String get flashErrorWrongMagicByte =>
+      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+
+  @override
+  String get flashErrorNotEnoughSpace =>
+      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+
+  @override
   String get validationSsidTooLong =>
       'SSID muss 32 Zeichen oder weniger lang sein';
 

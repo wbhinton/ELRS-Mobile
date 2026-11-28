@@ -13,11 +13,16 @@ import '../../../core/storage/firmware_cache_service.dart';
 import '../domain/target_definition.dart';
 import '../utils/target_resolver.dart';
 import '../../../core/utils/binding_phrase_utils.dart';
+
 import 'package:archive/archive.dart';
+
 import '../../../core/storage/persistence_service.dart';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
+
 import 'dart:io';
+
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../settings/presentation/settings_controller.dart';
@@ -28,6 +33,7 @@ import '../../../core/networking/connectivity_service.dart';
 import '../../../core/analytics/analytics_service.dart';
 import '../../config/presentation/config_view_model.dart';
 import '../../config/domain/runtime_config_model.dart';
+import '../../../core/networking/connection_repository.dart';
 import '../data/targets_provider.dart';
 import '../utils/chip_family.dart';
 import '../utils/device_target_match.dart';
@@ -492,10 +498,9 @@ class FlashingController extends _$FlashingController {
           status: FlashingStatus.downloadSuccess,
           progress: 1.0,
         );
-        ref.read(analyticsServiceProvider).trackEvent('Firmware Downloaded', {
-          'target': state.selectedTarget?.name ?? 'Unknown',
-          'version': state.selectedVersion ?? 'Unknown',
-        });
+        ref
+            .read(analyticsServiceProvider)
+            .trackEvent('Firmware Downloaded', _flashEventProps());
         debugPrint('Firmware saved successfully to $result');
       } else {
         // User cancelled
@@ -512,7 +517,9 @@ class FlashingController extends _$FlashingController {
         progress: 0.0,
       );
       ref.read(analyticsServiceProvider).trackEvent('Firmware Download Error', {
+        ..._flashEventProps(),
         'errorType': error.code,
+        'errorCode': failureCode(e),
         'error': describeFailure(e),
       });
     } finally {
@@ -797,14 +804,34 @@ class FlashingController extends _$FlashingController {
     // so we must compare product_name to catch cross-product mismatches.
     if (!force) {
       final deviceProductName = configState.value!.effectiveProductName;
-      final isMismatch =
-          !targetMatchesDevice(state.selectedTarget!, deviceProductName);
+      final isMismatch = !targetMatchesDevice(
+        state.selectedTarget!,
+        deviceProductName,
+      );
 
       if (isMismatch) {
         state = state.copyWith(status: FlashingStatus.mismatch);
         return;
       }
     }
+
+    // Address Guard: every device request is sent to the stored address. If
+    // it was cleared (e.g. by a WiFi change) while the device still shows as
+    // connected, recover it from the connected config rather than sending
+    // the upload with no host.
+    if (!_ensureDeviceAddress(configState.value!.activeIp)) {
+      state = state.copyWith(
+        status: FlashingStatus.error,
+        error: const DeviceAddressMissing(),
+      );
+      _trackFlashError(const DeviceAddressMissing(), 'No device address');
+      return;
+    }
+
+    ref.read(analyticsServiceProvider).trackEvent('Flash Started', {
+      ..._flashEventProps(),
+      'force': force,
+    });
 
     state = state.copyWith(
       status: FlashingStatus.locating,
@@ -838,6 +865,9 @@ class FlashingController extends _$FlashingController {
       await connectivity.bindToWiFi();
 
       // 3. Upload
+      if (!_ensureDeviceAddress(configState.value!.activeIp)) {
+        throw const _DeviceAddressLost();
+      }
       final deviceRepo = ref.read(deviceRepositoryProvider);
       final isTx = state.selectedTarget?.deviceType == 'TX';
 
@@ -860,8 +890,8 @@ class FlashingController extends _$FlashingController {
       ref.read(isFlashingProvider.notifier).setFlashing(false);
       state = state.copyWith(status: FlashingStatus.success, progress: 1.0);
       ref.read(analyticsServiceProvider).trackEvent('Firmware Flashed', {
-        'target': state.selectedTarget?.name ?? 'Unknown',
-        'version': state.selectedVersion ?? 'Unknown',
+        ..._flashEventProps(),
+        'force': force,
       });
     } catch (e) {
       final isMismatch = e.toString().contains('mismatch');
@@ -877,28 +907,83 @@ class FlashingController extends _$FlashingController {
           state.status != FlashingStatus.uploading &&
           state.status != FlashingStatus.finalizing;
 
+      final detail = describeFailure(e);
       final FlashError? error = isMismatch
           ? null
+          : e is _DeviceAddressLost
+          ? const DeviceAddressMissing()
+          : e is FirmwareImageException
+          ? InvalidFirmwareImage(detail)
           : e is FlashUnconfirmedException
           ? FlashUnconfirmed(e.cause)
           : failedBeforeUpload && _isOffline(e)
           ? const OfflineMissingFiles(duringFlash: true)
-          : FlashFailed(describeFailure(e));
+          : switch (failureCode(e)) {
+              'no_host' => const DeviceAddressMissing(),
+              'wrong_magic_byte' => ImageRejectedByDevice(detail),
+              'not_enough_space' => ImageTooLargeForDevice(detail),
+              _ => FlashFailed(detail),
+            };
 
       state = state.copyWith(
         status: isMismatch ? FlashingStatus.mismatch : FlashingStatus.error,
         error: error,
         progress: 0.0,
       );
-      ref.read(analyticsServiceProvider).trackEvent('Firmware Flash Error', {
-        'errorType': error?.code ?? 'target_mismatch',
-        'error': describeFailure(e),
-      });
+      _trackFlashError(
+        error,
+        detail,
+        errorCode: failureCode(e),
+        force: force,
+        imageSize: state.cachedPayload?.length,
+      );
     } finally {
       // Restore connectivity binding and release wake lock.
       await ref.read(connectivityServiceProvider.notifier).ensureBound();
       await WakelockPlus.disable();
     }
+  }
+
+  /// Makes sure the stored device address is set before a device request,
+  /// restoring it from [connectedIp] (the address the connected config was
+  /// read from) if it was cleared. Returns false when there is no address.
+  bool _ensureDeviceAddress(String? connectedIp) {
+    if (ref.read(targetIpProvider) case final ip? when ip.isNotEmpty) {
+      return true;
+    }
+    if (connectedIp == null || connectedIp.isEmpty) return false;
+    _log.warning('Device address was cleared; restoring $connectedIp.');
+    ref.read(targetIpProvider.notifier).updateIp(connectedIp);
+    return true;
+  }
+
+  /// Properties every flash event carries, so the dashboard can attribute
+  /// attempts, successes and errors to the target without guessing.
+  Map<String, Object> _flashEventProps() {
+    final target = state.selectedTarget;
+    return {
+      'target': target?.name ?? 'Unknown',
+      'version': state.selectedVersion ?? 'Unknown',
+      'platform': target?.platform ?? 'Unknown',
+      'isTx': target?.deviceType == 'TX',
+    };
+  }
+
+  void _trackFlashError(
+    FlashError? error,
+    String detail, {
+    String? errorCode,
+    bool force = false,
+    int? imageSize,
+  }) {
+    ref.read(analyticsServiceProvider).trackEvent('Firmware Flash Error', {
+      ..._flashEventProps(),
+      'errorType': error?.code ?? 'target_mismatch',
+      'errorCode': errorCode ?? error?.code ?? 'target_mismatch',
+      'error': detail,
+      'force': force,
+      'imageSize': ?imageSize,
+    });
   }
 
   /// Whether [e] looks like the phone had no route to the internet, e.g.
@@ -929,4 +1014,12 @@ class FlashingController extends _$FlashingController {
   /// attempt.
   Future<void> forceUpdate() =>
       flash(force: true, ignoreMissingBindPhrase: true);
+}
+
+/// The device address was lost between the pre-flight check and the upload.
+class _DeviceAddressLost implements Exception {
+  const _DeviceAddressLost();
+
+  @override
+  String toString() => 'No device address';
 }

@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import 'core/theme/app_theme.dart';
 import 'router.dart';
 import 'core/networking/connectivity_service.dart';
@@ -37,7 +38,9 @@ class _AppContent extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(goRouterProvider);
     final lifecycleState = useAppLifecycleState();
-    final appLocale = ref.watch(settingsControllerProvider.select((s) => s.appLocale));
+    final appLocale = ref.watch(
+      settingsControllerProvider.select((s) => s.appLocale),
+    );
 
     // Clean up keyboard focus when the app drops into background to prevent ghost notifications
     useEffect(() {
@@ -72,6 +75,7 @@ class _AppContent extends HookConsumerWidget {
       debugShowCheckedModeBanner: false,
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: resolveAppLocale,
       locale: appLocale != null ? Locale(appLocale) : null,
     );
   }

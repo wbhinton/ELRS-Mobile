@@ -377,6 +377,11 @@ class ConfigViewModel extends _$ConfigViewModel {
           .fetchConfig(ip, cancelToken: _heartbeatCancelToken, quick: true);
       if (!ref.mounted) return false;
       final fresh = config.copyWith(activeIp: ip);
+      // Always re-publish the address, even when nothing else changed: a
+      // connectivity change clears it (see the connectivity listener), and a
+      // config shown with no address makes every request, flashing
+      // included, go out without a host.
+      ref.read(targetIpProvider.notifier).updateIp(ip);
       if (fresh != state.value) {
         final previous = state.value?.effectiveProductName;
         if (previous != null && previous != fresh.effectiveProductName) {
@@ -385,7 +390,6 @@ class ConfigViewModel extends _$ConfigViewModel {
             '${fresh.effectiveProductName}.',
           );
         }
-        ref.read(targetIpProvider.notifier).updateIp(ip);
         state = AsyncValue.data(fresh);
       }
       return true;

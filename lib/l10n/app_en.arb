@@ -266,6 +266,22 @@
   "@flashErrorDownloadFailed": {
     "description": "Headline shown when building or saving a firmware binary fails. The technical reason is shown untranslated underneath."
   },
+  "flashErrorDeviceAddressMissing": "Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn't reconnect, rejoin the device's WiFi hotspot or check that it is on your WiFi network.",
+  "@flashErrorDeviceAddressMissing": {
+    "description": "Error shown when the app no longer knows the device's network address at the moment of flashing, usually after a WiFi change. Nothing was sent to the device."
+  },
+  "flashErrorInvalidImage": "The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.",
+  "@flashErrorInvalidImage": {
+    "description": "Error shown when the app's own check of the firmware image fails before upload, e.g. a corrupt cached file. 'Firmware Manager' is the title of a screen in the app: use exactly the same translation as firmwareManagerLabel, inflected only as grammar requires."
+  },
+  "flashErrorWrongMagicByte": "The device rejected this firmware because it isn't built for the device's chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.",
+  "@flashErrorWrongMagicByte": {
+    "description": "Error shown when the device refuses the firmware image because its header does not match the chip (the device reports 'Wrong Magic Byte'). The device is unchanged. The device's own message is shown untranslated underneath."
+  },
+  "flashErrorNotEnoughSpace": "The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.",
+  "@flashErrorNotEnoughSpace": {
+    "description": "Error shown when the device reports 'Not Enough Space' for the firmware image. 'ExpressLRS Configurator' and 'EdgeTX' are product names: do not translate them. The device's own message is shown untranslated underneath."
+  },
   "validationSsidTooLong": "SSID must be 32 characters or less",
   "@validationSsidTooLong": {
     "description": "Validation error under the WiFi network name (SSID) field."
