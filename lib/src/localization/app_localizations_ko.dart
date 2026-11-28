@@ -542,6 +542,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get forceFlashLabel => '강제 플래싱';
 
   @override
+  String get useConnectedDeviceLabel => 'Use Connected Device';
+
+  @override
+  String connectedDeviceTargetHint(String targetName) {
+    return 'Connected device: $targetName';
+  }
+
+  @override
+  String targetAutoUpdatedSnackbar(String targetName) {
+    return 'Target set to $targetName for the connected device';
+  }
+
+  @override
   String get noBindPhraseTitle => '바인딩 문구 없음';
 
   @override

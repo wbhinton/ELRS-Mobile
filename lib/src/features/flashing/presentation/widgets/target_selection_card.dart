@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../config/domain/runtime_config_model.dart';
+import '../../../config/presentation/config_view_model.dart';
 import '../../domain/target_definition.dart';
+import '../../utils/device_target_match.dart';
 import '../flashing_controller.dart';
 import '../target_selectors.dart';
 
@@ -28,6 +31,18 @@ class TargetSelectionCard extends ConsumerWidget {
     final selectedTarget = ref.watch(
       flashingControllerProvider.select((s) => s.selectedTarget),
     );
+
+    // Offer the connected device's target when it's a different product from
+    // the one selected, e.g. after moving on to the next receiver.
+    final detectedTarget = ref.watch(connectedDeviceTargetProvider);
+    final deviceName = ref.watch(
+      configViewModelProvider.select((c) => c.value?.effectiveProductName),
+    );
+    final offerDetected =
+        detectedTarget != null &&
+        deviceName != null &&
+        (selectedTarget == null ||
+            !targetMatchesDevice(selectedTarget, deviceName));
 
     return Card(
       child: Padding(
@@ -125,6 +140,21 @@ class TargetSelectionCard extends ConsumerWidget {
                     },
               isExpanded: true,
             ),
+            if (offerDetected) ...[
+              const SizedBox(height: 12),
+              Text(
+                l10n.connectedDeviceTargetHint(detectedTarget.name),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                icon: const Icon(Icons.sync),
+                label: Text(l10n.useConnectedDeviceLabel),
+                onPressed: () => ref
+                    .read(flashingControllerProvider.notifier)
+                    .useConnectedDeviceTarget(),
+              ),
+            ],
           ],
         ),
       ),

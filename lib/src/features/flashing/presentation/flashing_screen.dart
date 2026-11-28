@@ -16,6 +16,7 @@ import '../../backpack/presentation/backpack_flash_controller.dart';
 import '../../backpack/presentation/backpack_flash_form.dart';
 import '../../config/domain/device_identity.dart';
 import '../../config/state/connected_backpack_provider.dart';
+import 'target_selectors.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../config/presentation/config_view_model.dart';
 import '../../config/domain/runtime_config_model.dart';
@@ -72,6 +73,21 @@ class FlashingScreen extends HookConsumerWidget {
       },
     );
 
+    // Tell the pilot when a newly connected device replaced the target that
+    // was auto-filled for the previous one, so the change isn't silent.
+    ref.listen<FlashingState>(flashingControllerProvider, (previous, next) {
+      final replaced = previous?.selectedTarget;
+      final target = next.selectedTarget;
+      if (next.targetAutoSelected &&
+          replaced != null &&
+          target != null &&
+          replaced != target) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.targetAutoUpdatedSnackbar(target.name))),
+        );
+      }
+    });
+
     // Listen for flashing state events
     ref.listen<FlashingState>(
       flashingControllerProvider,
@@ -88,6 +104,16 @@ class FlashingScreen extends HookConsumerWidget {
               ),
               content: Text(l10n.targetMismatchMessage),
               actions: [
+                if (ref.read(connectedDeviceTargetProvider) != null)
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(dialogContext);
+                      ref
+                          .read(flashingControllerProvider.notifier)
+                          .useConnectedDeviceTarget();
+                    },
+                    child: Text(l10n.useConnectedDeviceLabel.toUpperCase()),
+                  ),
                 TextButton(
                   onPressed: () {
                     Navigator.pop(dialogContext);

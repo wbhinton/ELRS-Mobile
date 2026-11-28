@@ -544,6 +544,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get forceFlashLabel => '強制書き込み';
 
   @override
+  String get useConnectedDeviceLabel => 'Use Connected Device';
+
+  @override
+  String connectedDeviceTargetHint(String targetName) {
+    return 'Connected device: $targetName';
+  }
+
+  @override
+  String targetAutoUpdatedSnackbar(String targetName) {
+    return 'Target set to $targetName for the connected device';
+  }
+
+  @override
   String get noBindPhraseTitle => 'バインドフレーズがありません';
 
   @override

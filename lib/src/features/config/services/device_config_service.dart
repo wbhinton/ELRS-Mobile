@@ -21,6 +21,11 @@ class DeviceConfigService {
 
   DeviceConfigService(this._dio);
 
+  /// Connect timeout for short probes. Without it an unreachable address
+  /// holds the shared, one-at-a-time device request queue for the Dio
+  /// default of 30s.
+  static const _probeConnectTimeout = Duration(seconds: 3);
+
   /// Probes the device with a lightweight GET request for hardware metadata to securely verify heartbeat.
   ///
   /// `/hardware.json` only exists on unified-target firmware (3.2.x+ with
@@ -33,6 +38,7 @@ class DeviceConfigService {
         'http://$ip/hardware.json',
         cancelToken: cancelToken,
         options: Options(
+          connectTimeout: _probeConnectTimeout,
           sendTimeout: const Duration(seconds: 2),
           receiveTimeout: const Duration(seconds: 2),
         ),
@@ -52,6 +58,7 @@ class DeviceConfigService {
         'http://$ip/',
         cancelToken: cancelToken,
         options: Options(
+          connectTimeout: _probeConnectTimeout,
           sendTimeout: const Duration(seconds: 2),
           receiveTimeout: const Duration(seconds: 2),
         ),
@@ -69,18 +76,29 @@ class DeviceConfigService {
   /// falls back to [_fetchLegacyConfig], which reconstructs an equivalent
   /// config from `/target` (and best-effort `/mode.json`) — the endpoints
   /// 3.0.x firmware actually serves.
+  ///
+  /// [quick] bounds the request with probe-length timeouts and skips logging
+  /// the raw JSON, for the periodic heartbeat read of a connected device.
   Future<RuntimeConfig> fetchConfig(
     String ip, {
     CancelToken? cancelToken,
+    bool quick = false,
   }) async {
     try {
       final response = await _dio.get(
         'http://$ip/config',
         cancelToken: cancelToken,
+        options: quick
+            ? Options(
+                connectTimeout: _probeConnectTimeout,
+                sendTimeout: const Duration(seconds: 2),
+                receiveTimeout: const Duration(seconds: 5),
+              )
+            : null,
       );
       if (response.statusCode == 200) {
         final data = response.data;
-        _log.info('Raw Device Config JSON: $data');
+        if (!quick) _log.info('Raw Device Config JSON: $data');
 
         if (data is Map<String, dynamic>) {
           return _parseRxTxConfig(data);
@@ -139,10 +157,15 @@ class DeviceConfigService {
   ///    RX/TX exactly as [fetchConfig] does.
   ///
   /// Logs only IP, kind, TXT target and source; never config contents.
+  ///
+  /// [quick] bounds the `/config` read with probe-length timeouts and skips
+  /// the classification log, for the periodic heartbeat read of a connected
+  /// device.
   Future<DeviceIdentity> identifyDevice(
     String ip, {
     MdnsDeviceRecord? record,
     CancelToken? cancelToken,
+    bool quick = false,
   }) async {
     final txtKind = record?.kind;
 
@@ -175,6 +198,13 @@ class DeviceConfigService {
       final response = await _dio.get(
         'http://$ip/config',
         cancelToken: cancelToken,
+        options: quick
+            ? Options(
+                connectTimeout: _probeConnectTimeout,
+                sendTimeout: const Duration(seconds: 2),
+                receiveTimeout: const Duration(seconds: 5),
+              )
+            : null,
       );
       if (response.statusCode != 200) {
         throw Exception(
@@ -192,16 +222,18 @@ class DeviceConfigService {
           productName: config['product_name'] as String?,
           source: DeviceIdentitySource.http,
         );
-        _logClassification(ip, null, null, identity.source);
+        if (!quick) _logClassification(ip, null, null, identity.source);
         return BackpackDevice(identity);
       }
       final parsed = _parseRxTxConfig(data);
-      _logClassification(
-        ip,
-        DeviceKind.rxTx,
-        record?.target,
-        DeviceIdentitySource.http,
-      );
+      if (!quick) {
+        _logClassification(
+          ip,
+          DeviceKind.rxTx,
+          record?.target,
+          DeviceIdentitySource.http,
+        );
+      }
       return RxTxDevice(parsed);
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
@@ -209,12 +241,14 @@ class DeviceConfigService {
           '$ip has no /config endpoint — trying legacy fallback (pre-3.1.0 firmware).',
         );
         final legacy = await _fetchLegacyConfig(ip, cancelToken: cancelToken);
-        _logClassification(
-          ip,
-          DeviceKind.rxTx,
-          record?.target,
-          DeviceIdentitySource.http,
-        );
+        if (!quick) {
+          _logClassification(
+            ip,
+            DeviceKind.rxTx,
+            record?.target,
+            DeviceIdentitySource.http,
+          );
+        }
         return RxTxDevice(legacy);
       }
       throw Exception('Failed to reach device at $ip: $e');
@@ -297,6 +331,7 @@ class DeviceConfigService {
         'http://$ip/mode.json',
         cancelToken: cancelToken,
         options: Options(
+          connectTimeout: _probeConnectTimeout,
           sendTimeout: const Duration(seconds: 2),
           receiveTimeout: const Duration(seconds: 2),
         ),

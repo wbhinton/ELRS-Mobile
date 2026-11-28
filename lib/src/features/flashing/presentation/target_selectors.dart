@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../data/targets_provider.dart';
 import '../domain/target_definition.dart';
+import '../utils/device_target_match.dart';
+import '../../config/domain/runtime_config_model.dart';
+import '../../config/presentation/config_view_model.dart';
 import 'flashing_controller.dart';
 import '../../settings/presentation/settings_controller.dart';
 
@@ -121,4 +124,18 @@ List<TargetDefinition> availableTargetsList(Ref ref) {
     loading: () => [],
     error: (_, _) => [],
   );
+}
+
+/// The catalog target for the product the connected device reports, or null
+/// when no device is connected, it reports no product name, or the catalog
+/// has no entry for it.
+@riverpod
+TargetDefinition? connectedDeviceTarget(Ref ref) {
+  final deviceName = ref.watch(
+    configViewModelProvider.select((c) => c.value?.effectiveProductName),
+  );
+  if (deviceName == null) return null;
+  final targets = ref.watch(targetsProvider).value;
+  if (targets == null) return null;
+  return findTargetForDevice(targets, deviceName);
 }

@@ -81,7 +81,7 @@ final class ConfigViewModelProvider
   ConfigViewModel create() => ConfigViewModel();
 }
 
-String _$configViewModelHash() => r'41b5106523f0119572b6c87b75c660a3811102ab';
+String _$configViewModelHash() => r'747b4b6dffb1997aff864370708ea9d8e8f014c5';
 
 abstract class _$ConfigViewModel extends $AsyncNotifier<RuntimeConfig?> {
   FutureOr<RuntimeConfig?> build();
