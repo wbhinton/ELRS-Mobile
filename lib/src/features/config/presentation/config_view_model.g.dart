@@ -81,13 +81,13 @@ final class ConfigViewModelProvider
   ConfigViewModel create() => ConfigViewModel();
 }
 
-String _$configViewModelHash() => r'69e1f24b617c4a87d77b643d794ea0b426d0101c';
+String _$configViewModelHash() => r'b6fc6193c7d926a31ab5ff8692d81cf7de49270b';
 
 abstract class _$ConfigViewModel extends $AsyncNotifier<RuntimeConfig?> {
   FutureOr<RuntimeConfig?> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<RuntimeConfig?>, RuntimeConfig?>;
     final element =
         ref.element
@@ -97,6 +97,6 @@ abstract class _$ConfigViewModel extends $AsyncNotifier<RuntimeConfig?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
