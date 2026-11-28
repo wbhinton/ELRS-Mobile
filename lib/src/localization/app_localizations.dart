@@ -1106,6 +1106,15 @@ abstract class AppLocalizations {
   /// **'The Backpack refused this firmware because it does not match the hardware it is running. You selected {selectedProduct}. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?'**
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct);
 
+  /// Body of the confirmation dialog shown before flashing a Backpack that reports a firmware target name not used by any product the app knows, typically factory firmware. deviceTarget is the raw name the device reported; selectedProduct is the product the pilot selected.
+  ///
+  /// In en, this message translates to:
+  /// **'This Backpack reports the firmware target {deviceTarget}, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure {selectedProduct} is your hardware before flashing.'**
+  String backpackTargetUnrecognisedMessage(
+    String deviceTarget,
+    String selectedProduct,
+  );
+
   /// Dangerous dialog button that flashes firmware even though the target does not match the device, overriding the safety check. Displayed in uppercase.
   ///
   /// In en, this message translates to:

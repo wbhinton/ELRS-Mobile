@@ -578,6 +578,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String backpackTargetUnrecognisedMessage(
+    String deviceTarget,
+    String selectedProduct,
+  ) {
+    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
+  }
+
+  @override
   String get forceFlashLabel => 'FORCER LE FLASH';
 
   @override

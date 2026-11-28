@@ -44,12 +44,21 @@ final class TargetMismatch extends BackpackPendingCheck {
   final bool reportedByDevice;
 }
 
-/// The Backpack reported no target, so the selection cannot be verified.
+/// The selection cannot be verified against the Backpack: it reported no
+/// target, or one that no product in the catalog uses ([reportedTarget]).
+/// Factory-installed firmware often reports a vendor name of its own (a
+/// RadioMaster Pocket's stock Backpack reports `DUPLETX_TX_BACKPACK`), so an
+/// unrecognised name says nothing about whether the selection is right.
 final class TargetUnverified extends BackpackPendingCheck {
   const TargetUnverified({
     required super.selectedFirmware,
     required super.selectedProduct,
+    this.reportedTarget,
   });
+
+  /// The target name the Backpack reported, when it reported one the catalog
+  /// doesn't know.
+  final String? reportedTarget;
 }
 
 sealed class BackpackPreflight {
@@ -144,11 +153,18 @@ BackpackPreflight evaluateBackpackPreflight({
     return const PreflightPass(BackpackTargetCheck.unverified);
   }
 
+  // Only a target some catalog product uses can contradict the selection.
+  final recognised =
+      deviceTarget != null &&
+      catalog.any(
+        (t) => t.firmware.toLowerCase() == deviceTarget.toLowerCase(),
+      );
   return PreflightConfirm(
-    deviceTarget == null
+    !recognised
         ? TargetUnverified(
             selectedFirmware: target.firmware,
             selectedProduct: target.productName,
+            reportedTarget: deviceTarget,
           )
         : TargetMismatch(
             deviceTarget: deviceTarget,

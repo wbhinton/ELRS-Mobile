@@ -598,6 +598,9 @@ class BackpackFlashController extends _$BackpackFlashController {
     'version': version,
     'platform': target.platform,
     if (targetCheck != null) 'targetCheck': targetCheck.code,
+    // What the Backpack itself reported, to learn the names factory
+    // firmware uses for targets the catalog doesn't know.
+    'deviceTarget': ref.read(connectedBackpackProvider)?.target ?? 'Unknown',
   };
 
   void _trackError(

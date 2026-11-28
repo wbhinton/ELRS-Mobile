@@ -333,6 +333,7 @@ void main() {
           'version': _version,
           'platform': 'esp8285',
           'targetCheck': 'matched',
+          'deviceTarget': 'ESP_TX_Backpack',
         });
         final sent = jsonEncode(props);
         for (final secret in [_bindPhrase, _ssid, _password]) {

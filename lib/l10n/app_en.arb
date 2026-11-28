@@ -484,6 +484,20 @@
       }
     }
   },
+  "backpackTargetUnrecognisedMessage": "This Backpack reports the firmware target {deviceTarget}, which the app doesn't recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure {selectedProduct} is your hardware before flashing.",
+  "@backpackTargetUnrecognisedMessage": {
+    "description": "Body of the confirmation dialog shown before flashing a Backpack that reports a firmware target name not used by any product the app knows, typically factory firmware. deviceTarget is the raw name the device reported; selectedProduct is the product the pilot selected.",
+    "placeholders": {
+      "deviceTarget": {
+        "type": "String",
+        "example": "DUPLETX_TX_BACKPACK"
+      },
+      "selectedProduct": {
+        "type": "String",
+        "example": "RadioMaster Pocket 2.4GHz TX"
+      }
+    }
+  },
   "forceFlashLabel": "Force Flash",
   "@forceFlashLabel": {
     "description": "Dangerous dialog button that flashes firmware even though the target does not match the device, overriding the safety check. Displayed in uppercase."
