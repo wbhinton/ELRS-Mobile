@@ -271,7 +271,10 @@ void main() {
         configViewModelProvider.overrideWith(
           rxTxConnected ? _RxTxConnected.new : _NoRxTx.new,
         ),
-        connectedBackpackProvider.overrideWithValue(backpack),
+        // Without a fixed Backpack the real provider is used, starting empty,
+        // so a test can connect and swap Backpacks through its notifier.
+        if (backpack != null)
+          connectedBackpackProvider.overrideWithValue(backpack),
         connectivityServiceProvider.overrideWith(() => connectivity),
         screenWakelockProvider.overrideWithValue(wakelock),
         analyticsServiceProvider.overrideWithValue(analytics),
@@ -759,6 +762,69 @@ void main() {
       await controllerOf(vrx).selectVersion(_version);
       controllerOf(vrx).autoSelectFromConnectedBackpack();
       expect(stateOf(vrx).selectedTarget, isNull);
+    });
+  });
+
+  group('auto-select across Backpack swaps', () {
+    void connect(ProviderContainer c, String productName) => c
+        .read(connectedBackpackProvider.notifier)
+        .set(_identity(productName: productName));
+
+    test('replaces an auto-filled target when a different Backpack connects',
+        () async {
+      cacheRelease();
+      final c = containerWith();
+      await controllerOf(c).selectVersion(_version);
+
+      connect(c, 'RadioMaster Zorro Backpack');
+      controllerOf(c).autoSelectFromConnectedBackpack();
+      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+      expect(stateOf(c).targetAutoSelected, isTrue);
+
+      connect(c, 'RadioMaster C3 Backpack');
+      controllerOf(c).autoSelectFromConnectedBackpack();
+      expect(stateOf(c).selectedTarget?.targetKey, 'c3_backpack');
+      expect(stateOf(c).targetAutoSelected, isTrue);
+    });
+
+    test('keeps the auto-filled target when the new name matches nothing',
+        () async {
+      cacheRelease();
+      final c = containerWith();
+      await controllerOf(c).selectVersion(_version);
+
+      connect(c, 'RadioMaster Zorro Backpack');
+      controllerOf(c).autoSelectFromConnectedBackpack();
+      connect(c, 'Some Other Backpack');
+      controllerOf(c).autoSelectFromConnectedBackpack();
+
+      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+    });
+
+    test('never replaces a target the pilot picked by hand', () async {
+      cacheRelease();
+      final c = containerWith();
+      await select(c, 'zorro_backpack');
+      expect(stateOf(c).targetAutoSelected, isFalse);
+
+      connect(c, 'RadioMaster C3 Backpack');
+      controllerOf(c).autoSelectFromConnectedBackpack();
+
+      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+    });
+
+    test('a release change that keeps the target keeps it auto-filled',
+        () async {
+      cacheRelease();
+      final c = containerWith();
+      await controllerOf(c).selectVersion(_version);
+      connect(c, 'RadioMaster Zorro Backpack');
+      controllerOf(c).autoSelectFromConnectedBackpack();
+
+      await controllerOf(c).selectVersion(_version);
+
+      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+      expect(stateOf(c).targetAutoSelected, isTrue);
     });
   });
 

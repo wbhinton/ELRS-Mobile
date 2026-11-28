@@ -42,6 +42,11 @@ abstract class BackpackFlashState with _$BackpackFlashState {
     @Default(DeviceKind.txBackpack) DeviceKind selectedKind,
     String? selectedVendor,
     BackpackTarget? selectedTarget,
+
+    /// True while [selectedTarget] was filled in from the connected Backpack
+    /// rather than picked by the pilot. Only an auto-filled target is
+    /// replaced when a different Backpack connects.
+    @Default(false) bool targetAutoSelected,
     String? selectedVersion,
 
     /// Every entry of the selected release's catalog, any kind.
@@ -127,6 +132,7 @@ class BackpackFlashController extends _$BackpackFlashController {
       selectedKind: kind,
       selectedVendor: null,
       selectedTarget: null,
+      targetAutoSelected: false,
       status: BackpackFlashStatus.idle,
       error: null,
       pendingCheck: null,
@@ -138,16 +144,20 @@ class BackpackFlashController extends _$BackpackFlashController {
     state = state.copyWith(
       selectedVendor: vendor,
       selectedTarget: null,
+      targetAutoSelected: false,
       status: BackpackFlashStatus.idle,
       error: null,
       pendingCheck: null,
     );
   }
 
-  void selectTarget(BackpackTarget? target) {
+  void selectTarget(BackpackTarget? target) => _applyTarget(target);
+
+  void _applyTarget(BackpackTarget? target, {bool auto = false}) {
     _releaseIdleFlashLock();
     state = state.copyWith(
       selectedTarget: target,
+      targetAutoSelected: auto && target != null,
       selectedVendor: target?.vendorName ?? state.selectedVendor,
       status: BackpackFlashStatus.idle,
       error: null,
@@ -207,14 +217,21 @@ class BackpackFlashController extends _$BackpackFlashController {
     state = state.copyWith(
       catalog: catalog,
       selectedTarget: revalidated,
+      targetAutoSelected: revalidated != null && state.targetAutoSelected,
       selectedVendor: revalidated?.vendorName ?? state.selectedVendor,
     );
   }
 
   /// Selects the kind of the connected Backpack when the app can flash it, then
   /// its product when exactly one catalog entry matches the reported
-  /// `product_name`. Never overrides a target the pilot already chose.
+  /// `product_name`.
+  ///
+  /// Never overrides a target the pilot picked by hand. A target that was
+  /// itself auto-filled is replaced when a different Backpack connects, so
+  /// moving between Backpacks doesn't leave the previous one's target behind.
+  /// Nothing changes while a flash is running.
   void autoSelectFromConnectedBackpack() {
+    if (_flashInFlight) return;
     final identity = ref.read(connectedBackpackProvider);
     if (identity == null) return;
 
@@ -225,7 +242,13 @@ class BackpackFlashController extends _$BackpackFlashController {
     }
 
     final productName = identity.productName?.toLowerCase();
-    if (state.selectedTarget != null || productName == null) return;
+    if (productName == null) return;
+    final current = state.selectedTarget;
+    if (current != null &&
+        (!state.targetAutoSelected ||
+            current.productName.toLowerCase() == productName)) {
+      return;
+    }
     final matches = [
       for (final t in state.catalog)
         if (t.isSelectable &&
@@ -235,7 +258,7 @@ class BackpackFlashController extends _$BackpackFlashController {
     ];
     if (matches.length == 1) {
       _log.info('Auto-selected Backpack ${matches.single.targetKey}');
-      selectTarget(matches.single);
+      _applyTarget(matches.single, auto: true);
     }
   }
 

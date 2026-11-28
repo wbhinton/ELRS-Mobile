@@ -15,7 +15,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BackpackFlashState implements DiagnosticableTreeMixin {
 
- DeviceKind get selectedKind; String? get selectedVendor; BackpackTarget? get selectedTarget; String? get selectedVersion;/// Every entry of the selected release's catalog, any kind.
+ DeviceKind get selectedKind; String? get selectedVendor; BackpackTarget? get selectedTarget;/// True while [selectedTarget] was filled in from the connected Backpack
+/// rather than picked by the pilot. Only an auto-filled target is
+/// replaced when a different Backpack connects.
+ bool get targetAutoSelected; String? get selectedVersion;/// Every entry of the selected release's catalog, any kind.
  List<BackpackTarget> get catalog; BackpackFlashStatus get status; double get progress; FlashError? get error;/// Set while [status] is `awaitingConfirmation`.
  BackpackPendingCheck? get pendingCheck; FieldValidationError? get bindPhraseError; FieldValidationError? get wifiSsidError; FieldValidationError? get wifiPasswordError; String? get autosavingField;
 /// Create a copy of BackpackFlashState
@@ -30,26 +33,26 @@ void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   final _this = this as BackpackFlashState;
   properties
     ..add(DiagnosticsProperty('type', 'BackpackFlashState'))
-    ..add(DiagnosticsProperty('selectedKind', _this.selectedKind))..add(DiagnosticsProperty('selectedVendor', _this.selectedVendor))..add(DiagnosticsProperty('selectedTarget', _this.selectedTarget))..add(DiagnosticsProperty('selectedVersion', _this.selectedVersion))..add(DiagnosticsProperty('catalog', _this.catalog))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('progress', _this.progress))..add(DiagnosticsProperty('error', _this.error))..add(DiagnosticsProperty('pendingCheck', _this.pendingCheck))..add(DiagnosticsProperty('bindPhraseError', _this.bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', _this.wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', _this.wifiPasswordError))..add(DiagnosticsProperty('autosavingField', _this.autosavingField));
+    ..add(DiagnosticsProperty('selectedKind', _this.selectedKind))..add(DiagnosticsProperty('selectedVendor', _this.selectedVendor))..add(DiagnosticsProperty('selectedTarget', _this.selectedTarget))..add(DiagnosticsProperty('targetAutoSelected', _this.targetAutoSelected))..add(DiagnosticsProperty('selectedVersion', _this.selectedVersion))..add(DiagnosticsProperty('catalog', _this.catalog))..add(DiagnosticsProperty('status', _this.status))..add(DiagnosticsProperty('progress', _this.progress))..add(DiagnosticsProperty('error', _this.error))..add(DiagnosticsProperty('pendingCheck', _this.pendingCheck))..add(DiagnosticsProperty('bindPhraseError', _this.bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', _this.wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', _this.wifiPasswordError))..add(DiagnosticsProperty('autosavingField', _this.autosavingField));
 }
 
 @override
 bool operator ==(Object other) {
   final _this = this as BackpackFlashState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackFlashState&&(identical(other.selectedKind, _this.selectedKind) || other.selectedKind == _this.selectedKind)&&(identical(other.selectedVendor, _this.selectedVendor) || other.selectedVendor == _this.selectedVendor)&&(identical(other.selectedTarget, _this.selectedTarget) || other.selectedTarget == _this.selectedTarget)&&(identical(other.selectedVersion, _this.selectedVersion) || other.selectedVersion == _this.selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, _this.catalog)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.pendingCheck, _this.pendingCheck) || other.pendingCheck == _this.pendingCheck)&&(identical(other.bindPhraseError, _this.bindPhraseError) || other.bindPhraseError == _this.bindPhraseError)&&(identical(other.wifiSsidError, _this.wifiSsidError) || other.wifiSsidError == _this.wifiSsidError)&&(identical(other.wifiPasswordError, _this.wifiPasswordError) || other.wifiPasswordError == _this.wifiPasswordError)&&(identical(other.autosavingField, _this.autosavingField) || other.autosavingField == _this.autosavingField));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BackpackFlashState&&(identical(other.selectedKind, _this.selectedKind) || other.selectedKind == _this.selectedKind)&&(identical(other.selectedVendor, _this.selectedVendor) || other.selectedVendor == _this.selectedVendor)&&(identical(other.selectedTarget, _this.selectedTarget) || other.selectedTarget == _this.selectedTarget)&&(identical(other.targetAutoSelected, _this.targetAutoSelected) || other.targetAutoSelected == _this.targetAutoSelected)&&(identical(other.selectedVersion, _this.selectedVersion) || other.selectedVersion == _this.selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, _this.catalog)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.pendingCheck, _this.pendingCheck) || other.pendingCheck == _this.pendingCheck)&&(identical(other.bindPhraseError, _this.bindPhraseError) || other.bindPhraseError == _this.bindPhraseError)&&(identical(other.wifiSsidError, _this.wifiSsidError) || other.wifiSsidError == _this.wifiSsidError)&&(identical(other.wifiPasswordError, _this.wifiPasswordError) || other.wifiPasswordError == _this.wifiPasswordError)&&(identical(other.autosavingField, _this.autosavingField) || other.autosavingField == _this.autosavingField));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BackpackFlashState;
-  return Object.hash(runtimeType,_this.selectedKind,_this.selectedVendor,_this.selectedTarget,_this.selectedVersion,const DeepCollectionEquality().hash(_this.catalog),_this.status,_this.progress,_this.error,_this.pendingCheck,_this.bindPhraseError,_this.wifiSsidError,_this.wifiPasswordError,_this.autosavingField);
+  return Object.hash(runtimeType,_this.selectedKind,_this.selectedVendor,_this.selectedTarget,_this.targetAutoSelected,_this.selectedVersion,const DeepCollectionEquality().hash(_this.catalog),_this.status,_this.progress,_this.error,_this.pendingCheck,_this.bindPhraseError,_this.wifiSsidError,_this.wifiPasswordError,_this.autosavingField);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
   final _this = this as BackpackFlashState;
-  return 'BackpackFlashState(selectedKind: ${_this.selectedKind}, selectedVendor: ${_this.selectedVendor}, selectedTarget: ${_this.selectedTarget}, selectedVersion: ${_this.selectedVersion}, catalog: ${_this.catalog}, status: ${_this.status}, progress: ${_this.progress}, error: ${_this.error}, pendingCheck: ${_this.pendingCheck}, bindPhraseError: ${_this.bindPhraseError}, wifiSsidError: ${_this.wifiSsidError}, wifiPasswordError: ${_this.wifiPasswordError}, autosavingField: ${_this.autosavingField})';
+  return 'BackpackFlashState(selectedKind: ${_this.selectedKind}, selectedVendor: ${_this.selectedVendor}, selectedTarget: ${_this.selectedTarget}, targetAutoSelected: ${_this.targetAutoSelected}, selectedVersion: ${_this.selectedVersion}, catalog: ${_this.catalog}, status: ${_this.status}, progress: ${_this.progress}, error: ${_this.error}, pendingCheck: ${_this.pendingCheck}, bindPhraseError: ${_this.bindPhraseError}, wifiSsidError: ${_this.wifiSsidError}, wifiPasswordError: ${_this.wifiPasswordError}, autosavingField: ${_this.autosavingField})';
 }
 
 
@@ -60,7 +63,7 @@ abstract mixin class $BackpackFlashStateCopyWith<$Res>  {
   factory $BackpackFlashStateCopyWith(BackpackFlashState value, $Res Function(BackpackFlashState) _then) = _$BackpackFlashStateCopyWithImpl;
 @useResult
 $Res call({
- DeviceKind selectedKind, String? selectedVendor, BackpackTarget? selectedTarget, String? selectedVersion, List<BackpackTarget> catalog, BackpackFlashStatus status, double progress, FlashError? error, BackpackPendingCheck? pendingCheck, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError, String? autosavingField
+ DeviceKind selectedKind, String? selectedVendor, BackpackTarget? selectedTarget, bool targetAutoSelected, String? selectedVersion, List<BackpackTarget> catalog, BackpackFlashStatus status, double progress, FlashError? error, BackpackPendingCheck? pendingCheck, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError, String? autosavingField
 });
 
 
@@ -77,12 +80,13 @@ class _$BackpackFlashStateCopyWithImpl<$Res>
 
 /// Create a copy of BackpackFlashState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? selectedKind = null,Object? selectedVendor = freezed,Object? selectedTarget = freezed,Object? selectedVersion = freezed,Object? catalog = null,Object? status = null,Object? progress = null,Object? error = freezed,Object? pendingCheck = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? autosavingField = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? selectedKind = null,Object? selectedVendor = freezed,Object? selectedTarget = freezed,Object? targetAutoSelected = null,Object? selectedVersion = freezed,Object? catalog = null,Object? status = null,Object? progress = null,Object? error = freezed,Object? pendingCheck = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? autosavingField = freezed,}) {
   return _then(BackpackFlashState(
 selectedKind: null == selectedKind ? _self.selectedKind : selectedKind // ignore: cast_nullable_to_non_nullable
 as DeviceKind,selectedVendor: freezed == selectedVendor ? _self.selectedVendor : selectedVendor // ignore: cast_nullable_to_non_nullable
 as String?,selectedTarget: freezed == selectedTarget ? _self.selectedTarget : selectedTarget // ignore: cast_nullable_to_non_nullable
-as BackpackTarget?,selectedVersion: freezed == selectedVersion ? _self.selectedVersion : selectedVersion // ignore: cast_nullable_to_non_nullable
+as BackpackTarget?,targetAutoSelected: null == targetAutoSelected ? _self.targetAutoSelected : targetAutoSelected // ignore: cast_nullable_to_non_nullable
+as bool,selectedVersion: freezed == selectedVersion ? _self.selectedVersion : selectedVersion // ignore: cast_nullable_to_non_nullable
 as String?,catalog: null == catalog ? _self.catalog : catalog // ignore: cast_nullable_to_non_nullable
 as List<BackpackTarget>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BackpackFlashStatus,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
@@ -189,10 +193,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DeviceKind selectedKind,  String? selectedVendor,  BackpackTarget? selectedTarget,  String? selectedVersion,  List<BackpackTarget> catalog,  BackpackFlashStatus status,  double progress,  FlashError? error,  BackpackPendingCheck? pendingCheck,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  String? autosavingField)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DeviceKind selectedKind,  String? selectedVendor,  BackpackTarget? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  List<BackpackTarget> catalog,  BackpackFlashStatus status,  double progress,  FlashError? error,  BackpackPendingCheck? pendingCheck,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  String? autosavingField)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BackpackFlashState() when $default != null:
-return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_that.selectedVersion,_that.catalog,_that.status,_that.progress,_that.error,_that.pendingCheck,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.autosavingField);case _:
+return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.catalog,_that.status,_that.progress,_that.error,_that.pendingCheck,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.autosavingField);case _:
   return orElse();
 
 }
@@ -210,10 +214,10 @@ return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DeviceKind selectedKind,  String? selectedVendor,  BackpackTarget? selectedTarget,  String? selectedVersion,  List<BackpackTarget> catalog,  BackpackFlashStatus status,  double progress,  FlashError? error,  BackpackPendingCheck? pendingCheck,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  String? autosavingField)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DeviceKind selectedKind,  String? selectedVendor,  BackpackTarget? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  List<BackpackTarget> catalog,  BackpackFlashStatus status,  double progress,  FlashError? error,  BackpackPendingCheck? pendingCheck,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  String? autosavingField)  $default,) {final _that = this;
 switch (_that) {
 case _BackpackFlashState():
-return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_that.selectedVersion,_that.catalog,_that.status,_that.progress,_that.error,_that.pendingCheck,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.autosavingField);case _:
+return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.catalog,_that.status,_that.progress,_that.error,_that.pendingCheck,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.autosavingField);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -230,10 +234,10 @@ return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DeviceKind selectedKind,  String? selectedVendor,  BackpackTarget? selectedTarget,  String? selectedVersion,  List<BackpackTarget> catalog,  BackpackFlashStatus status,  double progress,  FlashError? error,  BackpackPendingCheck? pendingCheck,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  String? autosavingField)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DeviceKind selectedKind,  String? selectedVendor,  BackpackTarget? selectedTarget,  bool targetAutoSelected,  String? selectedVersion,  List<BackpackTarget> catalog,  BackpackFlashStatus status,  double progress,  FlashError? error,  BackpackPendingCheck? pendingCheck,  FieldValidationError? bindPhraseError,  FieldValidationError? wifiSsidError,  FieldValidationError? wifiPasswordError,  String? autosavingField)?  $default,) {final _that = this;
 switch (_that) {
 case _BackpackFlashState() when $default != null:
-return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_that.selectedVersion,_that.catalog,_that.status,_that.progress,_that.error,_that.pendingCheck,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.autosavingField);case _:
+return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_that.targetAutoSelected,_that.selectedVersion,_that.catalog,_that.status,_that.progress,_that.error,_that.pendingCheck,_that.bindPhraseError,_that.wifiSsidError,_that.wifiPasswordError,_that.autosavingField);case _:
   return null;
 
 }
@@ -245,12 +249,16 @@ return $default(_that.selectedKind,_that.selectedVendor,_that.selectedTarget,_th
 
 
 class _BackpackFlashState with DiagnosticableTreeMixin implements BackpackFlashState {
-  const _BackpackFlashState({this.selectedKind = DeviceKind.txBackpack, this.selectedVendor, this.selectedTarget, this.selectedVersion,  List<BackpackTarget> catalog = const [], this.status = BackpackFlashStatus.idle, this.progress = 0.0, this.error, this.pendingCheck, this.bindPhraseError, this.wifiSsidError, this.wifiPasswordError, this.autosavingField}): _catalog = catalog;
+  const _BackpackFlashState({this.selectedKind = DeviceKind.txBackpack, this.selectedVendor, this.selectedTarget, this.targetAutoSelected = false, this.selectedVersion,  List<BackpackTarget> catalog = const [], this.status = BackpackFlashStatus.idle, this.progress = 0.0, this.error, this.pendingCheck, this.bindPhraseError, this.wifiSsidError, this.wifiPasswordError, this.autosavingField}): _catalog = catalog;
   
 
 @override@JsonKey() final  DeviceKind selectedKind;
 @override final  String? selectedVendor;
 @override final  BackpackTarget? selectedTarget;
+/// True while [selectedTarget] was filled in from the connected Backpack
+/// rather than picked by the pilot. Only an auto-filled target is
+/// replaced when a different Backpack connects.
+@override@JsonKey() final  bool targetAutoSelected;
 @override final  String? selectedVersion;
 /// Every entry of the selected release's catalog, any kind.
  final  List<BackpackTarget> _catalog;
@@ -282,23 +290,23 @@ _$BackpackFlashStateCopyWith<_BackpackFlashState> get copyWith => __$BackpackFla
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties
     ..add(DiagnosticsProperty('type', 'BackpackFlashState'))
-    ..add(DiagnosticsProperty('selectedKind', selectedKind))..add(DiagnosticsProperty('selectedVendor', selectedVendor))..add(DiagnosticsProperty('selectedTarget', selectedTarget))..add(DiagnosticsProperty('selectedVersion', selectedVersion))..add(DiagnosticsProperty('catalog', catalog))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('progress', progress))..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('pendingCheck', pendingCheck))..add(DiagnosticsProperty('bindPhraseError', bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', wifiPasswordError))..add(DiagnosticsProperty('autosavingField', autosavingField));
+    ..add(DiagnosticsProperty('selectedKind', selectedKind))..add(DiagnosticsProperty('selectedVendor', selectedVendor))..add(DiagnosticsProperty('selectedTarget', selectedTarget))..add(DiagnosticsProperty('targetAutoSelected', targetAutoSelected))..add(DiagnosticsProperty('selectedVersion', selectedVersion))..add(DiagnosticsProperty('catalog', catalog))..add(DiagnosticsProperty('status', status))..add(DiagnosticsProperty('progress', progress))..add(DiagnosticsProperty('error', error))..add(DiagnosticsProperty('pendingCheck', pendingCheck))..add(DiagnosticsProperty('bindPhraseError', bindPhraseError))..add(DiagnosticsProperty('wifiSsidError', wifiSsidError))..add(DiagnosticsProperty('wifiPasswordError', wifiPasswordError))..add(DiagnosticsProperty('autosavingField', autosavingField));
 }
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackFlashState&&(identical(other.selectedKind, selectedKind) || other.selectedKind == selectedKind)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, _catalog)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.pendingCheck, pendingCheck) || other.pendingCheck == pendingCheck)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BackpackFlashState&&(identical(other.selectedKind, selectedKind) || other.selectedKind == selectedKind)&&(identical(other.selectedVendor, selectedVendor) || other.selectedVendor == selectedVendor)&&(identical(other.selectedTarget, selectedTarget) || other.selectedTarget == selectedTarget)&&(identical(other.targetAutoSelected, targetAutoSelected) || other.targetAutoSelected == targetAutoSelected)&&(identical(other.selectedVersion, selectedVersion) || other.selectedVersion == selectedVersion)&&const DeepCollectionEquality().equals(other.catalog, _catalog)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.error, error) || other.error == error)&&(identical(other.pendingCheck, pendingCheck) || other.pendingCheck == pendingCheck)&&(identical(other.bindPhraseError, bindPhraseError) || other.bindPhraseError == bindPhraseError)&&(identical(other.wifiSsidError, wifiSsidError) || other.wifiSsidError == wifiSsidError)&&(identical(other.wifiPasswordError, wifiPasswordError) || other.wifiPasswordError == wifiPasswordError)&&(identical(other.autosavingField, autosavingField) || other.autosavingField == autosavingField));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,selectedKind,selectedVendor,selectedTarget,selectedVersion,const DeepCollectionEquality().hash(_catalog),status,progress,error,pendingCheck,bindPhraseError,wifiSsidError,wifiPasswordError,autosavingField);
+    return Object.hash(runtimeType,selectedKind,selectedVendor,selectedTarget,targetAutoSelected,selectedVersion,const DeepCollectionEquality().hash(_catalog),status,progress,error,pendingCheck,bindPhraseError,wifiSsidError,wifiPasswordError,autosavingField);
 }
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-    return 'BackpackFlashState(selectedKind: $selectedKind, selectedVendor: $selectedVendor, selectedTarget: $selectedTarget, selectedVersion: $selectedVersion, catalog: $catalog, status: $status, progress: $progress, error: $error, pendingCheck: $pendingCheck, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError, autosavingField: $autosavingField)';
+    return 'BackpackFlashState(selectedKind: $selectedKind, selectedVendor: $selectedVendor, selectedTarget: $selectedTarget, targetAutoSelected: $targetAutoSelected, selectedVersion: $selectedVersion, catalog: $catalog, status: $status, progress: $progress, error: $error, pendingCheck: $pendingCheck, bindPhraseError: $bindPhraseError, wifiSsidError: $wifiSsidError, wifiPasswordError: $wifiPasswordError, autosavingField: $autosavingField)';
 }
 
 
@@ -309,7 +317,7 @@ abstract mixin class _$BackpackFlashStateCopyWith<$Res> implements $BackpackFlas
   factory _$BackpackFlashStateCopyWith(_BackpackFlashState value, $Res Function(_BackpackFlashState) _then) = __$BackpackFlashStateCopyWithImpl;
 @override @useResult
 $Res call({
- DeviceKind selectedKind, String? selectedVendor, BackpackTarget? selectedTarget, String? selectedVersion, List<BackpackTarget> catalog, BackpackFlashStatus status, double progress, FlashError? error, BackpackPendingCheck? pendingCheck, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError, String? autosavingField
+ DeviceKind selectedKind, String? selectedVendor, BackpackTarget? selectedTarget, bool targetAutoSelected, String? selectedVersion, List<BackpackTarget> catalog, BackpackFlashStatus status, double progress, FlashError? error, BackpackPendingCheck? pendingCheck, FieldValidationError? bindPhraseError, FieldValidationError? wifiSsidError, FieldValidationError? wifiPasswordError, String? autosavingField
 });
 
 
@@ -326,12 +334,13 @@ class __$BackpackFlashStateCopyWithImpl<$Res>
 
 /// Create a copy of BackpackFlashState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? selectedKind = null,Object? selectedVendor = freezed,Object? selectedTarget = freezed,Object? selectedVersion = freezed,Object? catalog = null,Object? status = null,Object? progress = null,Object? error = freezed,Object? pendingCheck = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? autosavingField = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? selectedKind = null,Object? selectedVendor = freezed,Object? selectedTarget = freezed,Object? targetAutoSelected = null,Object? selectedVersion = freezed,Object? catalog = null,Object? status = null,Object? progress = null,Object? error = freezed,Object? pendingCheck = freezed,Object? bindPhraseError = freezed,Object? wifiSsidError = freezed,Object? wifiPasswordError = freezed,Object? autosavingField = freezed,}) {
   return _then(_BackpackFlashState(
 selectedKind: null == selectedKind ? _self.selectedKind : selectedKind // ignore: cast_nullable_to_non_nullable
 as DeviceKind,selectedVendor: freezed == selectedVendor ? _self.selectedVendor : selectedVendor // ignore: cast_nullable_to_non_nullable
 as String?,selectedTarget: freezed == selectedTarget ? _self.selectedTarget : selectedTarget // ignore: cast_nullable_to_non_nullable
-as BackpackTarget?,selectedVersion: freezed == selectedVersion ? _self.selectedVersion : selectedVersion // ignore: cast_nullable_to_non_nullable
+as BackpackTarget?,targetAutoSelected: null == targetAutoSelected ? _self.targetAutoSelected : targetAutoSelected // ignore: cast_nullable_to_non_nullable
+as bool,selectedVersion: freezed == selectedVersion ? _self.selectedVersion : selectedVersion // ignore: cast_nullable_to_non_nullable
 as String?,catalog: null == catalog ? _self._catalog : catalog // ignore: cast_nullable_to_non_nullable
 as List<BackpackTarget>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as BackpackFlashStatus,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
