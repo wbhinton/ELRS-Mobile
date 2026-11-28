@@ -23,8 +23,12 @@ const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates = [
 
 /// Languages a phone may report under another code than the app's.
 /// Norwegian is reported as `no` (generic) or `nn` (Nynorsk) as well as `nb`
-/// (Bokmål), and the app's Norwegian translation is Bokmål.
-const _languageAliases = {'no': 'nb', 'nn': 'nb'};
+/// (Bokmål), and the app's Norwegian translation is Bokmål. Older Android
+/// versions report Indonesian under its legacy code `in`.
+///
+/// Android only keeps `no`/`nn` first in the list if the APK has resources
+/// for them; see `android/app/src/main/res/values-nn/locale_marker.xml`.
+const _languageAliases = {'no': 'nb', 'nn': 'nb', 'in': 'id'};
 
 /// Picks the app language from the phone's preferred languages, in order.
 ///

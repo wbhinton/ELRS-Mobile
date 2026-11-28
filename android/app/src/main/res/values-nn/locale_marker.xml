@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Marks Norwegian (nn) as a language the app supports, so Android keeps it
+  first in the locale list it hands to Flutter. Without any resource for
+  "nn", Android moves a language it has resources for (English, or German)
+  ahead of it, and the app's Norwegian (Bokmål) translation is never chosen.
+  The app's UI text comes from Flutter; this string is not shown anywhere.
+-->
+<resources>
+    <string name="locale_marker" translatable="false">nn</string>
+</resources>

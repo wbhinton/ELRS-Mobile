@@ -91,6 +91,10 @@ void main() {
       expect(resolve([const Locale('nn', 'NO'), const Locale('de')]), 'nb');
     });
 
+    test('maps the legacy Indonesian code', () {
+      expect(resolve([const Locale('in', 'ID')]), 'id');
+    });
+
     test('matches regional variants on language', () {
       expect(resolve([const Locale('pt', 'BR')]), 'pt');
       expect(
