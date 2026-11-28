@@ -1,5 +1,7 @@
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 
+import '../../config/domain/device_identity.dart';
+import '../../config/presentation/device_kind_text.dart';
 import '../domain/flash_error.dart';
 
 export '../domain/flash_error.dart';
@@ -26,5 +28,18 @@ extension FlashErrorText on FlashError {
     InvalidFirmwareImage() => l10n.flashErrorInvalidImage,
     ImageRejectedByDevice() => l10n.flashErrorWrongMagicByte,
     ImageTooLargeForDevice() => l10n.flashErrorNotEnoughSpace,
+    WrongDeviceKind(:final expected, :final found) => switch ((
+      expected,
+      found,
+    )) {
+      (DeviceKind.rxTx, _) => l10n.flashErrorRxTxFirmwareOnBackpack(
+        deviceKindLabel(found, l10n),
+      ),
+      (_, DeviceKind.rxTx) => l10n.flashErrorBackpackFirmwareOnRxTx,
+      _ => l10n.flashErrorWrongBackpackType(
+        deviceKindLabel(found, l10n),
+        expected.label(l10n),
+      ),
+    },
   };
 }

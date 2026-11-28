@@ -803,6 +803,210 @@ abstract class AppLocalizations {
   /// **'Incompatible chip: this firmware is built for {targetChip}, but the connected device is {deviceChip}. Select a target for the same chip.'**
   String flashErrorChipMismatch(String targetChip, String deviceChip);
 
+  /// Short label for the receiver and transmitter (RX/TX) firmware choice. Used on tabs and switches that separate RX/TX firmware from Backpack firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'RX/TX'**
+  String get flashModeRxTx;
+
+  /// Short label for the ExpressLRS Backpack firmware choice. A Backpack is a separate small WiFi chip with its own firmware. Used on tabs and switches that separate it from RX/TX firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Backpack'**
+  String get flashModeBackpack;
+
+  /// Name of a device family, used inside sentences such as 'this is a {kind}'. Covers ExpressLRS receivers and transmitter modules (RX/TX), as opposed to a Backpack.
+  ///
+  /// In en, this message translates to:
+  /// **'receiver or transmitter'**
+  String get deviceKindRxTx;
+
+  /// Name of the ExpressLRS Backpack device family, used when the specific Backpack type is not known. A Backpack is a separate small WiFi chip on a transmitter or other ExpressLRS hardware with its own firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Backpack'**
+  String get deviceKindBackpack;
+
+  /// Name of the ExpressLRS Backpack that is built into a transmitter or transmitter module. 'TX' means transmitter.
+  ///
+  /// In en, this message translates to:
+  /// **'TX Backpack'**
+  String get deviceKindTxBackpack;
+
+  /// Name of the ExpressLRS Backpack that is built into a video receiver (VRx), such as FPV goggles.
+  ///
+  /// In en, this message translates to:
+  /// **'VRx Backpack'**
+  String get deviceKindVrxBackpack;
+
+  /// Name of the ExpressLRS Backpack used in a race lap timer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer Backpack'**
+  String get deviceKindTimerBackpack;
+
+  /// Name of the ExpressLRS Backpack used in an automatic antenna tracker (AAT).
+  ///
+  /// In en, this message translates to:
+  /// **'AAT Backpack'**
+  String get deviceKindAatBackpack;
+
+  /// Error shown when the user tries to flash Backpack firmware but the connected device is an ExpressLRS receiver or transmitter. Explains that a Backpack is a separate WiFi chip with its own firmware and what to do next.
+  ///
+  /// In en, this message translates to:
+  /// **'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.'**
+  String get flashErrorBackpackFirmwareOnRxTx;
+
+  /// Error shown when the user tries to flash receiver or transmitter firmware but the connected device is an ExpressLRS Backpack. The placeholder is the Backpack type name, such as 'TX Backpack', or 'Backpack' when its type is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The connected device is a {kind}, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.'**
+  String flashErrorRxTxFirmwareOnBackpack(String kind);
+
+  /// Error shown when the selected Backpack firmware is for a different Backpack type than the connected one. The placeholders are Backpack type names such as 'TX Backpack' and 'VRx Backpack'.
+  ///
+  /// In en, this message translates to:
+  /// **'The connected device is a {found}, but this firmware is for a {expected}. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.'**
+  String flashErrorWrongBackpackType(String found, String expected);
+
+  /// Label of the dropdown that chooses which kind of ExpressLRS Backpack to flash, such as a transmitter (TX) Backpack. A Backpack is a separate small WiFi chip with its own firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'Backpack Type'**
+  String get backpackTypeLabel;
+
+  /// Text of a help link under the FLASH button. It opens step-by-step instructions for joining the WiFi hotspot of an ExpressLRS Backpack, which is a separate small WiFi chip with its own firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I connect to my Backpack?'**
+  String get backpackConnectHelpLink;
+
+  /// Title of a bottom sheet with instructions for joining the WiFi hotspot of an ExpressLRS Backpack. The placeholder is the Backpack type name, such as 'TX Backpack'.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your {kind}'**
+  String backpackConnectTitle(String kind);
+
+  /// First step of the instructions for connecting to a TX Backpack, the ExpressLRS Backpack built into a transmitter module. The radio is the handheld RC transmitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your radio with the TX module installed.'**
+  String get backpackConnectStepTx1;
+
+  /// Second step of the instructions for connecting to a TX Backpack. 'WiFi Connectivity' and 'Enable Backpack WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.'**
+  String get backpackConnectStepTx2;
+
+  /// Third step of the instructions for connecting to a TX Backpack. The WiFi network names 'ExpressLRS TX Backpack' and 'ExpressLRS TX' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.'**
+  String get backpackConnectStepTx3;
+
+  /// Last step of the instructions for connecting to a TX Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepTx4;
+
+  /// First step of the instructions for connecting to a VRx Backpack, the ExpressLRS Backpack in FPV goggles or a video receiver. The radio is the handheld RC transmitter; the TX module is the ExpressLRS transmitter in it.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.'**
+  String get backpackConnectStepVrx1;
+
+  /// Second step of the instructions for connecting to a VRx Backpack. 'WiFi Connectivity' and 'Enable VRx WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.'**
+  String get backpackConnectStepVrx2;
+
+  /// Third step of the instructions for connecting to a VRx Backpack. The WiFi network name 'ExpressLRS VRx Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".'**
+  String get backpackConnectStepVrx3;
+
+  /// Last step of the instructions for connecting to a VRx Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepVrx4;
+
+  /// First step of the instructions for connecting to a Timer Backpack, the ExpressLRS Backpack attached to a race timer such as RotorHazard.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your race timer with the Timer Backpack is powered on.'**
+  String get backpackConnectStepTimer1;
+
+  /// Second step of the instructions for connecting to a Timer Backpack. 'RotorHazard' is a product name and 'Start Backpack WiFi' is a button label in its ExpressLRS plugin: keep both in English exactly as written, optionally followed by a translation in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.'**
+  String get backpackConnectStepTimer2;
+
+  /// Third step of the instructions for connecting to a Timer Backpack. The WiFi network name 'ExpressLRS Timer Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".'**
+  String get backpackConnectStepTimer3;
+
+  /// Last step of the instructions for connecting to a Timer Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepTimer4;
+
+  /// First step of the instructions for connecting to an AAT Backpack, the ExpressLRS Backpack in an automatic antenna tracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Power on your antenna tracker.'**
+  String get backpackConnectStepAat1;
+
+  /// Second step of the instructions for connecting to an AAT Backpack. 'Wifi mode' is text shown on the tracker's screen: keep it in English exactly as written.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".'**
+  String get backpackConnectStepAat2;
+
+  /// Third step of the instructions for connecting to an AAT Backpack. The WiFi network name 'ExpressLRS AAT Backpack' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".'**
+  String get backpackConnectStepAat3;
+
+  /// Last step of the instructions for connecting to an AAT Backpack: return to the app and wait for it to detect the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to this app. The Backpack is found automatically.'**
+  String get backpackConnectStepAat4;
+
+  /// Warning shown when all Backpack firmware was sent but the Backpack disconnected without confirming success, so the result is unknown. The Backpack is a separate small WiFi chip with its own firmware. 'dashboard' is the app's home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.'**
+  String get backpackFlashErrorUnconfirmed;
+
+  /// Title of a dialog warning that the selected Backpack firmware target could not be checked against the connected Backpack.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Not Verified'**
+  String get targetUnverifiedTitle;
+
+  /// Body of a dialog shown before flashing a Backpack that did not report its firmware target. The user may continue at their own risk.
+  ///
+  /// In en, this message translates to:
+  /// **'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.'**
+  String get targetUnverifiedMessage;
+
+  /// Label of the dialog button that continues flashing even though the selected target could not be verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash Anyway'**
+  String get flashAnywayLabel;
+
   /// Error shown when flashing needs firmware files that are not cached and cannot be downloaded, usually because the phone is joined to the device's own WiFi hotspot. 'Firmware Manager' is the title of a screen in the app: use exactly the same translation as firmwareManagerLabel, inflected only as grammar requires.
   ///
   /// In en, this message translates to:
@@ -886,6 +1090,21 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The selected firmware target does not match the hardware currently running on the device. Are you sure you want to force flash?'**
   String get targetMismatchMessage;
+
+  /// Body of the warning dialog shown before flashing a Backpack when the firmware target it is running differs from the selected product. 'Force flash' means flashing anyway, overriding the safety check.
+  ///
+  /// In en, this message translates to:
+  /// **'The Backpack is running the {deviceTarget} firmware target, but you selected {selectedProduct}. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?'**
+  String backpackTargetMismatchMessage(
+    String deviceTarget,
+    String selectedProduct,
+  );
+
+  /// Body of the warning dialog shown when the Backpack itself rejected the upload as a target mismatch and did not report which target it runs. The placeholder is the selected product. 'Force flash' means flashing anyway, overriding the safety check.
+  ///
+  /// In en, this message translates to:
+  /// **'The Backpack refused this firmware because it does not match the hardware it is running. You selected {selectedProduct}. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?'**
+  String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct);
 
   /// Dangerous dialog button that flashes firmware even though the target does not match the device, overriding the safety check. Displayed in uppercase.
   ///
@@ -1157,10 +1376,10 @@ abstract class AppLocalizations {
   /// **'Unknown'**
   String get regDomainUnknown;
 
-  /// How many firmware versions the app keeps cached offline.
+  /// How many firmware versions the app keeps cached offline. The limit applies separately to receiver/transmitter (RX/TX) firmware and to Backpack firmware.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 version} other{{count} versions}}'**
+  /// **'{count, plural, =1{1 version each for RX/TX and Backpack firmware} other{{count} versions each for RX/TX and Backpack firmware}}'**
   String maxCachedVersionsCount(int count);
 
   /// Title of the dialog for editing a setting. The placeholder is the setting's already-translated name, e.g. 'Home WiFi SSID'.

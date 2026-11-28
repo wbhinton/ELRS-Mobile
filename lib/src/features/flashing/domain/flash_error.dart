@@ -10,6 +10,8 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
+import '../../config/domain/device_identity.dart';
+
 /// What went wrong during a flash or firmware download.
 ///
 /// The controller reports *which* error occurred; the screen turns it into
@@ -133,6 +135,23 @@ final class DownloadFailed extends FlashError {
   final String detail;
   @override
   String get code => 'download_failed';
+}
+
+/// The connected device runs a different firmware family than the one being
+/// flashed (RX/TX vs Backpack, or one Backpack type vs another). Never
+/// forceable: the wrong image leaves the device unusable.
+final class WrongDeviceKind extends FlashError {
+  const WrongDeviceKind({required this.expected, this.found});
+
+  /// The kind of firmware the user is trying to flash.
+  final DeviceKind expected;
+
+  /// The kind of device that is connected. `null` means a Backpack that did
+  /// not report its type.
+  final DeviceKind? found;
+
+  @override
+  String get code => 'wrong_device_kind';
 }
 
 /// Strips the nested `Exception: ` prefixes that wrapping adds, leaving the

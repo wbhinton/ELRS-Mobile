@@ -27,7 +27,11 @@ class VersionSelector extends HookConsumerWidget {
 
     Future<void> refreshCache() async {
       final cacheService = ref.read(firmwareCacheServiceProvider);
-      cachedVersions.value = await cacheService.getCachedVersions();
+      final versions = await cacheService.getCachedVersions();
+      // The selector is disposed when the screen switches to Backpack mode,
+      // which can happen while the cache read is still pending.
+      if (!context.mounted) return;
+      cachedVersions.value = versions;
     }
 
     useEffect(() {

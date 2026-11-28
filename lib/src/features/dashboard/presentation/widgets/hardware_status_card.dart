@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ip_address_keypad/ip_address_keypad.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import '../../../config/domain/runtime_config_model.dart';
+import '../../../config/domain/device_identity.dart';
 import '../../../config/presentation/config_view_model.dart';
+import '../../../config/state/connected_backpack_provider.dart';
 import '../../../flashing/presentation/flashing_controller.dart';
+import '../backpack_identity_line.dart';
 
 class HardwareStatusCard extends ConsumerWidget {
   const HardwareStatusCard({super.key});
@@ -18,7 +21,9 @@ class HardwareStatusCard extends ConsumerWidget {
     final viewModel = ref.watch(configViewModelProvider.notifier);
     final manualIp = viewModel.manualIp;
 
-    final isConnected = configAsync.hasValue && configAsync.value != null;
+    final backpack = ref.watch(connectedBackpackProvider);
+    final isConnected =
+        configAsync.hasValue && (configAsync.value != null || backpack != null);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
@@ -47,6 +52,7 @@ class HardwareStatusCard extends ConsumerWidget {
                       ref,
                       configAsync,
                       selectedTarget,
+                      backpack,
                     ),
                   ),
                 ),
@@ -68,15 +74,14 @@ class HardwareStatusCard extends ConsumerWidget {
     WidgetRef ref,
     AsyncValue<RuntimeConfig?> configAsync,
     dynamic selectedTarget,
+    BackpackIdentity? backpack,
   ) {
     if (configAsync.isLoading) {
       return Center(
         key: const ValueKey('searching'),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: RepaintBoundary(
-            child: _PulsingRingIcon(),
-          ),
+          child: RepaintBoundary(child: _PulsingRingIcon()),
         ),
       );
     }
@@ -190,6 +195,10 @@ class HardwareStatusCard extends ConsumerWidget {
       );
     }
 
+    if (backpack != null) {
+      return _buildBackpackContent(context, backpack);
+    }
+
     // Disconnected / Failed state
     return Row(
       key: const ValueKey('disconnected'),
@@ -209,12 +218,53 @@ class HardwareStatusCard extends ConsumerWidget {
               ),
               TextButton.icon(
                 onPressed: () {
-                  ref
-                      .read(configViewModelProvider.notifier)
-                      .restartDiscovery();
+                  ref.read(configViewModelProvider.notifier).restartDiscovery();
                 },
                 icon: const Icon(Icons.refresh),
                 label: Text(AppLocalizations.of(context)!.retryLabel),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBackpackContent(
+    BuildContext context,
+    BackpackIdentity backpack,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    return Row(
+      key: const ValueKey('backpack'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: Colors.teal.withValues(alpha: 0.1),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(Icons.check_circle, size: 32, color: Colors.teal),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                backpackIdentityLine(backpack, l10n),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.connectedLabel(backpack.ip),
+                style: const TextStyle(
+                  color: Colors.teal,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
           ),

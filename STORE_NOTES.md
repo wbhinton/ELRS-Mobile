@@ -16,6 +16,34 @@ when the release goes to production.
 
 ---
 
+## v1.0.47
+
+### Google Play — What's new
+
+```
+• Flash ExpressLRS Backpacks over Wi-Fi: TX, VRx (goggles), Timer and AAT
+• Download Backpack firmware once, flash offline at the field
+• Firmware Manager: separate RX/TX and Backpack tabs
+• The target now follows the device when you swap receivers, no restart needed
+• New "Use Connected Device" button
+• Fixes the app not recognising a newly connected device
+```
+
+### App Store — What's New in This Version
+
+```
+What's new in ELRS Mobile 1.0.47:
+
+• Backpack flashing: flash ExpressLRS TX, VRx (goggles and video receivers), Timer and AAT Backpacks over the Backpack's own Wi-Fi hotspot, with your binding phrase and Wi-Fi settings applied.
+• Offline Backpack firmware: download a Backpack release once, then flash at the field with no internet.
+• Safety checks stop receiver firmware going onto a Backpack, and the reverse.
+• Firmware Manager: downloaded firmware is split into RX/TX and Backpack tabs, each with its own storage limit.
+• Flashing a fleet is faster: when you swap to a different device, the target updates on its own. A new "Use Connected Device" button switches to the connected device's target in one tap.
+• Fixed: after swapping devices, the app could keep showing the previous one until it was restarted.
+```
+
+---
+
 ## v1.0.46
 
 ### Google Play — What's new

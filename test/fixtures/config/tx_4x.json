@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "product_name": "RadioMaster Zorro 2.4GHz TX",
+    "lua_name": "Zorro",
+    "version": "4.0.0",
+    "target": "Unified_ESP32_2400_TX",
+    "module-type": "TX",
+    "reg_domain": "FCC",
+    "domain": 1,
+    "has_high_band": false,
+    "has_low_band": true
+  },
+  "options": {
+    "uid": [9, 8, 7, 6, 5, 4],
+    "wifi-on-interval": 60,
+    "tlm-interval": 240,
+    "domain": 1
+  },
+  "config": {
+    "ssid": "fieldnet",
+    "mode": "AP",
+    "modelid": 3,
+    "force-tlm": false,
+    "vbind": 1,
+    "uid": [9, 8, 7, 6, 5, 4]
+  }
+}

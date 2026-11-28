@@ -7,8 +7,14 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));
 
   test('cached version count uses singular and plural forms', () {
-    expect(l10n.maxCachedVersionsCount(1), '1 version');
-    expect(l10n.maxCachedVersionsCount(3), '3 versions');
+    expect(
+      l10n.maxCachedVersionsCount(1),
+      '1 version each for RX/TX and Backpack firmware',
+    );
+    expect(
+      l10n.maxCachedVersionsCount(3),
+      '3 versions each for RX/TX and Backpack firmware',
+    );
   });
 
   test('field dialogs embed the setting name', () {
