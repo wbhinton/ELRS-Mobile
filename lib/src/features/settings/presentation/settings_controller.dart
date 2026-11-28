@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../../core/storage/persistence_service.dart';
 import '../../../core/utils/validation_utils.dart';
 import '../../../core/storage/firmware_cache_service.dart';
+import '../../backpack/presentation/backpack_releases_controller.dart';
 import '../../flashing/domain/flashing_profile.dart';
 
 part 'settings_controller.freezed.dart';
@@ -120,6 +121,18 @@ class SettingsController extends _$SettingsController {
     );
   }
 
+  /// Applies [change] to the active profile (or the default one when none is
+  /// active) and saves it.
+  Future<void> updateActiveProfileWith(
+    FlashingProfile Function(FlashingProfile profile) change,
+  ) {
+    final active = state.profiles.firstWhere(
+      (p) => p.id == state.activeProfileId,
+      orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+    );
+    return updateActiveProfile(change(active));
+  }
+
   Future<void> deleteProfile(String id) async {
     if (state.profiles.length <= 1) return;
 
@@ -228,6 +241,9 @@ class SettingsController extends _$SettingsController {
     // Trigger immediate eviction
     final cacheService = ref.read(firmwareCacheServiceProvider);
     await cacheService.evictOldestVersions(value);
+    await ref
+        .read(backpackReleasesControllerProvider.notifier)
+        .evictToLimit(value);
   }
 
   Future<void> clearCache() async {

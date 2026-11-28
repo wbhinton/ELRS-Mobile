@@ -1,0 +1,152 @@
+{
+  "version": "1.5.9",
+  "cases": [
+    {
+      "id": "esp8285_full",
+      "firmware": "ESP_TX_Backpack",
+      "platform": "esp8285",
+      "product_name": "RadioMaster Pocket 2.4GHz TX",
+      "bind_phrase": "my secret phrase",
+      "ssid": "HomeNet",
+      "password": "hunter2hunter2",
+      "wifi_on_interval": 60,
+      "discriminator": 1234567891,
+      "uid": [
+        38,
+        78,
+        91,
+        116,
+        245,
+        234
+      ],
+      "sha256": "ccb2c4f8cb35e88f864afe51ad300c82f4930679d7269ea75fb37b87b8118ed5",
+      "length": 456576
+    },
+    {
+      "id": "esp8285_bare",
+      "firmware": "ESP_TX_Backpack",
+      "platform": "esp8285",
+      "product_name": "HappyModel ES24 2.4GHz TX",
+      "bind_phrase": "",
+      "ssid": "",
+      "password": "",
+      "wifi_on_interval": 60,
+      "discriminator": 42,
+      "uid": [],
+      "sha256": "4e492c2043e9879ed054e0eb235f2be3ffb35a51f2cd16350b6c1bd31b5a3448",
+      "length": 456576
+    },
+    {
+      "id": "esp8285_custom_interval",
+      "firmware": "ESP_TX_Backpack",
+      "platform": "esp8285",
+      "product_name": "BETAFPV 2.4GHz Micro TX",
+      "bind_phrase": "interval phrase",
+      "ssid": "",
+      "password": "",
+      "wifi_on_interval": 120,
+      "discriminator": 2147483645,
+      "uid": [
+        129,
+        32,
+        66,
+        214,
+        183,
+        249
+      ],
+      "sha256": "1f33b8757227b2ac212052295fe893739100fea9c6b95632de1eeaa0d1bdab96",
+      "length": 456576
+    },
+    {
+      "id": "esp32c3_full",
+      "firmware": "ESP32C3_TX_Backpack",
+      "platform": "esp32-c3",
+      "product_name": "RadioMaster TX15 Dual-Band TX",
+      "bind_phrase": "my secret phrase",
+      "ssid": "HomeNet",
+      "password": "hunter2hunter2",
+      "wifi_on_interval": 60,
+      "discriminator": 987654321,
+      "uid": [
+        38,
+        78,
+        91,
+        116,
+        245,
+        234
+      ],
+      "sha256": "5f998d1fbc65c3629162f801b2778bb30cee616c2ceae63783e5a64271950635",
+      "length": 1003280
+    },
+    {
+      "id": "esp32c3_bare",
+      "firmware": "ESP32C3_TX_Backpack",
+      "platform": "esp32-c3",
+      "product_name": "RadioMaster Nomad Xrossband TX",
+      "bind_phrase": "",
+      "ssid": "",
+      "password": "",
+      "wifi_on_interval": 60,
+      "discriminator": 7,
+      "uid": [],
+      "sha256": "82932c45ebb5c07b8ab390d5c813d27042da18f944c4f21970e8cafa5dc3e0f6",
+      "length": 1003280
+    },
+    {
+      "id": "esp32c3_custom_interval",
+      "firmware": "ESP32C3_TX_Backpack",
+      "platform": "esp32-c3",
+      "product_name": "GEPRC LINKFLOW 900/2400 Dual-Band TX",
+      "bind_phrase": "interval phrase",
+      "ssid": "",
+      "password": "",
+      "wifi_on_interval": 300,
+      "discriminator": 1500000000,
+      "uid": [
+        129,
+        32,
+        66,
+        214,
+        183,
+        249
+      ],
+      "sha256": "c01a17cdd88a91187a8e9b3ca4e067a60033915bdfb49e8a16148b347c0df5cf",
+      "length": 1003280
+    },
+    {
+      "id": "vrx_esp8285_full",
+      "firmware": "RX5808_ESP01F_Backpack",
+      "platform": "esp8285",
+      "product_name": "ESP01F Module",
+      "bind_phrase": "goggle phrase",
+      "ssid": "HomeNet",
+      "password": "hunter2hunter2",
+      "wifi_on_interval": 60,
+      "discriminator": 314159265,
+      "uid": [
+        157,
+        124,
+        159,
+        9,
+        154,
+        41
+      ],
+      "sha256": "c890d3b6837ea54c025df13eb5e4e3162d8d91ec308c666bcd128f22fa09e0e2",
+      "length": 450416
+    },
+    {
+      "id": "timer_esp32c3_wifi_only",
+      "firmware": "TIMER_ESP32C3_Backpack",
+      "platform": "esp32-c3",
+      "product_name": "Backpack for Race Timer with ESP32C3",
+      "bind_phrase": "",
+      "ssid": "TimerNet",
+      "password": "timerpassword",
+      "wifi_on_interval": 60,
+      "discriminator": 271828182,
+      "uid": [],
+      "sha256": "30b44daa8bd706e8c21164264c8e024062796ee6ffcd2c78728ce5d99f888127",
+      "length": 993792
+    }
+  ]
+}

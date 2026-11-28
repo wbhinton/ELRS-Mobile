@@ -1,0 +1,24 @@
+{
+  "branches": {
+    "add-nomad": "96448a22f76e2fb95c0da943b9522cebcec689a0",
+    "attempt-fix-gzip": "161eef82939c936d66b58032403ee40562cdf18b",
+    "master": "6883c5fef3dc234c3445e9b8809994d18308e8e8",
+    "mavlink-wifi-espnow-crsf": "d774aeec3a0d8eecbd40ce5e166c42beabb379f0",
+    "troubleshoot-loss-2": "7da5115e2770bd83119f40dc56ac9e55838bb3c7"
+  },
+  "tags": {
+    "1.4.0": "dc8ec099b67cfa36add52e6c96ab84d84818618b",
+    "1.4.1": "ea8674a800e999926f74f265160537b07207789e",
+    "1.5.0": "15e23858090d0dc29925fce36da6c4f86c06c993",
+    "1.5.1": "575681dcb10311a17d0937e875884fbb1ccdec8f",
+    "1.5.2": "fb2fc171a2fb70f97a1be39f402229f3dbc72337",
+    "1.5.3": "b5b7675da124fffb4b4399f4d83a6dfb79527f1c",
+    "1.5.4": "c3da79ffce2ac2223da0a7837d5b4ba0368c1dfb",
+    "1.5.5": "14941946d8f7663d96a11c3b2e65d52eb576354a",
+    "1.5.6": "ea5c2f4e05bea2f5c7ceb993012ca40a3dfe6446",
+    "1.5.7": "6ca4b77a12610d76a1f1fae7e9eb5a559324d5fc",
+    "1.5.8": "09fc175b4ecc28b784a30bb1a568102432248f02",
+    "1.5.9": "437a4f43e02a448ab66ec6520ec55cee4fcb10a6",
+    "1.6.0-rc1": "0000000000000000000000000000000000000000"
+  }
+}

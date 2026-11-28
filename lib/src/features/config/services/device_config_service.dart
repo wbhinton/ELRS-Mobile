@@ -1,5 +1,5 @@
 // Copyright (C) 2026  Weston Hinton [wbhinton@gmail.com]
-// 
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -12,6 +12,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:logging/logging.dart';
+import '../domain/device_identity.dart';
 import '../domain/runtime_config_model.dart';
 
 class DeviceConfigService {
@@ -100,39 +101,195 @@ class DeviceConfigService {
         if (!quick) _log.info('Raw Device Config JSON: $data');
 
         if (data is Map<String, dynamic>) {
-          _normalizeV3Config(data);
-          _normalizeConfigDomains(data);
-
-          // Normalize vbind to prevent TypeError on older firmware
-          if (data.containsKey('config') && data['config'] is Map) {
-            final configMap = data['config'] as Map<String, dynamic>;
-            if (configMap.containsKey('vbind')) {
-              final vbindVal = configMap['vbind'];
-              if (vbindVal is bool) {
-                configMap['vbind'] = vbindVal ? 1 : 0;
-              } else if (vbindVal is String) {
-                if (vbindVal.toLowerCase() == 'true') configMap['vbind'] = 1;
-                if (vbindVal.toLowerCase() == 'false') configMap['vbind'] = 0;
-              }
-            }
-          }
-
-          return RuntimeConfig.fromJson(data);
+          return _parseRxTxConfig(data);
         } else {
           throw Exception('Invalid data format received from $ip');
         }
       } else {
-        throw Exception('Failed to fetch config. Status code: ${response.statusCode}');
+        throw Exception(
+          'Failed to fetch config. Status code: ${response.statusCode}',
+        );
       }
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        _log.info('$ip has no /config endpoint — trying legacy fallback (pre-3.1.0 firmware).');
+        _log.info(
+          '$ip has no /config endpoint — trying legacy fallback (pre-3.1.0 firmware).',
+        );
         return _fetchLegacyConfig(ip, cancelToken: cancelToken);
       }
       throw Exception('Failed to reach device at $ip: $e');
     } catch (e) {
       throw Exception('Failed to reach device at $ip: $e');
     }
+  }
+
+  /// Parses an RX/TX `/config` reply. Shared by [fetchConfig] and
+  /// [identifyDevice] so both produce identical results.
+  RuntimeConfig _parseRxTxConfig(Map<String, dynamic> data) {
+    _normalizeV3Config(data);
+    _normalizeConfigDomains(data);
+
+    // Normalize vbind to prevent TypeError on older firmware
+    if (data.containsKey('config') && data['config'] is Map) {
+      final configMap = data['config'] as Map<String, dynamic>;
+      if (configMap.containsKey('vbind')) {
+        final vbindVal = configMap['vbind'];
+        if (vbindVal is bool) {
+          configMap['vbind'] = vbindVal ? 1 : 0;
+        } else if (vbindVal is String) {
+          if (vbindVal.toLowerCase() == 'true') configMap['vbind'] = 1;
+          if (vbindVal.toLowerCase() == 'false') configMap['vbind'] = 0;
+        }
+      }
+    }
+
+    return RuntimeConfig.fromJson(data);
+  }
+
+  /// Decides whether [ip] is an RX/TX or a Backpack.
+  ///
+  /// 1. A known mDNS TXT/instance kind in [record] wins; no `/config` shape
+  ///    check can overturn it. A Backpack additionally reads its product name
+  ///    from `/config` on a best-effort basis.
+  /// 2. Otherwise `/config` is fetched: a Backpack-shaped reply
+  ///    ([isBackpackConfigResponse]) is a Backpack of unknown kind, a 404 falls
+  ///    back to the legacy `/target` path, and anything else is parsed as
+  ///    RX/TX exactly as [fetchConfig] does.
+  ///
+  /// Logs only IP, kind, TXT target and source; never config contents.
+  ///
+  /// [quick] bounds the `/config` read with probe-length timeouts and skips
+  /// the classification log, for the periodic heartbeat read of a connected
+  /// device.
+  Future<DeviceIdentity> identifyDevice(
+    String ip, {
+    MdnsDeviceRecord? record,
+    CancelToken? cancelToken,
+    bool quick = false,
+  }) async {
+    final txtKind = record?.kind;
+
+    if (txtKind != null && txtKind.isBackpack) {
+      final productName = await _tryBackpackProductName(ip, cancelToken);
+      final identity = BackpackIdentity(
+        ip: ip,
+        kind: txtKind,
+        target: record!.target,
+        productName: productName ?? record.product,
+        version: record.version,
+        source: DeviceIdentitySource.mdns,
+      );
+      _logClassification(ip, txtKind, record.target, identity.source);
+      return BackpackDevice(identity);
+    }
+
+    if (txtKind == DeviceKind.rxTx) {
+      final config = await fetchConfig(ip, cancelToken: cancelToken);
+      _logClassification(
+        ip,
+        txtKind,
+        record!.target,
+        DeviceIdentitySource.mdns,
+      );
+      return RxTxDevice(config);
+    }
+
+    try {
+      final response = await _dio.get(
+        'http://$ip/config',
+        cancelToken: cancelToken,
+        options: quick
+            ? Options(
+                connectTimeout: _probeConnectTimeout,
+                sendTimeout: const Duration(seconds: 2),
+                receiveTimeout: const Duration(seconds: 5),
+              )
+            : null,
+      );
+      if (response.statusCode != 200) {
+        throw Exception(
+          'Failed to fetch config. Status code: ${response.statusCode}',
+        );
+      }
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        throw Exception('Invalid data format received from $ip');
+      }
+      if (isBackpackConfigResponse(data)) {
+        final config = data['config'] as Map;
+        final identity = BackpackIdentity(
+          ip: ip,
+          productName: config['product_name'] as String?,
+          source: DeviceIdentitySource.http,
+        );
+        if (!quick) _logClassification(ip, null, null, identity.source);
+        return BackpackDevice(identity);
+      }
+      final parsed = _parseRxTxConfig(data);
+      if (!quick) {
+        _logClassification(
+          ip,
+          DeviceKind.rxTx,
+          record?.target,
+          DeviceIdentitySource.http,
+        );
+      }
+      return RxTxDevice(parsed);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 404) {
+        _log.info(
+          '$ip has no /config endpoint — trying legacy fallback (pre-3.1.0 firmware).',
+        );
+        final legacy = await _fetchLegacyConfig(ip, cancelToken: cancelToken);
+        if (!quick) {
+          _logClassification(
+            ip,
+            DeviceKind.rxTx,
+            record?.target,
+            DeviceIdentitySource.http,
+          );
+        }
+        return RxTxDevice(legacy);
+      }
+      throw Exception('Failed to reach device at $ip: $e');
+    } catch (e) {
+      throw Exception('Failed to reach device at $ip: $e');
+    }
+  }
+
+  Future<String?> _tryBackpackProductName(
+    String ip,
+    CancelToken? cancelToken,
+  ) async {
+    try {
+      final response = await _dio.get(
+        'http://$ip/config',
+        cancelToken: cancelToken,
+        options: Options(
+          sendTimeout: const Duration(seconds: 2),
+          receiveTimeout: const Duration(seconds: 2),
+        ),
+      );
+      final data = response.data;
+      if (data is Map<String, dynamic> && isBackpackConfigResponse(data)) {
+        return (data['config'] as Map)['product_name'] as String?;
+      }
+    } catch (_) {
+      // Product name is advisory; the TXT record already classified the device.
+    }
+    return null;
+  }
+
+  void _logClassification(
+    String ip,
+    DeviceKind? kind,
+    String? txtTarget,
+    DeviceIdentitySource source,
+  ) {
+    _log.info(
+      'Classified $ip as ${kind?.name ?? 'backpack(unknown kind)'} '
+      '(txt target: ${txtTarget ?? '-'}, source: ${source.name})',
+    );
   }
 
   /// Reconstructs a [RuntimeConfig] for firmware older than 3.1.0, which
@@ -145,7 +302,10 @@ class DeviceConfigService {
   /// instead of leaving the device stuck "disconnected". `/mode.json`
   /// (removed once `/config` landed, ~3.2.x) is merged in best-effort for
   /// `modelid`/`uid` where still available.
-  Future<RuntimeConfig> _fetchLegacyConfig(String ip, {CancelToken? cancelToken}) async {
+  Future<RuntimeConfig> _fetchLegacyConfig(
+    String ip, {
+    CancelToken? cancelToken,
+  }) async {
     final targetResponse = await _dio.get(
       'http://$ip/target',
       cancelToken: cancelToken,
@@ -242,7 +402,9 @@ class DeviceConfigService {
 
     if (settings.isNotEmpty) {
       data['settings'] = settings;
-      _log.info('V3 normalization: hoisted ${settings.keys.toList()} into settings block');
+      _log.info(
+        'V3 normalization: hoisted ${settings.keys.toList()} into settings block',
+      );
     }
   }
 

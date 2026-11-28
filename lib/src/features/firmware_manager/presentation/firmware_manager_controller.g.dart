@@ -42,7 +42,7 @@ final class FirmwareManagerControllerProvider
 }
 
 String _$firmwareManagerControllerHash() =>
-    r'4ccb8aa9c303b53a7131bb0c2f08dd34156f48d9';
+    r'ce5be441587a9b22da98f5c8cfdce67c5e23485e';
 
 abstract class _$FirmwareManagerController
     extends $Notifier<FirmwareManagerState> {

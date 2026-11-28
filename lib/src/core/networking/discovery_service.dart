@@ -15,8 +15,10 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:logging/logging.dart';
 import 'package:nsd/nsd.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'connectivity_service.dart';
+import '../../features/config/domain/device_identity.dart';
 import '../../features/flashing/state/flashing_provider.dart';
 
 part 'discovery_service.g.dart';
@@ -27,43 +29,68 @@ DiscoveryService discoveryService(Ref ref) {
 
   // ── Connectivity: proactive discovery ────────────────────────────────────
   // Automatically restart the mDNS scan whenever the network interface changes.
-  // This ensures we pick up the device at its new IP (e.g. Home WiFi vs AP) 
+  // This ensures we pick up the device at its new IP (e.g. Home WiFi vs AP)
   // without requiring a manual "Retry" click.
   ref.listen<AsyncValue<List<ConnectivityResult>>>(
-    connectivityServiceProvider, 
+    connectivityServiceProvider,
     (previous, next) {
       if (ref.read(isFlashingProvider)) return;
-      
+
       final prevResults = previous?.value ?? [];
       final nextResults = next.value ?? [];
-      
+
       final hadWifi = prevResults.contains(ConnectivityResult.wifi);
       final hasWifi = nextResults.contains(ConnectivityResult.wifi);
-      
+
       // Only act on actual transitions of Wi-Fi state
       if (hasWifi && !hadWifi) {
         service.restartScan();
       } else if (!hasWifi && hadWifi) {
         service.stopScan();
       }
-    }
+    },
   );
 
   return service;
 }
 
+/// Where a discovered ELRS service is reported.
+enum DiscoveryRoute { targetIp, backpack }
+
+/// Only a positively backpack-typed service is diverted to the backpack
+/// stream. RX, TX and untyped services keep the original RX/TX routing.
+DiscoveryRoute routeDiscoveredService(MdnsDeviceRecord record) {
+  return record.kind?.isBackpack == true
+      ? DiscoveryRoute.backpack
+      : DiscoveryRoute.targetIp;
+}
+
+bool _isElrsService(Service service) {
+  final name = service.name?.toLowerCase() ?? '';
+  return name.contains('elrs') || name.contains('expresslrs');
+}
+
 class DiscoveryService {
   final Ref? _ref;
   final _ipController = StreamController<String?>.broadcast();
+  final _backpackController = StreamController<String?>.broadcast();
+  final Map<String, MdnsDeviceRecord> _records = {};
   bool _hasFoundDevice = false;
+  bool _hasFoundBackpack = false;
   static final _log = Logger('DiscoveryService');
-  
+
   Discovery? _discovery;
   Future<void>? _pendingOperation;
 
   DiscoveryService([this._ref]);
 
   Stream<String?> get targetIpStream => _ipController.stream;
+
+  /// First Backpack found per session; `null` when the scan stops.
+  Stream<String?> get backpackStream => _backpackController.stream;
+
+  /// What [host] announced over mDNS, or `null` if it was not seen.
+  MdnsDeviceRecord? recordFor(String host) => _records[host];
   bool _isScanning = false;
 
   /// Serializes operations sequentially to prevent concurrent socket binding races
@@ -116,33 +143,22 @@ class DiscoveryService {
     _isScanning = true;
 
     _log.info('Discovery Service started (nsd).');
-      
+
     // Attempt nsd discovery with SocketException suppression
     try {
-      _discovery = await startDiscovery('_http._tcp', ipLookupType: IpLookupType.any);
+      _discovery = await startDiscovery(
+        '_http._tcp',
+        ipLookupType: IpLookupType.any,
+      );
       _discovery?.addListener(() {
-        if (_hasFoundDevice) return;
-        
-        for (final service in _discovery?.services ?? []) {
-          final name = service.name?.toLowerCase() ?? '';
-          if (name.contains('elrs') || name.contains('expresslrs')) {
-            final addresses = service.addresses;
-            final host = (addresses != null && addresses.isNotEmpty) 
-                ? addresses.first.address 
-                : null;
-            if (host != null) {
-              _log.info('ELRS device found via nsd at host: $host');
-              _hasFoundDevice = true;
-              _ipController.add(host);
-              break;
-            }
-          }
-        }
+        _handleServices(_discovery?.services ?? const []);
       });
     } on SocketException catch (e) {
       // Suppress SocketException (errno = 101 / errno = 48) — reset scanning flag
       // so the startScan() guard doesn't permanently block future scan attempts.
-      _log.warning('mDNS scan failed (SocketException): $e. Resetting scan state; will resume when Wi-Fi is restored.');
+      _log.warning(
+        'mDNS scan failed (SocketException): $e. Resetting scan state; will resume when Wi-Fi is restored.',
+      );
       _isScanning = false;
     } catch (e) {
       _log.warning('Discovery failed to start: $e');
@@ -167,7 +183,42 @@ class DiscoveryService {
     // Only mark scanning as stopped after the socket is fully released.
     _isScanning = false;
     _hasFoundDevice = false;
+    _hasFoundBackpack = false;
+    _records.clear();
     _ipController.add(null);
+    _backpackController.add(null);
+  }
+
+  /// Records every ELRS service and reports the first RX/TX and the first
+  /// Backpack of the session on their own streams.
+  @visibleForTesting
+  void handleServices(Iterable<Service> services) => _handleServices(services);
+
+  void _handleServices(Iterable<Service> services) {
+    for (final service in services) {
+      if (!_isElrsService(service)) continue;
+      final addresses = service.addresses;
+      final host = (addresses != null && addresses.isNotEmpty)
+          ? addresses.first.address
+          : null;
+      if (host == null) continue;
+
+      final record = mdnsDeviceRecordFrom(service);
+      _records[host] = record;
+
+      switch (routeDiscoveredService(record)) {
+        case DiscoveryRoute.backpack:
+          if (_hasFoundBackpack) continue;
+          _log.info('ELRS backpack found via nsd at host: $host');
+          _hasFoundBackpack = true;
+          _backpackController.add(host);
+        case DiscoveryRoute.targetIp:
+          if (_hasFoundDevice) continue;
+          _log.info('ELRS device found via nsd at host: $host');
+          _hasFoundDevice = true;
+          _ipController.add(host);
+      }
+    }
   }
 
   /// Resets the found-device flag so the mDNS listener can fire again
@@ -175,27 +226,16 @@ class DiscoveryService {
   /// entire nsd session.
   void resetFoundState() {
     _hasFoundDevice = false;
-    _log.info('mDNS found-state reset — listening for new device advertisements.');
+    _hasFoundBackpack = false;
+    _log.info(
+      'mDNS found-state reset — listening for new device advertisements.',
+    );
 
     // If we already have active services in the current nsd session, check them
     // immediately to avoid the "ignored cache" issue where the listener doesn't fire.
     final services = _discovery?.services;
     if (services != null && services.isNotEmpty) {
-      for (final service in services) {
-        final name = service.name?.toLowerCase() ?? '';
-        if (name.contains('elrs') || name.contains('expresslrs')) {
-          final addresses = service.addresses;
-          final host = (addresses != null && addresses.isNotEmpty)
-              ? addresses.first.address
-              : null;
-          if (host != null) {
-            _log.info('mDNS found-state reset: Found cached device in services list at host: $host');
-            _hasFoundDevice = true;
-            _ipController.add(host);
-            break;
-          }
-        }
-      }
+      _handleServices(services);
     }
   }
 }

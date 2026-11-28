@@ -2,186 +2,102 @@ import 'package:material_ui/material_ui.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import '../../backpack/presentation/backpack_releases_controller.dart';
+import '../../backpack/presentation/widgets/backpack_firmware_tab.dart';
 import 'firmware_manager_controller.dart';
-import 'firmware_manager_error.dart';
 import '../../settings/presentation/settings_controller.dart';
+import 'widgets/cache_storage_header.dart';
+import 'widgets/firmware_manager_error_strip.dart';
+import 'widgets/firmware_version_row.dart';
+
+/// Query value of `/firmware_manager?tab=` that opens the Backpack tab.
+const kBackpackTabQuery = 'backpack';
 
 class FirmwareManagerScreen extends HookConsumerWidget {
-  const FirmwareManagerScreen({super.key});
+  const FirmwareManagerScreen({super.key, this.initialTab});
+
+  /// `backpack` opens the Backpack tab; anything else opens RX/TX.
+  final String? initialTab;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rxTxController = ref.read(firmwareManagerControllerProvider.notifier);
+    final backpackController = ref.read(
+      backpackReleasesControllerProvider.notifier,
+    );
+    final l10n = AppLocalizations.of(context)!;
+
+    void reloadAll() {
+      rxTxController.load();
+      backpackController.load();
+    }
+
+    useEffect(() {
+      Future.microtask(reloadAll);
+      return null;
+    }, []);
+
+    return DefaultTabController(
+      length: 2,
+      initialIndex: initialTab == kBackpackTabQuery ? 1 : 0,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l10n.firmwareManagerLabel),
+          actions: [
+            IconButton(icon: const Icon(Icons.refresh), onPressed: reloadAll),
+          ],
+          bottom: TabBar(
+            tabs: [
+              Tab(text: l10n.flashModeRxTx),
+              Tab(text: l10n.flashModeBackpack),
+            ],
+          ),
+        ),
+        body: const SafeArea(
+          child: TabBarView(children: [_RxTxTab(), BackpackFirmwareTab()]),
+        ),
+      ),
+    );
+  }
+}
+
+class _RxTxTab extends ConsumerWidget {
+  const _RxTxTab();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(firmwareManagerControllerProvider);
     final controller = ref.read(firmwareManagerControllerProvider.notifier);
-    final settings = ref.watch(settingsControllerProvider);
-    final l10n = AppLocalizations.of(context)!;
-
-    useEffect(() {
-      Future.microtask(() => controller.load());
-      return null;
-    }, []);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.firmwareManagerLabel),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () => controller.load(),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildStorageHeader(context, state, settings.maxCachedVersions),
-            if (state.error != null)
-              Container(
-                color: Colors.red.withValues(alpha: 0.1),
-                width: double.infinity,
-                padding: const EdgeInsets.all(8.0),
-                child: _ErrorBanner(error: state.error!),
-              ),
-            Expanded(
-              child: state.isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : ListView.builder(
-                      itemExtent: 72.0,
-                      itemCount: state.availableVersions.length,
-                      itemBuilder: (context, index) {
-                        final version = state.availableVersions[index];
-                        final isCached = state.cachedVersions.contains(version);
-                        final progress = state.downloadProgress[version];
-
-                        return ListTile(
-                          title: Text(l10n.firmwareVersionTitle(version)),
-                          subtitle: isCached
-                              ? Text(l10n.readyForOfflineUse)
-                              : null,
-                          leading: Icon(
-                            Icons.dns,
-                            color: isCached ? Colors.green : Colors.grey,
-                          ),
-                          trailing: _buildTrailingAction(
-                            context,
-                            version,
-                            isCached,
-                            progress,
-                            controller,
-                          ),
-                        );
-                      },
-                    ),
-            ),
-          ],
-        ),
-      ),
+    final limit = ref.watch(
+      settingsControllerProvider.select((s) => s.maxCachedVersions),
     );
-  }
 
-  Widget _buildStorageHeader(
-    BuildContext context,
-    FirmwareManagerState state,
-    int limit,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    final usagePercent = (state.cachedVersions.length / limit).clamp(0.0, 1.0);
-    Color barColor = Colors.blue;
-    if (usagePercent >= 1.0) {
-      barColor = Colors.red;
-    } else if (usagePercent > 0.8) {
-      barColor = Colors.orange;
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                l10n.storageUsedMb(state.cacheSizeMb),
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              Text(
-                l10n.cachedVersionsOfLimit(state.cachedVersions.length, limit),
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: state.cachedVersions.length >= limit
-                      ? Colors.red
-                      : null,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(
-            value: usagePercent,
-            color: barColor,
-            backgroundColor: Colors.grey.withValues(alpha: 0.3),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTrailingAction(
-    BuildContext context,
-    String version,
-    bool isCached,
-    double? progress,
-    FirmwareManagerController controller,
-  ) {
-    if (progress != null) {
-      return SizedBox(
-        width: 24,
-        height: 24,
-        child: CircularProgressIndicator(
-          value: progress > 0 ? progress : null,
-          strokeWidth: 2,
-        ),
-      );
-    }
-
-    if (isCached) {
-      return IconButton(
-        icon: const Icon(Icons.delete, color: Colors.grey),
-        onPressed: () => controller.deleteVersion(version),
-      );
-    }
-
-    return IconButton(
-      icon: const Icon(Icons.cloud_download, color: Colors.blue),
-      onPressed: () => controller.downloadVersion(version),
-    );
-  }
-}
-
-class _ErrorBanner extends StatelessWidget {
-  const _ErrorBanner({required this.error});
-
-  final FirmwareManagerError error;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
-        Text(
-          error.message(l10n),
-          style: const TextStyle(color: Colors.red),
-          textAlign: TextAlign.center,
+        CacheStorageHeader(
+          sizeMb: state.cacheSizeMb,
+          count: state.cachedVersions.length,
+          limit: limit,
         ),
-        if (error.detail != null) ...[
-          const SizedBox(height: 4),
-          SelectableText(
-            error.detail!,
-            style: TextStyle(color: Colors.red.shade200, fontSize: 12),
-            textAlign: TextAlign.center,
-          ),
-        ],
+        if (state.error != null) FirmwareManagerErrorStrip(error: state.error!),
+        Expanded(
+          child: state.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : ListView.builder(
+                  itemExtent: 72.0,
+                  itemCount: state.availableVersions.length,
+                  itemBuilder: (context, index) {
+                    final version = state.availableVersions[index];
+                    return FirmwareVersionRow(
+                      version: version,
+                      isCached: state.cachedVersions.contains(version),
+                      progress: state.downloadProgress[version],
+                      onDownload: () => controller.downloadVersion(version),
+                      onDelete: () => controller.deleteVersion(version),
+                    );
+                  },
+                ),
+        ),
       ],
     );
   }

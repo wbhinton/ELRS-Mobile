@@ -1,0 +1,8 @@
+{
+  "config": {
+    "uid": [1, 2, 3, 4, 5, 6],
+    "ssid": "",
+    "mode": "AP",
+    "product_name": "Generic ESP8285 2.4GHz RX"
+  }
+}

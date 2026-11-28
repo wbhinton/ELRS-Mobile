@@ -35,7 +35,8 @@ GoRouter goRouter(Ref ref) {
       ),
       GoRoute(
         path: '/firmware_manager',
-        builder: (context, state) => const FirmwareManagerScreen(),
+        builder: (context, state) =>
+            FirmwareManagerScreen(initialTab: state.uri.queryParameters['tab']),
       ),
       GoRoute(
         path: '/legal',
