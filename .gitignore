@@ -81,3 +81,6 @@ upload-keystore.jks
 .rp1/context/meta.json
 .rp1/settings.toml
 # rp1:end:v0.7.1
+
+# Analytics export used to build website/src/data/verified.json; keep it local.
+verified_hardware.csv
