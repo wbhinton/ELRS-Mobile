@@ -786,11 +786,12 @@ class FlashingController extends _$FlashingController {
     }
 
     // Chip Guard: firmware for a different chip can never boot, and the
-    // device rejects it even with `force`, so block it outright instead of
-    // offering Force Flash. Skipped when either chip can't be determined
-    // (e.g. legacy firmware that doesn't report a unified target).
+    // device rejects it even with `force` ("Wrong Magic Byte"), so block it
+    // outright instead of offering Force Flash. Skipped when either chip
+    // can't be determined.
     final target = state.selectedTarget!;
-    final deviceChip = chipFamilyOf(configState.value!.effectiveTarget);
+    final deviceChip = await _connectedDeviceChip(configState.value!);
+    if (!ref.mounted) return;
     final targetChip = chipFamilyOf(target.platform ?? target.firmware);
     if (deviceChip != null && targetChip != null && deviceChip != targetChip) {
       state = state.copyWith(
@@ -974,6 +975,22 @@ class FlashingController extends _$FlashingController {
     _log.warning('Device address was cleared; restoring $connectedIp.');
     ref.read(targetIpProvider.notifier).updateIp(connectedIp);
     return true;
+  }
+
+  /// The connected device's chip family; see [deviceChipFamily]. Without the
+  /// target catalog only a chip named in the target name is known.
+  Future<String?> _connectedDeviceChip(RuntimeConfig device) async {
+    var targets = const <TargetDefinition>[];
+    try {
+      targets = await ref.read(targetsProvider.future);
+    } catch (e) {
+      _log.warning('Target catalog unavailable for the chip check: $e');
+    }
+    return deviceChipFamily(
+      targets,
+      deviceTarget: device.effectiveTarget,
+      deviceProductName: device.effectiveProductName,
+    );
   }
 
   /// Properties every flash event carries, so the dashboard can attribute
