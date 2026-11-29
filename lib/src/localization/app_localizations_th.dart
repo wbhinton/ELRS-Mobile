@@ -523,6 +523,22 @@ class AppLocalizationsTh extends AppLocalizations {
   String get flashErrorDownloadFailed => 'ไม่สามารถดาวน์โหลดเฟิร์มแวร์ได้';
 
   @override
+  String get flashErrorDeviceAddressMissing =>
+      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+
+  @override
+  String get flashErrorInvalidImage =>
+      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+
+  @override
+  String get flashErrorWrongMagicByte =>
+      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+
+  @override
+  String get flashErrorNotEnoughSpace =>
+      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+
+  @override
   String get validationSsidTooLong => 'SSID ต้องมีความยาวไม่เกิน 32 ตัวอักษร';
 
   @override
@@ -551,6 +567,14 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
     return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+  }
+
+  @override
+  String backpackTargetUnrecognisedMessage(
+    String deviceTarget,
+    String selectedProduct,
+  ) {
+    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
   }
 
   @override

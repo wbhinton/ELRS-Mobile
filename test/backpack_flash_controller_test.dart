@@ -144,6 +144,9 @@ class _FakeAnalytics implements AnalyticsService {
   Future<void> init() async {}
 
   @override
+  bool get isFirstLaunch => false;
+
+  @override
   Future<void> trackEvent(
     String name, [
     Map<String, dynamic>? properties,
@@ -245,9 +248,8 @@ void main() {
   tearDown(() => docs.delete(recursive: true));
 
   void cacheRelease({List<int>? zip}) {
-    File(
-      p.join(docs.path, 'firmware_cache', 'backpack_v$_version.zip'),
-    ).writeAsBytesSync(zip ?? _zip());
+    File(p.join(docs.path, 'firmware_cache', 'backpack_v$_version.zip'))
+        .writeAsBytesSync(zip ?? _zip());
   }
 
   ProviderContainer containerWith({
@@ -319,8 +321,11 @@ void main() {
         expect(device.paths, ['/update']);
         expect(device.uploads.single.options.queryParameters, isEmpty);
 
-        expect(analytics.events.map((e) => e.name), ['Backpack Flashed']);
-        final props = analytics.events.single.properties!;
+        expect(analytics.events.map((e) => e.name), [
+          'Backpack Flash Started',
+          'Backpack Flashed',
+        ]);
+        final props = analytics.events.last.properties!;
         expect(props, {
           'type': 'txbp',
           'target': 'zorro_backpack',
@@ -328,6 +333,7 @@ void main() {
           'version': _version,
           'platform': 'esp8285',
           'targetCheck': 'matched',
+          'deviceTarget': 'ESP_TX_Backpack',
         });
         final sent = jsonEncode(props);
         for (final secret in [_bindPhrase, _ssid, _password]) {
@@ -355,16 +361,11 @@ void main() {
       expect(image[0x1000], 0xE9);
       expect(image.length, 0x1010 + 512 + 2048);
 
-      final options =
-          jsonDecode(
-                utf8.decode(
-                  image
-                      .sublist(0x1010, 0x1010 + 512)
-                      .takeWhile((b) => b != 0)
-                      .toList(),
-                ),
-              )
-              as Map<String, dynamic>;
+      final options = jsonDecode(
+        utf8.decode(
+          image.sublist(0x1010, 0x1010 + 512).takeWhile((b) => b != 0).toList(),
+        ),
+      ) as Map<String, dynamic>;
       expect(options['uid'], hasLength(6));
       expect(options['wifi-ssid'], _ssid);
       expect(options['wifi-on-interval'], 60);
@@ -402,11 +403,8 @@ void main() {
       expect(check.reportedByDevice, isTrue);
       expect(check.selectedFirmware, 'C3_TX_Backpack');
       expect(c.read(isFlashingProvider), isTrue);
-      expect(analytics.events.single.name, 'Backpack Flash Error');
-      expect(
-        analytics.events.single.properties!['errorType'],
-        'target_mismatch',
-      );
+      expect(analytics.events.last.name, 'Backpack Flash Error');
+      expect(analytics.events.last.properties!['errorType'], 'target_mismatch');
     });
 
     test('Force Flash re-uploads with force and does not call /forceupdate '
@@ -469,7 +467,7 @@ void main() {
       expect(s.error, isA<FlashUnconfirmed>());
       expect(c.read(isFlashingProvider), isFalse);
       expect(
-        analytics.events.single.properties!['errorType'],
+        analytics.events.last.properties!['errorType'],
         'flash_unconfirmed',
       );
     });
@@ -521,7 +519,7 @@ void main() {
       expect(s.error, isA<WrongDeviceKind>());
       expect(device.uploads, isEmpty);
       expect(
-        analytics.events.single.properties!['errorType'],
+        analytics.events.last.properties!['errorType'],
         'wrong_device_kind',
       );
     });
@@ -540,7 +538,7 @@ void main() {
       await controllerOf(c).confirmUnverifiedTarget();
 
       expect(stateOf(c).status, BackpackFlashStatus.success);
-      expect(analytics.events.single.properties!['targetCheck'], 'unverified');
+      expect(analytics.events.last.properties!['targetCheck'], 'unverified');
     });
 
     test('an empty bind phrase asks before flashing', () async {
@@ -601,7 +599,10 @@ void main() {
       expect(device.uploads, hasLength(1));
       expect(stateOf(c).status, BackpackFlashStatus.success);
       expect(c.read(isFlashingProvider), isFalse);
-      expect(analytics.events.map((e) => e.name), ['Backpack Flashed']);
+      expect(analytics.events.map((e) => e.name), [
+        'Backpack Flash Started',
+        'Backpack Flashed',
+      ]);
     });
 
     Future<ProviderContainer> afterDeviceMismatch() async {
@@ -618,9 +619,8 @@ void main() {
     test('mismatch, then the cached zip is deleted, then forceFlash() ends in '
         'error with the lock released', () async {
       final c = await afterDeviceMismatch();
-      File(
-        p.join(docs.path, 'firmware_cache', 'backpack_v$_version.zip'),
-      ).deleteSync();
+      File(p.join(docs.path, 'firmware_cache', 'backpack_v$_version.zip'))
+          .deleteSync();
 
       await controllerOf(c).forceFlash();
 
@@ -700,18 +700,17 @@ void main() {
         cacheRelease();
         final c = containerWith();
         await select(c, 'zorro_backpack');
-        File(
-          p.join(docs.path, 'firmware_cache', 'backpack_v1.5.8.zip'),
-        ).writeAsBytesSync(
-          _zip(
-            catalog: {
-              'radiomaster': {
-                'name': 'RadioMaster',
-                'txbp': {'c3_backpack': _c3},
-              },
-            },
-          ),
-        );
+        File(p.join(docs.path, 'firmware_cache', 'backpack_v1.5.8.zip'))
+            .writeAsBytesSync(
+              _zip(
+                catalog: {
+                  'radiomaster': {
+                    'name': 'RadioMaster',
+                    'txbp': {'c3_backpack': _c3},
+                  },
+                },
+              ),
+            );
 
         await controllerOf(c).selectVersion('1.5.8');
 
@@ -770,36 +769,40 @@ void main() {
         .read(connectedBackpackProvider.notifier)
         .set(_identity(productName: productName));
 
-    test('replaces an auto-filled target when a different Backpack connects',
-        () async {
-      cacheRelease();
-      final c = containerWith();
-      await controllerOf(c).selectVersion(_version);
+    test(
+      'replaces an auto-filled target when a different Backpack connects',
+      () async {
+        cacheRelease();
+        final c = containerWith();
+        await controllerOf(c).selectVersion(_version);
 
-      connect(c, 'RadioMaster Zorro Backpack');
-      controllerOf(c).autoSelectFromConnectedBackpack();
-      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
-      expect(stateOf(c).targetAutoSelected, isTrue);
+        connect(c, 'RadioMaster Zorro Backpack');
+        controllerOf(c).autoSelectFromConnectedBackpack();
+        expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+        expect(stateOf(c).targetAutoSelected, isTrue);
 
-      connect(c, 'RadioMaster C3 Backpack');
-      controllerOf(c).autoSelectFromConnectedBackpack();
-      expect(stateOf(c).selectedTarget?.targetKey, 'c3_backpack');
-      expect(stateOf(c).targetAutoSelected, isTrue);
-    });
+        connect(c, 'RadioMaster C3 Backpack');
+        controllerOf(c).autoSelectFromConnectedBackpack();
+        expect(stateOf(c).selectedTarget?.targetKey, 'c3_backpack');
+        expect(stateOf(c).targetAutoSelected, isTrue);
+      },
+    );
 
-    test('keeps the auto-filled target when the new name matches nothing',
-        () async {
-      cacheRelease();
-      final c = containerWith();
-      await controllerOf(c).selectVersion(_version);
+    test(
+      'keeps the auto-filled target when the new name matches nothing',
+      () async {
+        cacheRelease();
+        final c = containerWith();
+        await controllerOf(c).selectVersion(_version);
 
-      connect(c, 'RadioMaster Zorro Backpack');
-      controllerOf(c).autoSelectFromConnectedBackpack();
-      connect(c, 'Some Other Backpack');
-      controllerOf(c).autoSelectFromConnectedBackpack();
+        connect(c, 'RadioMaster Zorro Backpack');
+        controllerOf(c).autoSelectFromConnectedBackpack();
+        connect(c, 'Some Other Backpack');
+        controllerOf(c).autoSelectFromConnectedBackpack();
 
-      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
-    });
+        expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+      },
+    );
 
     test('never replaces a target the pilot picked by hand', () async {
       cacheRelease();
@@ -813,19 +816,21 @@ void main() {
       expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
     });
 
-    test('a release change that keeps the target keeps it auto-filled',
-        () async {
-      cacheRelease();
-      final c = containerWith();
-      await controllerOf(c).selectVersion(_version);
-      connect(c, 'RadioMaster Zorro Backpack');
-      controllerOf(c).autoSelectFromConnectedBackpack();
+    test(
+      'a release change that keeps the target keeps it auto-filled',
+      () async {
+        cacheRelease();
+        final c = containerWith();
+        await controllerOf(c).selectVersion(_version);
+        connect(c, 'RadioMaster Zorro Backpack');
+        controllerOf(c).autoSelectFromConnectedBackpack();
 
-      await controllerOf(c).selectVersion(_version);
+        await controllerOf(c).selectVersion(_version);
 
-      expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
-      expect(stateOf(c).targetAutoSelected, isTrue);
-    });
+        expect(stateOf(c).selectedTarget?.targetKey, 'zorro_backpack');
+        expect(stateOf(c).targetAutoSelected, isTrue);
+      },
+    );
   });
 
   group('profile options', () {

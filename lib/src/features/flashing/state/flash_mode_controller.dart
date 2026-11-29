@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -29,8 +31,16 @@ class FlashModeController extends _$FlashModeController {
   @override
   FlashMode build() {
     ref.listen(connectedFlashModeProvider, (previous, next) {
-      if (next == null || ref.read(isFlashingProvider)) return;
-      _set(next, 'auto');
+      if (next == null) return;
+      // The connected mode can be re-evaluated while a widget is building
+      // (the flashing screen's first watch of this provider flushes it), and
+      // a provider may not change during a build. Apply the switch just
+      // after, against whatever is connected by then.
+      Future.microtask(() {
+        if (!ref.mounted || ref.read(isFlashingProvider)) return;
+        final connected = ref.read(connectedFlashModeProvider);
+        if (connected != null) _set(connected, 'auto');
+      });
     });
     return FlashMode.rxTx;
   }

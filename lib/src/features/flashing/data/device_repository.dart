@@ -11,12 +11,13 @@
 // GNU General Public License for more details.
 
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../../core/networking/device_dio.dart';
 import '../../../core/networking/expected_reboot_drop.dart';
 import '../utils/firmware_assembler.dart';
@@ -34,6 +35,51 @@ class FlashUnconfirmedException implements Exception {
 
   @override
   String toString() => cause;
+}
+
+/// The image about to be uploaded doesn't start with the header the device's
+/// chip requires, so the device would reject it. Thrown before anything is
+/// sent.
+class FirmwareImageException implements Exception {
+  const FirmwareImageException(this.message);
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
+/// ESP image header magic byte. Both the ESP8266 and ESP32 OTA updaters
+/// refuse an image whose first byte isn't this ("Wrong Magic Byte").
+const _espImageMagic = 0xE9;
+
+/// Checks that [upload], the bytes exactly as they will be sent, is an image
+/// the device will accept. The ESP8285 updater unpacks gzip, so a gzipped
+/// upload is checked unpacked; ESP32 updaters take raw images only, so a
+/// gzipped one fails. Other platforms pass.
+@visibleForTesting
+void checkFirmwareImage(Uint8List upload, String? platform) {
+  if (platform == null || !platform.startsWith('esp')) return;
+  final gzipped = upload.length >= 2 && upload[0] == 0x1f && upload[1] == 0x8b;
+  final Uint8List image;
+  if (gzipped && platform == 'esp8285') {
+    try {
+      image = Uint8List.fromList(GZipDecoder().decodeBytes(upload));
+    } catch (e) {
+      throw FirmwareImageException('Firmware image is not valid gzip: $e');
+    }
+  } else {
+    image = upload;
+  }
+  if (image.isEmpty) {
+    throw const FirmwareImageException('Firmware image is empty');
+  }
+  if (image[0] != _espImageMagic) {
+    throw FirmwareImageException(
+      'Firmware image does not start with the ESP header byte '
+      '(found 0x${image[0].toRadixString(16).padLeft(2, '0')}, '
+      'expected 0xe9) for $platform',
+    );
+  }
 }
 
 @riverpod
@@ -134,6 +180,8 @@ class DeviceRepository {
       _log.info('Skipping compression for platform: $platform');
     }
 
+    checkFirmwareImage(dataToUpload, platform);
+
     int trimmingDelta = 0;
     if (platform != null) {
       final trimmedEnd = FirmwareAssembler.findFirmwareEnd(
@@ -222,7 +270,9 @@ class DeviceRepository {
           // Let the upper layer handle mismatch via confirmForceUpdate
           throw Exception('mismatch');
         } else if (status != null && status != 'ok') {
-          throw Exception('Flashing failed: ${_responseMessage(response.data)}');
+          throw Exception(
+            'Flashing failed: ${_responseMessage(response.data)}',
+          );
         }
         _log.info('Flash successful!');
       } on DioException catch (e) {

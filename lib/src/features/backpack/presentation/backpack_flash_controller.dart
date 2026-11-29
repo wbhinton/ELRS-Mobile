@@ -14,6 +14,7 @@ import '../../config/presentation/config_view_model.dart';
 import '../../config/state/connected_backpack_provider.dart';
 import '../../flashing/data/device_repository.dart';
 import '../../flashing/domain/flash_error.dart';
+import '../../../core/networking/connection_repository.dart';
 import '../../flashing/domain/flashing_profile.dart';
 import '../../flashing/state/flashing_provider.dart';
 import '../../settings/presentation/settings_controller.dart';
@@ -431,6 +432,11 @@ class BackpackFlashController extends _$BackpackFlashController {
       error: null,
       pendingCheck: null,
     );
+    ref.read(analyticsServiceProvider).trackEvent('Backpack Flash Started', {
+      ..._eventFields(target, version, targetCheck),
+      'force': force,
+    });
+    int? imageSize;
 
     try {
       _acquireFlashLock();
@@ -467,12 +473,23 @@ class BackpackFlashController extends _$BackpackFlashController {
         'Built ${payload.filename}: ${payload.bytes.length} bytes '
         '(image ${payload.imageLength})',
       );
+      imageSize = payload.bytes.length;
 
       state = state.copyWith(
         status: BackpackFlashStatus.uploading,
         progress: _uploadRangeStart,
       );
       await connectivity.ensureBound();
+
+      // Every device request goes to the stored address. If a Wi-Fi change
+      // cleared it, restore it from the connected Backpack rather than
+      // sending the upload with no host.
+      if (ref.read(targetIpProvider) case null || '') {
+        final ip = ref.read(connectedBackpackProvider)?.ip;
+        if (ip == null || ip.isEmpty) throw const _DeviceAddressLost();
+        _log.warning('Device address was cleared; restoring $ip.');
+        ref.read(targetIpProvider.notifier).updateIp(ip);
+      }
 
       final deviceRepo = ref.read(deviceRepositoryProvider);
       try {
@@ -512,11 +529,22 @@ class BackpackFlashController extends _$BackpackFlashController {
       // the image the device just buffered.
       if (!isMismatch) _releaseFlashLock();
 
+      final detail = _describe(e);
       final FlashError? error = isMismatch
           ? null
+          : e is _DeviceAddressLost
+          ? const DeviceAddressMissing()
           : e is FlashUnconfirmedException
           ? FlashUnconfirmed(e.cause)
-          : FlashFailed(_describe(e));
+          // The builder's own checks: the device was never sent anything.
+          : e is FormatException
+          ? FlashFailed(detail)
+          : switch (failureCode(e)) {
+              'no_host' => const DeviceAddressMissing(),
+              'wrong_magic_byte' => ImageRejectedByDevice(detail),
+              'not_enough_space' => ImageTooLargeForDevice(detail),
+              _ => FlashFailed(detail),
+            };
 
       state = isMismatch
           ? state.copyWith(
@@ -540,7 +568,10 @@ class BackpackFlashController extends _$BackpackFlashController {
         version,
         targetCheck,
         error?.code ?? 'target_mismatch',
-        _describe(e),
+        detail,
+        errorCode: e is FormatException ? 'invalid_image' : failureCode(e),
+        force: force,
+        imageSize: imageSize,
       );
     } finally {
       try {
@@ -567,6 +598,9 @@ class BackpackFlashController extends _$BackpackFlashController {
     'version': version,
     'platform': target.platform,
     if (targetCheck != null) 'targetCheck': targetCheck.code,
+    // What the Backpack itself reported, to learn the names factory
+    // firmware uses for targets the catalog doesn't know.
+    'deviceTarget': ref.read(connectedBackpackProvider)?.target ?? 'Unknown',
   };
 
   void _trackError(
@@ -574,8 +608,11 @@ class BackpackFlashController extends _$BackpackFlashController {
     String? version,
     BackpackTargetCheck? targetCheck,
     String errorType,
-    String error,
-  ) {
+    String error, {
+    String? errorCode,
+    bool? force,
+    int? imageSize,
+  }) {
     ref.read(analyticsServiceProvider).trackEvent('Backpack Flash Error', {
       'type': (target?.kind ?? state.selectedKind).mdnsType ?? 'backpack',
       if (target != null) ...{
@@ -586,7 +623,10 @@ class BackpackFlashController extends _$BackpackFlashController {
       'version': ?version,
       if (targetCheck != null) 'targetCheck': targetCheck.code,
       'errorType': errorType,
+      'errorCode': errorCode ?? errorType,
       'error': error,
+      'force': ?force,
+      'imageSize': ?imageSize,
     });
   }
 
@@ -608,4 +648,12 @@ class BackpackFlashController extends _$BackpackFlashController {
   /// Flashes after the pilot accepted that the target could not be verified.
   Future<void> confirmUnverifiedTarget() =>
       flash(targetConfirmed: true, ignoreMissingBindPhrase: true);
+}
+
+/// The device address was lost and no connected Backpack could restore it.
+class _DeviceAddressLost implements Exception {
+  const _DeviceAddressLost();
+
+  @override
+  String toString() => 'No device address';
 }

@@ -42,7 +42,7 @@ final class FlashingControllerProvider
 }
 
 String _$flashingControllerHash() =>
-    r'3ec655b2dc4be868e160ab8aabe02bb03f08cfe0';
+    r'407f1c1eb12c7c46167c9222d3713ebc7f745adf';
 
 abstract class _$FlashingController extends $Notifier<FlashingState> {
   FlashingState build();

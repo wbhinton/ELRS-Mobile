@@ -428,6 +428,11 @@ class ConfigViewModel extends _$ConfigViewModel {
         quick: true,
       );
       if (!ref.mounted) return false;
+      // Always re-publish the address, even when nothing else changed: a
+      // connectivity change clears it (see the connectivity listener), and a
+      // device shown with no address makes every request, flashing
+      // included, go out without a host.
+      ref.read(targetIpProvider.notifier).updateIp(ip);
 
       switch (identity) {
         case RxTxDevice(:final config):
@@ -443,7 +448,6 @@ class ConfigViewModel extends _$ConfigViewModel {
             );
           }
           ref.read(connectedBackpackProvider.notifier).clear();
-          ref.read(targetIpProvider.notifier).updateIp(ip);
           state = AsyncValue.data(fresh);
 
         case BackpackDevice(identity: final seen):
@@ -472,7 +476,6 @@ class ConfigViewModel extends _$ConfigViewModel {
             ' → ${fresh.identity.productName ?? 'Backpack'}.',
           );
           ref.read(connectedBackpackProvider.notifier).set(fresh.identity);
-          ref.read(targetIpProvider.notifier).updateIp(ip);
           state = const AsyncValue.data(null);
       }
       return true;

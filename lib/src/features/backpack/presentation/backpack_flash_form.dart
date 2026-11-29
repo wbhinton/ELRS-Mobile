@@ -43,9 +43,8 @@ class BackpackFlashForm extends HookConsumerWidget {
         case BackpackFlashStatus.error when next.error is NoBindPhrase:
           _showNoBindPhraseDialog(context, ref, l10n);
         case BackpackFlashStatus.success:
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.flashSuccessSnackbar)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.flashSuccessSnackbar)));
         default:
       }
     });
@@ -195,9 +194,14 @@ void _showCheckDialog(
       l10n.forceFlashLabel,
       controller.forceFlash,
     ),
-    TargetUnverified() => (
+    TargetUnverified(:final reportedTarget) => (
       l10n.targetUnverifiedTitle,
-      l10n.targetUnverifiedMessage,
+      reportedTarget == null
+          ? l10n.targetUnverifiedMessage
+          : l10n.backpackTargetUnrecognisedMessage(
+              reportedTarget,
+              check.selectedProduct,
+            ),
       l10n.flashAnywayLabel,
       controller.confirmUnverifiedTarget,
     ),

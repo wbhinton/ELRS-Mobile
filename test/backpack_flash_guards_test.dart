@@ -26,6 +26,18 @@ const _esp32Target = BackpackTarget(
   uploadMethods: ['wifi'],
 );
 
+/// Another ESP8285 product with its own firmware target.
+const _otherTarget = BackpackTarget(
+  vendorKey: 'acme',
+  vendorName: 'Acme',
+  kind: DeviceKind.txBackpack,
+  targetKey: 'other_backpack',
+  productName: 'Acme Other Backpack',
+  firmware: 'ESP_TX_Backpack_Other',
+  platform: 'esp8285',
+  uploadMethods: ['wifi'],
+);
+
 BackpackIdentity _backpack({
   DeviceKind? kind = DeviceKind.txBackpack,
   String? target = 'ESP_TX_Backpack',
@@ -54,7 +66,7 @@ BackpackPreflight _evaluate({
   version: version,
   backpack: useDefaultBackpack ? (backpack ?? _backpack()) : backpack,
   rxTxConnected: rxTxConnected,
-  catalog: const [_target, _esp32Target],
+  catalog: const [_target, _esp32Target, _otherTarget],
   isCached: isCached,
   bindPhrase: bindPhrase,
   ignoreMissingBindPhrase: ignoreMissingBindPhrase,
@@ -88,11 +100,9 @@ void main() {
     });
 
     test('a Backpack of another known kind is a hard block', () {
-      final error =
-          _blockedWith(
-                _evaluate(backpack: _backpack(kind: DeviceKind.vrxBackpack)),
-              )
-              as WrongDeviceKind;
+      final error = _blockedWith(
+        _evaluate(backpack: _backpack(kind: DeviceKind.vrxBackpack)),
+      ) as WrongDeviceKind;
       expect(error.found, DeviceKind.vrxBackpack);
     });
 
@@ -139,6 +149,16 @@ void main() {
       expect(check.deviceTarget, 'ESP_TX_Backpack_Other');
       expect(check.selectedFirmware, 'ESP_TX_Backpack');
       expect(check.reportedByDevice, isFalse);
+    });
+
+    test('a target name no product uses asks to confirm, naming it', () {
+      // Factory firmware, e.g. a RadioMaster Pocket's stock Backpack.
+      final result = _evaluate(
+        backpack: _backpack(target: 'DUPLETX_TX_BACKPACK'),
+      );
+      final check = (result as PreflightConfirm).check as TargetUnverified;
+      expect(check.reportedTarget, 'DUPLETX_TX_BACKPACK');
+      expect(check.selectedProduct, 'RadioMaster Zorro Backpack');
     });
 
     test('a matching target passes with no prompt', () {

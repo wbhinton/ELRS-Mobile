@@ -1037,6 +1037,30 @@ abstract class AppLocalizations {
   /// **'Failed to download firmware.'**
   String get flashErrorDownloadFailed;
 
+  /// Error shown when the app no longer knows the device's network address at the moment of flashing, usually after a WiFi change. Nothing was sent to the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.'**
+  String get flashErrorDeviceAddressMissing;
+
+  /// Error shown when the app's own check of the firmware image fails before upload, e.g. a corrupt cached file. 'Firmware Manager' is the title of a screen in the app: use exactly the same translation as firmwareManagerLabel, inflected only as grammar requires.
+  ///
+  /// In en, this message translates to:
+  /// **'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.'**
+  String get flashErrorInvalidImage;
+
+  /// Error shown when the device refuses the firmware image because its header does not match the chip (the device reports 'Wrong Magic Byte'). The device is unchanged. The device's own message is shown untranslated underneath.
+  ///
+  /// In en, this message translates to:
+  /// **'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.'**
+  String get flashErrorWrongMagicByte;
+
+  /// Error shown when the device reports 'Not Enough Space' for the firmware image. 'ExpressLRS Configurator' and 'EdgeTX' are product names: do not translate them. The device's own message is shown untranslated underneath.
+  ///
+  /// In en, this message translates to:
+  /// **'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.'**
+  String get flashErrorNotEnoughSpace;
+
   /// Validation error under the WiFi network name (SSID) field.
   ///
   /// In en, this message translates to:
@@ -1081,6 +1105,15 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Backpack refused this firmware because it does not match the hardware it is running. You selected {selectedProduct}. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?'**
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct);
+
+  /// Body of the confirmation dialog shown before flashing a Backpack that reports a firmware target name not used by any product the app knows, typically factory firmware. deviceTarget is the raw name the device reported; selectedProduct is the product the pilot selected.
+  ///
+  /// In en, this message translates to:
+  /// **'This Backpack reports the firmware target {deviceTarget}, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure {selectedProduct} is your hardware before flashing.'**
+  String backpackTargetUnrecognisedMessage(
+    String deviceTarget,
+    String selectedProduct,
+  );
 
   /// Dangerous dialog button that flashes firmware even though the target does not match the device, overriding the safety check. Displayed in uppercase.
   ///

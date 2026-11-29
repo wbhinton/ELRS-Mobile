@@ -7,6 +7,7 @@ import 'package:elrs_mobile/src/features/config/state/connected_backpack_provide
 import 'package:elrs_mobile/src/features/flashing/domain/flash_mode.dart';
 import 'package:elrs_mobile/src/features/flashing/state/flash_mode_controller.dart';
 import 'package:elrs_mobile/src/features/flashing/state/flashing_provider.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -41,6 +42,9 @@ ProviderContainer _container() {
   return container;
 }
 
+/// Lets the controller apply a switch it deferred past the current build.
+Future<void> _settle() => Future<void>.delayed(Duration.zero);
+
 void main() {
   FlashMode mode(ProviderContainer c) => c.read(flashModeControllerProvider);
 
@@ -50,9 +54,10 @@ void main() {
     expect(container.read(connectedFlashModeProvider), isNull);
   });
 
-  test('follows a Backpack connecting', () {
+  test('follows a Backpack connecting', () async {
     final container = _container();
     container.read(connectedBackpackProvider.notifier).set(_backpack);
+    await _settle();
     expect(mode(container), FlashMode.backpack);
   });
 
@@ -75,12 +80,49 @@ void main() {
     expect(container.read(connectedFlashModeProvider), isNull);
   });
 
-  test('a manual choice is replaced when the connected family changes', () {
-    final container = _container();
-    container.read(flashModeControllerProvider.notifier).select(FlashMode.rxTx);
-    container.read(connectedBackpackProvider.notifier).set(_backpack);
-    expect(mode(container), FlashMode.backpack);
-  });
+  test(
+    'a manual choice is replaced when the connected family changes',
+    () async {
+      final container = _container();
+      container
+          .read(flashModeControllerProvider.notifier)
+          .select(FlashMode.rxTx);
+      container.read(connectedBackpackProvider.notifier).set(_backpack);
+      await _settle();
+      expect(mode(container), FlashMode.backpack);
+    },
+  );
+
+  testWidgets(
+    'a switch triggered by a widget build is applied after the build',
+    (tester) async {
+      // Alive but unwatched, as while the flashing screen is closed: the
+      // Backpack connecting is only noticed when the screen first watches
+      // the controller, inside its build.
+      final container = ProviderContainer(
+        overrides: [configViewModelProvider.overrideWith(_Config.new)],
+      );
+      addTearDown(container.dispose);
+      container.read(flashModeControllerProvider);
+      container.read(connectedBackpackProvider.notifier).set(_backpack);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: Consumer(
+            builder: (context, ref, _) => Text(
+              ref.watch(flashModeControllerProvider).name,
+              textDirection: TextDirection.ltr,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(mode(container), FlashMode.backpack);
+    },
+  );
 
   test('does not switch mid-flash', () async {
     final container = _container();

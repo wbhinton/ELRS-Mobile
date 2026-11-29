@@ -12,14 +12,17 @@
 
 import 'dart:async';
 import 'dart:io';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:logging/logging.dart';
 import 'package:nsd/nsd.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import 'connectivity_service.dart';
 import '../../features/config/domain/device_identity.dart';
 import '../../features/flashing/state/flashing_provider.dart';
+import '../analytics/analytics_service.dart';
 
 part 'discovery_service.g.dart';
 
@@ -52,6 +55,17 @@ DiscoveryService discoveryService(Ref ref) {
   );
 
   return service;
+}
+
+/// Whether [e] is the OS refusing the mDNS socket because the port is
+/// already bound ("Address already in use", errno 48 on iOS, 98 on Android).
+/// nsd may surface it as a SocketException or wrapped in a platform error.
+@visibleForTesting
+bool isSocketInUseError(Object e) {
+  final msg = e.toString().toLowerCase();
+  return msg.contains('address already in use') ||
+      msg.contains('errno = 48') ||
+      msg.contains('errno = 98');
 }
 
 /// Where a discovered ELRS service is reported.
@@ -144,26 +158,54 @@ class DiscoveryService {
 
     _log.info('Discovery Service started (nsd).');
 
-    // Attempt nsd discovery with SocketException suppression
-    try {
-      _discovery = await startDiscovery(
-        '_http._tcp',
-        ipLookupType: IpLookupType.any,
-      );
-      _discovery?.addListener(() {
-        _handleServices(_discovery?.services ?? const []);
-      });
-    } on SocketException catch (e) {
-      // Suppress SocketException (errno = 101 / errno = 48) — reset scanning flag
-      // so the startScan() guard doesn't permanently block future scan attempts.
-      _log.warning(
-        'mDNS scan failed (SocketException): $e. Resetting scan state; will resume when Wi-Fi is restored.',
-      );
-      _isScanning = false;
-    } catch (e) {
-      _log.warning('Discovery failed to start: $e');
+    // The mDNS port can still be held for a moment after the previous
+    // session closed (or by another app), so a busy socket is retried a few
+    // times before giving up until the next Wi-Fi change or rescan.
+    for (var attempt = 1; ; attempt++) {
+      try {
+        _discovery = await startDiscovery(
+          '_http._tcp',
+          ipLookupType: IpLookupType.any,
+        );
+        _discovery?.addListener(() {
+          _handleServices(_discovery?.services ?? const []);
+        });
+        return;
+      } catch (e) {
+        final inUse = isSocketInUseError(e);
+        if (inUse && attempt < _maxStartAttempts) {
+          _log.info(
+            'mDNS socket busy (attempt $attempt/$_maxStartAttempts); '
+            'retrying.',
+          );
+          await Future.delayed(_startRetryDelay * attempt);
+          final results = _ref?.read(connectivityServiceProvider).value ?? [];
+          if (_ref != null && !results.contains(ConnectivityResult.wifi)) {
+            _isScanning = false;
+            return;
+          }
+          continue;
+        }
+        // Reset the flag on every failure, or the startScan() guard blocks
+        // discovery until the next Wi-Fi change.
+        _isScanning = false;
+        _log.warning('mDNS scan failed to start: $e');
+        _ref?.read(analyticsServiceProvider).trackEvent('mDNS Scan Failed', {
+          'errorCode': inUse
+              ? 'socket_in_use'
+              : e is SocketException
+              ? 'socket_error'
+              : 'other',
+          'attempts': attempt,
+          'error': e.toString(),
+        });
+        return;
+      }
     }
   }
+
+  static const _maxStartAttempts = 3;
+  static const _startRetryDelay = Duration(milliseconds: 750);
 
   Future<void> _stopScan() async {
     // Await full teardown of the nsd discovery session before resetting the

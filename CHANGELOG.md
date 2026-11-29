@@ -12,11 +12,18 @@
 *   **Connected Backpack on the Dashboard:** The dashboard shows when a Backpack, rather than a receiver or transmitter, is connected.
 *   **Target Follows the Connected Device:** When you move on to a different receiver, transmitter or Backpack, the target picked automatically for the previous one is replaced with the new device's, and a message says so. A target you chose yourself is never changed. A new "Use Connected Device" button on the target card, and in the target mismatch dialog, switches to the connected device's target in one tap.
 *   **Platform Updates:** Built with Flutter 3.50.1 and updated Android build tools.
+*   **Clearer Flash Errors:** When a device refuses firmware because it isn't built for its chip ("Wrong Magic Byte") or doesn't fit ("Not Enough Space"), the app now explains what happened, that nothing was written, and what to check, instead of a generic failure. The app also checks the firmware image itself before sending it, and stops with an explanation if the image is damaged.
+*   **Backpacks on Factory Firmware:** Many Backpacks still on their factory firmware report a target name of their own (a RadioMaster Pocket's reports DUPLETX_TX_BACKPACK). Instead of warning that the firmware doesn't match, the app now explains that this is common on a first flash and asks you to confirm your hardware.
+*   **Usage Analytics:** Flash and download events now also record the device's chip type, whether it is a transmitter or receiver, the firmware file size and a standard error code, plus an event when a flash starts and when the app is opened. This shows which devices and errors need work. The privacy policy lists everything that is sent, and Settings → App & Storage → Share Analytics still turns it all off.
 
 ### Bug Fixes
 
 *   **New Device Not Recognised After a Swap:** Every ExpressLRS device uses the same address on its own hotspot, and receivers share the same name on home Wi-Fi, so after swapping devices the app kept showing the first one until it was restarted. The app now checks which device is connected every 10 seconds and picks up a swap within about 10 seconds.
 *   **Slower Device Responses Over Time:** Connection checks to addresses that weren't in use could queue up and delay every request to the device the longer the app ran. Unused addresses are now only tried when the device stops answering, and each attempt gives up after 3 seconds instead of 30.
+*   **Previous Device's Firmware Sent to the Next One:** After a flash, the app reused the firmware it had built and could send it to the next device even when a different target was selected. Flashing a second, different receiver then failed (often with "Not Enough Space"), and a receiver with the same chip could have been given the wrong product's firmware. Firmware is now built for every flash.
+*   **"No host specified" When Flashing:** After the phone's Wi-Fi changed (for example, joining a device's hotspot and back), the app could show the device as connected but lose its address, and the flash failed with "No host specified in URI /update". The address is now kept up to date, and if it is ever missing the app restores it or asks you to wait for the device to reconnect.
+*   **Device Discovery Stopped Working:** If device discovery failed to start, it could stay off until the phone's Wi-Fi changed. It now recovers, and retries when the network port is briefly busy.
+*   **Wrong App Language for Norwegian:** Phones set to Norwegian Nynorsk, or to Norwegian without a variant, got English or German. They now get the Norwegian translation. When none of the phone's languages is translated, the app uses English.
 
 ---
 

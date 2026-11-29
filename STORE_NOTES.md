@@ -24,9 +24,10 @@ when the release goes to production.
 • Flash ExpressLRS Backpacks over Wi-Fi: TX, VRx (goggles), Timer and AAT
 • Download Backpack firmware once, flash offline at the field
 • Firmware Manager: separate RX/TX and Backpack tabs
-• The target now follows the device when you swap receivers, no restart needed
-• New "Use Connected Device" button
-• Fixes the app not recognising a newly connected device
+• Target follows the device when you swap, plus a "Use Connected Device" button
+• Fixes: swapped device not recognised, previous device's firmware sent to the next, "No host specified" after a Wi-Fi change
+• Clearer flash errors
+• Norwegian phones get the Norwegian translation
 ```
 
 ### App Store — What's New in This Version
@@ -40,6 +41,11 @@ What's new in ELRS Mobile 1.0.47:
 • Firmware Manager: downloaded firmware is split into RX/TX and Backpack tabs, each with its own storage limit.
 • Flashing a fleet is faster: when you swap to a different device, the target updates on its own. A new "Use Connected Device" button switches to the connected device's target in one tap.
 • Fixed: after swapping devices, the app could keep showing the previous one until it was restarted.
+• Fixed: after flashing one device, the app could send the same firmware to the next device, even with a different target selected. Firmware is now built for every flash.
+• Fixed: flashes could fail with "No host specified" after the phone's Wi-Fi changed.
+• Fixed: device discovery could stop working until Wi-Fi was turned off and on.
+• Clearer messages when a device refuses firmware ("Wrong Magic Byte", "Not Enough Space"), and for Backpacks still on factory firmware.
+• Norwegian phones now get the Norwegian translation; otherwise untranslated languages use English.
 ```
 
 ---
