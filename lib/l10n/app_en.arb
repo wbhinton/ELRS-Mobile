@@ -52,6 +52,46 @@
   "@retryLabel": {
     "description": "Button that searches for the ExpressLRS device on the network again."
   },
+  "noDeviceFoundHint": "Join your device's WiFi hotspot, or put it on the same WiFi network as your phone.",
+  "@noDeviceFoundHint": {
+    "description": "Short hint under 'No Device Found' on the dashboard, telling the pilot how to connect to an ExpressLRS receiver or transmitter."
+  },
+  "wifiSettingsLabel": "WiFi Settings",
+  "@wifiSettingsLabel": {
+    "description": "Button on the dashboard that opens the phone's WiFi settings, so the pilot can join the device's WiFi hotspot. Android only."
+  },
+  "enterIpAddressLabel": "Enter IP Address",
+  "@enterIpAddressLabel": {
+    "description": "Button on the dashboard that opens a dialog to type the device's IP address by hand."
+  },
+  "connectHelpLink": "How to connect",
+  "@connectHelpLink": {
+    "description": "Link on the dashboard, shown when no device is found, that opens step-by-step instructions for connecting to a receiver or transmitter."
+  },
+  "connectHelpTitle": "Connect to Your Device",
+  "@connectHelpTitle": {
+    "description": "Title of a bottom sheet with step-by-step instructions for connecting the phone to an ExpressLRS receiver or transmitter over WiFi."
+  },
+  "connectHelpStep1": "Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.",
+  "@connectHelpStep1": {
+    "description": "First step of the connection instructions. 'WiFi Connectivity' and 'Enable WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses."
+  },
+  "connectHelpStep2": "If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.",
+  "@connectHelpStep2": {
+    "description": "Second step of the connection instructions, for devices set up to join the pilot's home WiFi network."
+  },
+  "connectHelpStep3": "Otherwise, join the device's own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".",
+  "@connectHelpStep3": {
+    "description": "Third step of the connection instructions. The WiFi network names 'ExpressLRS RX' and 'ExpressLRS TX' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them."
+  },
+  "connectHelpStep4": "Still not found? Enter the device's IP address. On the device's own hotspot it is 10.0.0.1.",
+  "@connectHelpStep4": {
+    "description": "Fourth step of the connection instructions. '10.0.0.1' is a literal network address: do not change it."
+  },
+  "wifiSettingsUnavailable": "Couldn't open WiFi settings. Open them from your phone's settings to join the device's hotspot.",
+  "@wifiSettingsUnavailable": {
+    "description": "Message shown if the phone's WiFi settings could not be opened from the app."
+  },
   "manualConnectionLabel": "Manual Connection",
   "manualIpOverrideLabel": "Manual IP Override",
   "@manualIpOverrideLabel": {

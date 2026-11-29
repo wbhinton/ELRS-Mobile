@@ -27,6 +27,21 @@ class NativeNetworkService {
   static final _log = Logger('NativeNetworkService');
   static const _channel = MethodChannel('org.expresslrs.elrs_mobile/network');
 
+  /// Whether [openWifiSettings] can work here. iOS gives apps no way to open
+  /// its WiFi settings.
+  bool get canOpenWifiSettings => !kIsWeb && Platform.isAndroid;
+
+  /// Opens the system WiFi picker (Android only). Returns whether it opened.
+  Future<bool> openWifiSettings() async {
+    if (!canOpenWifiSettings) return false;
+    try {
+      return await _channel.invokeMethod<bool>('openWifiSettings') ?? false;
+    } on Exception catch (e) {
+      _log.warning('Failed to open WiFi settings: $e');
+      return false;
+    }
+  }
+
   /// Binds the entire app process to the WiFi network even if it lacks internet access.
   /// This prevents the OS from routing traffic to 10.0.0.1 over cellular.
   Future<void> bindProcessToWiFi() async {

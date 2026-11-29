@@ -44,6 +44,7 @@ What's new in ELRS Mobile 1.0.47:
 • Fixed: after flashing one device, the app could send the same firmware to the next device, even with a different target selected. Firmware is now built for every flash.
 • Fixed: flashes could fail with "No host specified" after the phone's Wi-Fi changed.
 • Fixed: device discovery could stop working until Wi-Fi was turned off and on.
+• When no device is found, the dashboard shows how to connect, with shortcuts to WiFi settings (Android) and to entering the device's IP address.
 • Clearer messages when a device refuses firmware ("Wrong Magic Byte", "Not Enough Space"), and for Backpacks still on factory firmware.
 • Norwegian phones now get the Norwegian translation; otherwise untranslated languages use English.
 ```

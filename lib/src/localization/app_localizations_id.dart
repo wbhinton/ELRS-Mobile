@@ -60,6 +60,42 @@ class AppLocalizationsId extends AppLocalizations {
   String get retryLabel => 'Coba Lagi';
 
   @override
+  String get noDeviceFoundHint =>
+      'Join your device\'s WiFi hotspot, or put it on the same WiFi network as your phone.';
+
+  @override
+  String get wifiSettingsLabel => 'WiFi Settings';
+
+  @override
+  String get enterIpAddressLabel => 'Enter IP Address';
+
+  @override
+  String get connectHelpLink => 'How to connect';
+
+  @override
+  String get connectHelpTitle => 'Connect to Your Device';
+
+  @override
+  String get connectHelpStep1 =>
+      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+
+  @override
+  String get connectHelpStep2 =>
+      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+
+  @override
+  String get connectHelpStep3 =>
+      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+
+  @override
+  String get connectHelpStep4 =>
+      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+
+  @override
+  String get wifiSettingsUnavailable =>
+      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+
+  @override
   String get manualConnectionLabel => 'Koneksi Manual';
 
   @override

@@ -8,6 +8,8 @@ import '../../../config/presentation/config_view_model.dart';
 import '../../../config/state/connected_backpack_provider.dart';
 import '../../../flashing/presentation/flashing_controller.dart';
 import '../backpack_identity_line.dart';
+import '../../../../core/networking/native_network_service.dart';
+import 'connect_help_sheet.dart';
 
 class HardwareStatusCard extends ConsumerWidget {
   const HardwareStatusCard({super.key});
@@ -199,32 +201,74 @@ class HardwareStatusCard extends ConsumerWidget {
       return _buildBackpackContent(context, backpack);
     }
 
-    // Disconnected / Failed state
-    return Row(
+    // Disconnected / Failed state: offer the next step straight away.
+    final l10n = AppLocalizations.of(context)!;
+    final canOpenWifi = ref
+        .watch(nativeNetworkServiceProvider)
+        .canOpenWifiSettings;
+    final manualIp = ref.read(configViewModelProvider.notifier).manualIp;
+    return Column(
       key: const ValueKey('disconnected'),
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.wifi_off, size: 48, color: Colors.grey),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppLocalizations.of(context)!.noDeviceFoundLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Colors.grey[600],
-                  fontWeight: FontWeight.bold,
-                ),
+        Row(
+          children: [
+            const Icon(Icons.wifi_off, size: 48, color: Colors.grey),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.noDeviceFoundLabel,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.grey[600],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.noDeviceFoundHint,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
               ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            TextButton.icon(
+              onPressed: () {
+                ref.read(configViewModelProvider.notifier).restartDiscovery();
+              },
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.retryLabel),
+            ),
+            if (canOpenWifi)
               TextButton.icon(
-                onPressed: () {
-                  ref.read(configViewModelProvider.notifier).restartDiscovery();
-                },
-                icon: const Icon(Icons.refresh),
-                label: Text(AppLocalizations.of(context)!.retryLabel),
+                onPressed: () => openWifiSettings(context, ref),
+                icon: const Icon(Icons.wifi),
+                label: Text(l10n.wifiSettingsLabel),
               ),
-            ],
-          ),
+            TextButton.icon(
+              onPressed: () => _showIpDialog(context, manualIp),
+              icon: const Icon(Icons.edit),
+              label: Text(l10n.enterIpAddressLabel),
+            ),
+            TextButton.icon(
+              onPressed: () => showConnectHelpSheet(
+                context,
+                onEnterIp: () => _showIpDialog(context, manualIp),
+              ),
+              icon: const Icon(Icons.help_outline),
+              label: Text(l10n.connectHelpLink),
+            ),
+          ],
         ),
       ],
     );
