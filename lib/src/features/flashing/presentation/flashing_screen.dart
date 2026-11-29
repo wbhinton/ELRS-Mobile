@@ -8,6 +8,7 @@ import 'widgets/options_card.dart';
 import 'package:go_router/go_router.dart';
 import 'flashing_controller.dart';
 import 'flash_error_text.dart';
+import '../utils/device_target_match.dart';
 import 'widgets/flash_mode_selector.dart';
 import '../domain/device_kind_guard.dart';
 import '../domain/flash_mode.dart';
@@ -102,7 +103,20 @@ class FlashingScreen extends HookConsumerWidget {
                 l10n.targetMismatchTitle,
                 style: const TextStyle(color: Colors.orange),
               ),
-              content: Text(l10n.targetMismatchMessage),
+              content: SingleChildScrollView(
+                child: Text(
+                  targetMismatchText(
+                    l10n,
+                    deviceProduct: ref
+                        .read(configViewModelProvider)
+                        .value
+                        ?.effectiveProductName,
+                    selectedProduct: next.selectedTarget == null
+                        ? null
+                        : targetProductName(next.selectedTarget!),
+                  ),
+                ),
+              ),
               actions: [
                 if (ref.read(connectedDeviceTargetProvider) != null)
                   TextButton(

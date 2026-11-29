@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Passordet må være minst 8 tegn.",
   "validationPasswordTooLong": "Passordet må være 63 tegn eller mindre.",
   "targetMismatchTitle": "Målavvik",
-  "targetMismatchMessage": "Det valgte fastvaremålet samsvarer ikke med maskinvaren som kjører på enheten. Er du sikker på at du vil tvangsflashe?",
   "forceFlashLabel": "TVANGSFLASH",
   "noBindPhraseTitle": "Ingen bindingsfrase",
   "noBindPhraseMessage": "Ingen bindingsfrase er satt. Fortsette med standard (tom)?",

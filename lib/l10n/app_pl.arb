@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Hasło musi mieć co najmniej 8 znaków.",
   "validationPasswordTooLong": "Hasło musi mieć 63 znaki lub mniej.",
   "targetMismatchTitle": "Niezgodność celu",
-  "targetMismatchMessage": "Wybrany cel oprogramowania układowego nie pasuje do sprzętu aktualnie działającego na urządzeniu. Czy na pewno chcesz wymusić flashowanie?",
   "forceFlashLabel": "WYMUŚ FLASHOWANIE",
   "noBindPhraseTitle": "Brak frazy wiążącej",
   "noBindPhraseMessage": "Brak ustawionej frazy wiążącej. Kontynuować z domyślną (pustą)?",

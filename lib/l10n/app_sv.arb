@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Lösenordet måste vara minst 8 tecken",
   "validationPasswordTooLong": "Lösenordet får vara högst 63 tecken",
   "targetMismatchTitle": "Mål matchar inte",
-  "targetMismatchMessage": "Det valda firmware-målet matchar inte den maskinvara som för närvarande körs på enheten. Är du säker på att du vill tvinga flasha?",
   "forceFlashLabel": "Tvinga flashning",
   "noBindPhraseTitle": "Ingen bindningsfras",
   "noBindPhraseMessage": "Ingen bindningsfras angiven. Fortsätt med standard (tom)?",

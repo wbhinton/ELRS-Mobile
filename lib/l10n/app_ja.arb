@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "パスワードは8文字以上である必要があります",
   "validationPasswordTooLong": "パスワードは63文字以下である必要があります",
   "targetMismatchTitle": "ターゲット不一致",
-  "targetMismatchMessage": "選択されたファームウェアターゲットは、現在デバイスで実行されているハードウェアと一致しません。強制的に書き込みを続行しますか？",
   "forceFlashLabel": "強制書き込み",
   "noBindPhraseTitle": "バインドフレーズがありません",
   "noBindPhraseMessage": "バインドフレーズが設定されていません。デフォルト（空）で続行しますか？",

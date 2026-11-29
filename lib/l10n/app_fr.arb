@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
   "validationPasswordTooLong": "Le mot de passe doit contenir 63 caractères ou moins.",
   "targetMismatchTitle": "Cible Incompatible",
-  "targetMismatchMessage": "La cible du micrologiciel sélectionnée ne correspond pas au matériel actuellement en cours d'exécution sur l'appareil. Êtes-vous sûr de vouloir forcer le flash ?",
   "forceFlashLabel": "FORCER LE FLASH",
   "noBindPhraseTitle": "Aucune Phrase de Liaison",
   "noBindPhraseMessage": "Aucune phrase de liaison définie. Voulez-vous continuer avec la valeur par défaut (vide) ?",

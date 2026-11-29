@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "La contraseña debe tener al menos 8 caracteres.",
   "validationPasswordTooLong": "La contraseña debe tener 63 caracteres o menos.",
   "targetMismatchTitle": "Incompatibilidad de Objetivo",
-  "targetMismatchMessage": "El objetivo de firmware seleccionado no coincide con el hardware que se está ejecutando actualmente en el dispositivo. ¿Estás seguro de que quieres forzar la actualización?",
   "forceFlashLabel": "FORZAR ACTUALIZACIÓN",
   "noBindPhraseTitle": "Sin Frase de Enlace",
   "noBindPhraseMessage": "No hay frase de enlace configurada. ¿Continuar con la predeterminada (vacía)?",

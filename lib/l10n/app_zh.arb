@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "密码必须至少8个字符",
   "validationPasswordTooLong": "密码必须在63个字符以内",
   "targetMismatchTitle": "目标不匹配",
-  "targetMismatchMessage": "所选固件目标与设备上当前运行的硬件不匹配。确定要强制刷写吗？",
   "forceFlashLabel": "强制刷写",
   "noBindPhraseTitle": "无绑定短语",
   "noBindPhraseMessage": "未设置绑定短语。是否继续使用默认（空）短语？",

@@ -3,6 +3,7 @@ import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import '../../config/domain/device_identity.dart';
 import '../../config/presentation/device_kind_text.dart';
 import '../domain/flash_error.dart';
+import '../utils/device_target_match.dart';
 
 export '../domain/flash_error.dart';
 
@@ -42,4 +43,25 @@ extension FlashErrorText on FlashError {
       ),
     },
   };
+}
+
+/// Body of the target mismatch dialog. Names the product the device reports
+/// and the selected one when they are known and differ; otherwise (a generic
+/// device name, or the device itself rejected an upload whose names matched)
+/// explains without them.
+String targetMismatchText(
+  AppLocalizations l10n, {
+  String? deviceProduct,
+  String? selectedProduct,
+}) {
+  final device = deviceProduct?.trim();
+  final selected = selectedProduct?.trim();
+  if (device == null ||
+      selected == null ||
+      selected.isEmpty ||
+      isGenericDeviceName(device) ||
+      device.toLowerCase() == selected.toLowerCase()) {
+    return l10n.targetMismatchUnnamedMessage;
+  }
+  return l10n.targetMismatchNamedMessage(device, selected);
 }
