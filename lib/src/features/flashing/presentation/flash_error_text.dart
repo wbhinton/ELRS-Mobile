@@ -28,6 +28,7 @@ extension FlashErrorText on FlashError {
     InvalidFirmwareImage() => l10n.flashErrorInvalidImage,
     ImageRejectedByDevice() => l10n.flashErrorWrongMagicByte,
     ImageTooLargeForDevice() => l10n.flashErrorNotEnoughSpace,
+    UploadInterrupted() => l10n.flashErrorUploadInterrupted,
     WrongDeviceKind(:final expected, :final found) => switch ((
       expected,
       found,

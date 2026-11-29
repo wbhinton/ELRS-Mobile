@@ -1121,6 +1121,12 @@ abstract class AppLocalizations {
   /// **'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.'**
   String get flashErrorNotEnoughSpace;
 
+  /// Error shown when the WiFi connection dropped part-way through sending firmware to the device and could not be resumed. The device's own message is shown untranslated underneath.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.'**
+  String get flashErrorUploadInterrupted;
+
   /// Validation error under the WiFi network name (SSID) field.
   ///
   /// In en, this message translates to:

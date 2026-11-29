@@ -437,6 +437,7 @@ class BackpackFlashController extends _$BackpackFlashController {
       'force': force,
     });
     int? imageSize;
+    var uploadRetries = 0;
 
     try {
       _acquireFlashLock();
@@ -500,6 +501,7 @@ class BackpackFlashController extends _$BackpackFlashController {
           payload.filename,
           force: force,
           onSendProgress: _onUploadProgress,
+          onUploadRetry: () => uploadRetries++,
         );
       } catch (e) {
         // A device that still reports a mismatch despite the force arg has
@@ -515,12 +517,10 @@ class BackpackFlashController extends _$BackpackFlashController {
         progress: 1.0,
       );
       _log.info('Backpack flash confirmed by the device');
-      ref
-          .read(analyticsServiceProvider)
-          .trackEvent(
-            'Backpack Flashed',
-            _eventFields(target, version, targetCheck),
-          );
+      ref.read(analyticsServiceProvider).trackEvent('Backpack Flashed', {
+        ..._eventFields(target, version, targetCheck),
+        'uploadRetries': uploadRetries,
+      });
     } catch (e) {
       final isMismatch = e.toString().contains('mismatch');
       _log.warning('Backpack flash failed: ${isMismatch ? 'mismatch' : e}');
@@ -536,6 +536,8 @@ class BackpackFlashController extends _$BackpackFlashController {
           ? const DeviceAddressMissing()
           : e is FlashUnconfirmedException
           ? FlashUnconfirmed(e.cause)
+          : e is UploadInterruptedException
+          ? UploadInterrupted(e.cause)
           // The builder's own checks: the device was never sent anything.
           : e is FormatException
           ? FlashFailed(detail)
@@ -572,6 +574,7 @@ class BackpackFlashController extends _$BackpackFlashController {
         errorCode: e is FormatException ? 'invalid_image' : failureCode(e),
         force: force,
         imageSize: imageSize,
+        uploadRetries: uploadRetries,
       );
     } finally {
       try {
@@ -612,6 +615,7 @@ class BackpackFlashController extends _$BackpackFlashController {
     String? errorCode,
     bool? force,
     int? imageSize,
+    int? uploadRetries,
   }) {
     ref.read(analyticsServiceProvider).trackEvent('Backpack Flash Error', {
       'type': (target?.kind ?? state.selectedKind).mdnsType ?? 'backpack',
@@ -627,6 +631,7 @@ class BackpackFlashController extends _$BackpackFlashController {
       'error': error,
       'force': ?force,
       'imageSize': ?imageSize,
+      'uploadRetries': ?uploadRetries,
     });
   }
 

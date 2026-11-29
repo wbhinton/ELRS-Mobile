@@ -480,6 +480,10 @@
   "@flashErrorNotEnoughSpace": {
     "description": "Error shown when the device reports 'Not Enough Space' for the firmware image. 'ExpressLRS Configurator' and 'EdgeTX' are product names: do not translate them. The device's own message is shown untranslated underneath."
   },
+  "flashErrorUploadInterrupted": "The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.",
+  "@flashErrorUploadInterrupted": {
+    "description": "Error shown when the WiFi connection dropped part-way through sending firmware to the device and could not be resumed. The device's own message is shown untranslated underneath."
+  },
   "validationSsidTooLong": "SSID must be 32 characters or less",
   "@validationSsidTooLong": {
     "description": "Validation error under the WiFi network name (SSID) field."

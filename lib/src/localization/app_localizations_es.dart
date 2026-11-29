@@ -581,6 +581,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
 
   @override
+  String get flashErrorUploadInterrupted =>
+      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
+
+  @override
   String get validationSsidTooLong =>
       'El SSID debe tener 32 caracteres o menos.';
 
