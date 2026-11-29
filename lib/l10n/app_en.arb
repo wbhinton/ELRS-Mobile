@@ -52,7 +52,7 @@
   "@retryLabel": {
     "description": "Button that searches for the ExpressLRS device on the network again."
   },
-  "noDeviceFoundHint": "Join your device's WiFi hotspot, or put it on the same WiFi network as your phone.",
+  "noDeviceFoundHint": "Join your device's WiFi hotspot, or the same WiFi as it.",
   "@noDeviceFoundHint": {
     "description": "Short hint under 'No Device Found' on the dashboard, telling the pilot how to connect to an ExpressLRS receiver or transmitter."
   },

@@ -65,7 +65,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get noDeviceFoundHint =>
-      'Join your device\'s WiFi hotspot, or put it on the same WiFi network as your phone.';
+      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
 
   @override
   String get wifiSettingsLabel => 'WiFi Settings';

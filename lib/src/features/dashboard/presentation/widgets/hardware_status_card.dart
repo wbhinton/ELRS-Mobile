@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ip_address_keypad/ip_address_keypad.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import '../../../config/domain/runtime_config_model.dart';
 import '../../../config/domain/device_identity.dart';
 import '../../../config/presentation/config_view_model.dart';
 import '../../../config/state/connected_backpack_provider.dart';
 import '../../../flashing/presentation/flashing_controller.dart';
 import '../backpack_identity_line.dart';
-import '../../../../core/networking/native_network_service.dart';
 import 'connect_help_sheet.dart';
 
 class HardwareStatusCard extends ConsumerWidget {
@@ -125,9 +125,8 @@ class HardwareStatusCard extends ConsumerWidget {
                   deviceProduct == 'ELRS Device'
                       ? AppLocalizations.of(context)!.unknownDeviceName
                       : deviceProduct,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Wrap(
@@ -203,9 +202,6 @@ class HardwareStatusCard extends ConsumerWidget {
 
     // Disconnected / Failed state: offer the next step straight away.
     final l10n = AppLocalizations.of(context)!;
-    final canOpenWifi = ref
-        .watch(nativeNetworkServiceProvider)
-        .canOpenWifiSettings;
     final manualIp = ref.read(configViewModelProvider.notifier).manualIp;
     return Column(
       key: const ValueKey('disconnected'),
@@ -237,36 +233,31 @@ class HardwareStatusCard extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
+        Row(
           children: [
-            TextButton.icon(
-              onPressed: () {
-                ref.read(configViewModelProvider.notifier).restartDiscovery();
-              },
-              icon: const Icon(Icons.refresh),
-              label: Text(l10n.retryLabel),
-            ),
-            if (canOpenWifi)
-              TextButton.icon(
-                onPressed: () => openWifiSettings(context, ref),
-                icon: const Icon(Icons.wifi),
-                label: Text(l10n.wifiSettingsLabel),
+            Expanded(
+              flex: 3,
+              child: OutlinedButton.icon(
+                onPressed: () => showConnectHelpSheet(
+                  context,
+                  onEnterIp: () => _showIpDialog(context, manualIp),
+                ),
+                icon: const Icon(Icons.help_outline),
+                label: Text(l10n.connectHelpLink),
               ),
-            TextButton.icon(
-              onPressed: () => _showIpDialog(context, manualIp),
-              icon: const Icon(Icons.edit),
-              label: Text(l10n.enterIpAddressLabel),
             ),
-            TextButton.icon(
-              onPressed: () => showConnectHelpSheet(
-                context,
-                onEnterIp: () => _showIpDialog(context, manualIp),
+            const SizedBox(width: 8),
+            // Flexible so a long translation of Retry wraps instead of
+            // squeezing the main button.
+            Flexible(
+              flex: 2,
+              child: TextButton.icon(
+                onPressed: () {
+                  ref.read(configViewModelProvider.notifier).restartDiscovery();
+                },
+                icon: const Icon(Icons.refresh),
+                label: Text(l10n.retryLabel),
               ),
-              icon: const Icon(Icons.help_outline),
-              label: Text(l10n.connectHelpLink),
             ),
           ],
         ),
@@ -298,9 +289,8 @@ class HardwareStatusCard extends ConsumerWidget {
             children: [
               Text(
                 backpackIdentityLine(backpack, l10n),
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
               Text(

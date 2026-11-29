@@ -230,7 +230,7 @@ abstract class AppLocalizations {
   /// Short hint under 'No Device Found' on the dashboard, telling the pilot how to connect to an ExpressLRS receiver or transmitter.
   ///
   /// In en, this message translates to:
-  /// **'Join your device\'s WiFi hotspot, or put it on the same WiFi network as your phone.'**
+  /// **'Join your device\'s WiFi hotspot, or the same WiFi as it.'**
   String get noDeviceFoundHint;
 
   /// Button on the dashboard that opens the phone's WiFi settings, so the pilot can join the device's WiFi hotspot. Android only.
