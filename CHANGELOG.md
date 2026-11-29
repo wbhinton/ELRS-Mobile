@@ -8,6 +8,7 @@
 
 ### Improvements
 
+*   **Separate 2.4GHz and Sub-GHz Domains on Dual-Band Hardware:** Dual-band receivers and transmitters now have their own 2.4GHz setting (ISM or EU CE LBT) next to the 900/433MHz domain, as in the ExpressLRS Web Flasher. Any combination can be flashed, for example 2.4GHz ISM with EU 868MHz; before, choosing EU 868 or EU 433 always switched 2.4GHz to LBT. Until you change it, the 2.4GHz setting follows that same rule, so nothing changes for existing setups. When the target is filled in from the connected device, its current domains are filled in too.
 *   **Firmware Manager Tabs:** Downloaded firmware is split into RX/TX and Backpack tabs. The "Max Cached Versions" limit now applies to each tab separately, so downloading a Backpack release never removes receiver firmware.
 *   **Connected Backpack on the Dashboard:** The dashboard shows when a Backpack, rather than a receiver or transmitter, is connected.
 *   **Target Follows the Connected Device:** When you move on to a different receiver, transmitter or Backpack, the target picked automatically for the previous one is replaced with the new device's, and a message says so. A target you chose yourself is never changed. A new "Use Connected Device" button on the target card, and in the target mismatch dialog, switches to the connected device's target in one tap.

@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FlashingProfile {
 
- String get id; String get name; String get bindPhrase; String get wifiSsid; String get wifiPassword; int get defaultDomain2400; int get defaultDomain900; int get wifiOnInterval;
+ String get id; String get name; String get bindPhrase; String get wifiSsid; String get wifiPassword; int get defaultDomain2400; int get defaultDomain900;/// 2.4GHz region (0 ISM, 1 EU LBT) for dual-band targets; null until the
+/// pilot picks one. See `dualBandRegion2400For`.
+ int? get dualBandRegion2400; int get wifiOnInterval;
 /// Create a copy of FlashingProfile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +32,20 @@ $FlashingProfileCopyWith<FlashingProfile> get copyWith => _$FlashingProfileCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as FlashingProfile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashingProfile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bindPhrase, _this.bindPhrase) || other.bindPhrase == _this.bindPhrase)&&(identical(other.wifiSsid, _this.wifiSsid) || other.wifiSsid == _this.wifiSsid)&&(identical(other.wifiPassword, _this.wifiPassword) || other.wifiPassword == _this.wifiPassword)&&(identical(other.defaultDomain2400, _this.defaultDomain2400) || other.defaultDomain2400 == _this.defaultDomain2400)&&(identical(other.defaultDomain900, _this.defaultDomain900) || other.defaultDomain900 == _this.defaultDomain900)&&(identical(other.wifiOnInterval, _this.wifiOnInterval) || other.wifiOnInterval == _this.wifiOnInterval));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashingProfile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.bindPhrase, _this.bindPhrase) || other.bindPhrase == _this.bindPhrase)&&(identical(other.wifiSsid, _this.wifiSsid) || other.wifiSsid == _this.wifiSsid)&&(identical(other.wifiPassword, _this.wifiPassword) || other.wifiPassword == _this.wifiPassword)&&(identical(other.defaultDomain2400, _this.defaultDomain2400) || other.defaultDomain2400 == _this.defaultDomain2400)&&(identical(other.defaultDomain900, _this.defaultDomain900) || other.defaultDomain900 == _this.defaultDomain900)&&(identical(other.dualBandRegion2400, _this.dualBandRegion2400) || other.dualBandRegion2400 == _this.dualBandRegion2400)&&(identical(other.wifiOnInterval, _this.wifiOnInterval) || other.wifiOnInterval == _this.wifiOnInterval));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as FlashingProfile;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.bindPhrase,_this.wifiSsid,_this.wifiPassword,_this.defaultDomain2400,_this.defaultDomain900,_this.wifiOnInterval);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.bindPhrase,_this.wifiSsid,_this.wifiPassword,_this.defaultDomain2400,_this.defaultDomain900,_this.dualBandRegion2400,_this.wifiOnInterval);
 }
 
 @override
 String toString() {
   final _this = this as FlashingProfile;
-  return 'FlashingProfile(id: ${_this.id}, name: ${_this.name}, bindPhrase: ${_this.bindPhrase}, wifiSsid: ${_this.wifiSsid}, wifiPassword: ${_this.wifiPassword}, defaultDomain2400: ${_this.defaultDomain2400}, defaultDomain900: ${_this.defaultDomain900}, wifiOnInterval: ${_this.wifiOnInterval})';
+  return 'FlashingProfile(id: ${_this.id}, name: ${_this.name}, bindPhrase: ${_this.bindPhrase}, wifiSsid: ${_this.wifiSsid}, wifiPassword: ${_this.wifiPassword}, defaultDomain2400: ${_this.defaultDomain2400}, defaultDomain900: ${_this.defaultDomain900}, dualBandRegion2400: ${_this.dualBandRegion2400}, wifiOnInterval: ${_this.wifiOnInterval})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $FlashingProfileCopyWith<$Res>  {
   factory $FlashingProfileCopyWith(FlashingProfile value, $Res Function(FlashingProfile) _then) = _$FlashingProfileCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String bindPhrase, String wifiSsid, String wifiPassword, int defaultDomain2400, int defaultDomain900, int wifiOnInterval
+ String id, String name, String bindPhrase, String wifiSsid, String wifiPassword, int defaultDomain2400, int defaultDomain900, int? dualBandRegion2400, int wifiOnInterval
 });
 
 
@@ -71,7 +73,7 @@ class _$FlashingProfileCopyWithImpl<$Res>
 
 /// Create a copy of FlashingProfile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? defaultDomain2400 = null,Object? defaultDomain900 = null,Object? wifiOnInterval = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? defaultDomain2400 = null,Object? defaultDomain900 = null,Object? dualBandRegion2400 = freezed,Object? wifiOnInterval = null,}) {
   return _then(FlashingProfile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -80,7 +82,8 @@ as String,wifiSsid: null == wifiSsid ? _self.wifiSsid : wifiSsid // ignore: cast
 as String,wifiPassword: null == wifiPassword ? _self.wifiPassword : wifiPassword // ignore: cast_nullable_to_non_nullable
 as String,defaultDomain2400: null == defaultDomain2400 ? _self.defaultDomain2400 : defaultDomain2400 // ignore: cast_nullable_to_non_nullable
 as int,defaultDomain900: null == defaultDomain900 ? _self.defaultDomain900 : defaultDomain900 // ignore: cast_nullable_to_non_nullable
-as int,wifiOnInterval: null == wifiOnInterval ? _self.wifiOnInterval : wifiOnInterval // ignore: cast_nullable_to_non_nullable
+as int,dualBandRegion2400: freezed == dualBandRegion2400 ? _self.dualBandRegion2400 : dualBandRegion2400 // ignore: cast_nullable_to_non_nullable
+as int?,wifiOnInterval: null == wifiOnInterval ? _self.wifiOnInterval : wifiOnInterval // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -166,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int defaultDomain2400,  int defaultDomain900,  int wifiOnInterval)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int defaultDomain2400,  int defaultDomain900,  int? dualBandRegion2400,  int wifiOnInterval)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FlashingProfile() when $default != null:
-return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.defaultDomain2400,_that.defaultDomain900,_that.wifiOnInterval);case _:
+return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.defaultDomain2400,_that.defaultDomain900,_that.dualBandRegion2400,_that.wifiOnInterval);case _:
   return orElse();
 
 }
@@ -187,10 +190,10 @@ return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPa
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int defaultDomain2400,  int defaultDomain900,  int wifiOnInterval)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int defaultDomain2400,  int defaultDomain900,  int? dualBandRegion2400,  int wifiOnInterval)  $default,) {final _that = this;
 switch (_that) {
 case _FlashingProfile():
-return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.defaultDomain2400,_that.defaultDomain900,_that.wifiOnInterval);case _:
+return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.defaultDomain2400,_that.defaultDomain900,_that.dualBandRegion2400,_that.wifiOnInterval);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +210,10 @@ return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPa
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int defaultDomain2400,  int defaultDomain900,  int wifiOnInterval)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String bindPhrase,  String wifiSsid,  String wifiPassword,  int defaultDomain2400,  int defaultDomain900,  int? dualBandRegion2400,  int wifiOnInterval)?  $default,) {final _that = this;
 switch (_that) {
 case _FlashingProfile() when $default != null:
-return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.defaultDomain2400,_that.defaultDomain900,_that.wifiOnInterval);case _:
+return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPassword,_that.defaultDomain2400,_that.defaultDomain900,_that.dualBandRegion2400,_that.wifiOnInterval);case _:
   return null;
 
 }
@@ -222,7 +225,7 @@ return $default(_that.id,_that.name,_that.bindPhrase,_that.wifiSsid,_that.wifiPa
 @JsonSerializable()
 
 class _FlashingProfile implements FlashingProfile {
-  const _FlashingProfile({required this.id, required this.name, this.bindPhrase = '', this.wifiSsid = '', this.wifiPassword = '', this.defaultDomain2400 = 0, this.defaultDomain900 = 1, this.wifiOnInterval = 60});
+  const _FlashingProfile({required this.id, required this.name, this.bindPhrase = '', this.wifiSsid = '', this.wifiPassword = '', this.defaultDomain2400 = 0, this.defaultDomain900 = 1, this.dualBandRegion2400, this.wifiOnInterval = 60});
   factory _FlashingProfile.fromJson(Map<String, dynamic> json) => _$FlashingProfileFromJson(json);
 
 @override final  String id;
@@ -232,6 +235,9 @@ class _FlashingProfile implements FlashingProfile {
 @override@JsonKey() final  String wifiPassword;
 @override@JsonKey() final  int defaultDomain2400;
 @override@JsonKey() final  int defaultDomain900;
+/// 2.4GHz region (0 ISM, 1 EU LBT) for dual-band targets; null until the
+/// pilot picks one. See `dualBandRegion2400For`.
+@override final  int? dualBandRegion2400;
 @override@JsonKey() final  int wifiOnInterval;
 
 /// Create a copy of FlashingProfile
@@ -247,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlashingProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.bindPhrase, bindPhrase) || other.bindPhrase == bindPhrase)&&(identical(other.wifiSsid, wifiSsid) || other.wifiSsid == wifiSsid)&&(identical(other.wifiPassword, wifiPassword) || other.wifiPassword == wifiPassword)&&(identical(other.defaultDomain2400, defaultDomain2400) || other.defaultDomain2400 == defaultDomain2400)&&(identical(other.defaultDomain900, defaultDomain900) || other.defaultDomain900 == defaultDomain900)&&(identical(other.wifiOnInterval, wifiOnInterval) || other.wifiOnInterval == wifiOnInterval));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlashingProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.bindPhrase, bindPhrase) || other.bindPhrase == bindPhrase)&&(identical(other.wifiSsid, wifiSsid) || other.wifiSsid == wifiSsid)&&(identical(other.wifiPassword, wifiPassword) || other.wifiPassword == wifiPassword)&&(identical(other.defaultDomain2400, defaultDomain2400) || other.defaultDomain2400 == defaultDomain2400)&&(identical(other.defaultDomain900, defaultDomain900) || other.defaultDomain900 == defaultDomain900)&&(identical(other.dualBandRegion2400, dualBandRegion2400) || other.dualBandRegion2400 == dualBandRegion2400)&&(identical(other.wifiOnInterval, wifiOnInterval) || other.wifiOnInterval == wifiOnInterval));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,bindPhrase,wifiSsid,wifiPassword,defaultDomain2400,defaultDomain900,wifiOnInterval);
+    return Object.hash(runtimeType,id,name,bindPhrase,wifiSsid,wifiPassword,defaultDomain2400,defaultDomain900,dualBandRegion2400,wifiOnInterval);
 }
 
 @override
 String toString() {
-    return 'FlashingProfile(id: $id, name: $name, bindPhrase: $bindPhrase, wifiSsid: $wifiSsid, wifiPassword: $wifiPassword, defaultDomain2400: $defaultDomain2400, defaultDomain900: $defaultDomain900, wifiOnInterval: $wifiOnInterval)';
+    return 'FlashingProfile(id: $id, name: $name, bindPhrase: $bindPhrase, wifiSsid: $wifiSsid, wifiPassword: $wifiPassword, defaultDomain2400: $defaultDomain2400, defaultDomain900: $defaultDomain900, dualBandRegion2400: $dualBandRegion2400, wifiOnInterval: $wifiOnInterval)';
 }
 
 
@@ -269,7 +275,7 @@ abstract mixin class _$FlashingProfileCopyWith<$Res> implements $FlashingProfile
   factory _$FlashingProfileCopyWith(_FlashingProfile value, $Res Function(_FlashingProfile) _then) = __$FlashingProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String bindPhrase, String wifiSsid, String wifiPassword, int defaultDomain2400, int defaultDomain900, int wifiOnInterval
+ String id, String name, String bindPhrase, String wifiSsid, String wifiPassword, int defaultDomain2400, int defaultDomain900, int? dualBandRegion2400, int wifiOnInterval
 });
 
 
@@ -286,7 +292,7 @@ class __$FlashingProfileCopyWithImpl<$Res>
 
 /// Create a copy of FlashingProfile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? defaultDomain2400 = null,Object? defaultDomain900 = null,Object? wifiOnInterval = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? bindPhrase = null,Object? wifiSsid = null,Object? wifiPassword = null,Object? defaultDomain2400 = null,Object? defaultDomain900 = null,Object? dualBandRegion2400 = freezed,Object? wifiOnInterval = null,}) {
   return _then(_FlashingProfile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -295,7 +301,8 @@ as String,wifiSsid: null == wifiSsid ? _self.wifiSsid : wifiSsid // ignore: cast
 as String,wifiPassword: null == wifiPassword ? _self.wifiPassword : wifiPassword // ignore: cast_nullable_to_non_nullable
 as String,defaultDomain2400: null == defaultDomain2400 ? _self.defaultDomain2400 : defaultDomain2400 // ignore: cast_nullable_to_non_nullable
 as int,defaultDomain900: null == defaultDomain900 ? _self.defaultDomain900 : defaultDomain900 // ignore: cast_nullable_to_non_nullable
-as int,wifiOnInterval: null == wifiOnInterval ? _self.wifiOnInterval : wifiOnInterval // ignore: cast_nullable_to_non_nullable
+as int,dualBandRegion2400: freezed == dualBandRegion2400 ? _self.dualBandRegion2400 : dualBandRegion2400 // ignore: cast_nullable_to_non_nullable
+as int?,wifiOnInterval: null == wifiOnInterval ? _self.wifiOnInterval : wifiOnInterval // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

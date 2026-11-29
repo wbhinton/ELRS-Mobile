@@ -6,6 +6,7 @@ import '../../../../core/utils/validation_utils.dart';
 import 'version_selector.dart';
 import 'package:elrs_mobile/src/features/settings/presentation/settings_controller.dart';
 import 'package:elrs_mobile/src/features/flashing/domain/flashing_profile.dart';
+import '../../utils/regulatory_domain.dart';
 
 class OptionsCard extends ConsumerStatefulWidget {
   const OptionsCard({super.key});
@@ -66,6 +67,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
     );
     final regulatoryDomain = ref.watch(
       flashingControllerProvider.select((s) => s.regulatoryDomain),
+    );
+    final region2400 = ref.watch(
+      flashingControllerProvider.select((s) => s.region2400),
     );
     final target = ref.watch(
       flashingControllerProvider.select((s) => s.selectedTarget),
@@ -318,11 +322,14 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                             DropdownMenuItem(value: 6, child: Text(l10n.regDomainUs433)),
                           ];
 
-                    return DropdownButtonFormField<int>(
+                    final isDualBand = target?.isDualBand ?? false;
+                    final domainDropdown = DropdownButtonFormField<int>(
                       key: ValueKey('${target?.name}_$currentDomainId'),
                       isExpanded: true,
                       decoration: InputDecoration(
-                        labelText: l10n.regulatoryDomainLabel,
+                        labelText: isDualBand
+                            ? l10n.regulatoryDomainSubGhzLabel
+                            : l10n.regulatoryDomainLabel,
                       ),
                       initialValue: currentDomainId,
                       items: domainItems,
@@ -333,6 +340,44 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                               .setRegulatoryDomain(value);
                         }
                       },
+                    );
+                    if (!isDualBand) return domainDropdown;
+
+                    // Dual-band hardware sets its 2.4GHz band separately: the
+                    // firmware allows any combination, e.g. ISM with EU868.
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        domainDropdown,
+                        const SizedBox(height: 16),
+                        DropdownButtonFormField<int>(
+                          key: ValueKey('${target?.name}_2400_$region2400'),
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            labelText: l10n.regulatoryDomain2400Label,
+                          ),
+                          initialValue: region2400 == region2400Lbt
+                              ? region2400Lbt
+                              : region2400Ism,
+                          items: [
+                            DropdownMenuItem(
+                              value: region2400Ism,
+                              child: Text(l10n.regDomainIsm),
+                            ),
+                            DropdownMenuItem(
+                              value: region2400Lbt,
+                              child: Text(l10n.regDomainEuLbt),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value != null) {
+                              ref
+                                  .read(flashingControllerProvider.notifier)
+                                  .setRegion2400(value);
+                            }
+                          },
+                        ),
+                      ],
                     );
                   },
                 ),
