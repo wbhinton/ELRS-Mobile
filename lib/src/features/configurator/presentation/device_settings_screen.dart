@@ -10,6 +10,7 @@ import 'package:file_selector/file_selector.dart';
 import '../../config/presentation/config_view_model.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/analytics/analytics_service.dart';
+import '../../../core/networking/connection_repository.dart';
 
 class DeviceSettingsScreen extends ConsumerStatefulWidget {
   const DeviceSettingsScreen({super.key});
@@ -32,7 +33,12 @@ class _DeviceSettingsScreenState extends ConsumerState<DeviceSettingsScreen> {
   }
 
   void _initWebView() {
-    final ip = ref.read(configViewModelProvider.notifier).probeIp ?? '10.0.0.1';
+    // The connected device's address. probeIp is only a diagnostic: the
+    // fallback poller overwrites it with each address it tries (ending on
+    // 10.0.0.1), even after mDNS has found the device on home WiFi.
+    final ip = ref.read(targetIpProvider) ??
+        ref.read(configViewModelProvider.notifier).probeIp ??
+        '10.0.0.1';
 
     // Track Webview Usage
     ref.read(analyticsServiceProvider).trackEvent('Config Webview Opened', {
