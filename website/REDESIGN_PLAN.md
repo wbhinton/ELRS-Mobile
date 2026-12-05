@@ -116,9 +116,8 @@ Each phase is one commit that builds and could ship on its own.
       English strings into `ui.json`.
 - Notes: content model in `src/data/landing.ts`; components in
   `src/components/landing/`. Phone screenshots come from
-  `scripts/crop_store_screenshots.py` (re-run after store screenshots change);
-  the discovery screenshot (05) is skipped because its dimmed dialog defeats
-  detection. YouTube thumbnails are fetched and optimised at build time; no
+  `store_front/compose_store_images.py` (which replaced
+  `scripts/crop_store_screenshots.py` on 2026-12-05). YouTube thumbnails are fetched and optimised at build time; no
   YouTube request until play. 15 dead `ui.json` keys pruned from all locales,
   and `translate_astro.cjs` now prunes removed keys itself. Phone header shows
   the Docs link as an icon so long CTA labels fit at 360px.

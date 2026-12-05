@@ -8,7 +8,9 @@ import {
 	demoVideo,
 	communityVideos,
 	altInstalls,
+	ax12Image,
 } from "../data/landing";
+import { Image } from "astro:assets";
 import Section from "./landing/Section.astro";
 import Card from "./landing/Card.astro";
 import Steps from "./landing/Steps.astro";
@@ -57,6 +59,19 @@ const t = useTranslations(lang);
 
 		<Section id="features" title={t("features.title")} subtitle={t("features.subtitle")}>
 			<FeatureTour lang={lang} />
+		</Section>
+
+		<Section id="ax12" title={t("ax12.title")} subtitle={t("ax12.subtitle")}>
+			<div class="grid items-center gap-8 md:gap-12 md:grid-cols-[1fr_1fr] max-w-4xl mx-auto">
+				<Image
+					src={ax12Image}
+					alt={t("ax12.image_alt")}
+					widths={[400, 800]}
+					sizes="(min-width: 768px) 400px, 80vw"
+					class="w-full max-w-[400px] h-auto mx-auto"
+				/>
+				<p class="text-text-muted text-lg leading-relaxed text-center md:text-left">{t("ax12.body")}</p>
+			</div>
 		</Section>
 
 		<Section id="use-cases" title={t("why.title")} subtitle={t("why.subtitle")}>

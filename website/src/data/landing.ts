@@ -9,8 +9,10 @@ import flashing from '../assets/screens/flashing.png';
 import firmwareManager from '../assets/screens/firmware-manager.png';
 import settings from '../assets/screens/settings.png';
 import deviceConfig from '../assets/screens/device-config.png';
+import backpack from '../assets/screens/backpack.png';
 
 export { default as heroScreen } from '../assets/screens/dashboard.png';
+export { default as ax12Image } from '../assets/screens/ax12.png';
 
 export interface Store {
 	id: string; // analytics `store` parameter
@@ -33,6 +35,7 @@ export const steps: { title: UIKey; body: UIKey }[] = [
 export const features: { image: ImageMetadata; title: UIKey; body: UIKey }[] = [
 	{ image: flashing, title: 'features.flash_title', body: 'features.flash_body' },
 	{ image: firmwareManager, title: 'features.cache_title', body: 'features.cache_body' },
+	{ image: backpack, title: 'features.backpack_title', body: 'features.backpack_body' },
 	{ image: settings, title: 'features.profiles_title', body: 'features.profiles_body' },
 	{ image: deviceConfig, title: 'features.config_title', body: 'features.config_body' },
 ];

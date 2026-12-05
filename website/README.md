@@ -46,9 +46,9 @@ python3 website/scripts/build_verified.py path/to/verified_hardware.csv
 A target is verified after one successful flash. Names must match `product_name`
 in `assets/targets.json`; `npm run dev` logs any that don't.
 
-**Update app screenshots.** Replace the iPhone store screenshots in
-`store_front/apple/English (en-US)/iPhones  6.9/`, then run
-`python3 website/scripts/crop_store_screenshots.py`.
+**Update app screenshots.** Put new raw app captures in `screenshots/<version>/`
+and run `python3 store_front/compose_store_images.py`. It writes the store images
+and the landing page images in `src/assets/screens/`.
 
 **Add a language.** Add it to `src/config/locales.json`, then run the translation
 workflow. Untranslated strings fall back to English.
