@@ -37,6 +37,22 @@ class FlashUnconfirmedException implements Exception {
   String toString() => cause;
 }
 
+/// The connection dropped part-way through the upload, and it could not be
+/// restarted.
+///
+/// ExpressLRS starts its updater on the first bytes of an upload and never
+/// stops it when the connection drops, so the device is left mid-update: a
+/// new upload is written on top of the old one and fails. Nothing was
+/// installed, and power-cycling the device clears it. ESP32 can also be reset
+/// over the network (see [DeviceRepository.flashFirmware]); ESP8285 cannot.
+class UploadInterruptedException implements Exception {
+  const UploadInterruptedException(this.cause);
+  final String cause;
+
+  @override
+  String toString() => 'Upload interrupted: $cause';
+}
+
 /// The image about to be uploaded doesn't start with the header the device's
 /// chip requires, so the device would reject it. Thrown before anything is
 /// sent.
@@ -90,9 +106,17 @@ DeviceRepository deviceRepository(Ref ref) {
 
 class DeviceRepository {
   final Dio _dio;
+
+  /// Waits before each upload retry; its length is the number of retries.
+  final List<Duration> retryDelays;
   static final _log = Logger('DeviceRepository');
 
-  DeviceRepository(this._dio);
+  static const defaultRetryDelays = [
+    Duration(seconds: 1),
+    Duration(seconds: 3),
+  ];
+
+  DeviceRepository(this._dio, {this.retryDelays = defaultRetryDelays});
 
   /// Flashes the firmware to the device.
   /// Endpoint: POST /update
@@ -212,6 +236,7 @@ class DeviceRepository {
     int? wifiOnInterval,
     bool isTx = false,
     bool force = false,
+    VoidCallback? onUploadRetry,
   }) async {
     try {
       final payload = await buildFirmwarePayload(
@@ -229,43 +254,74 @@ class DeviceRepository {
         isTx: isTx,
       );
 
-      final formData = FormData.fromMap({
-        'upload': MultipartFile.fromBytes(
-          payload.bytes,
-          filename: payload.filename,
-        ),
-      });
+      // ESP8285 uploads are always gzipped; a raw ESP image is ESP32, whose
+      // updater can be reset over the network after a dropped upload.
+      final canResetUpdater =
+          payload.bytes.isNotEmpty && payload.bytes[0] == _espImageMagic;
+      var resetUpdater = false;
+      var retriedAbort = false;
 
-      // Bypassing chunked encoding by explicitly evaluating payload size
-      final evaluatedLength = formData.length;
-      var uploadComplete = false;
+      for (var attempt = 1; ; attempt++) {
+        final _UploadResult result;
+        try {
+          result = await _postUpdate(payload, force, onSendProgress);
+        } on _UploadDropped catch (drop) {
+          final e = drop.error;
+          // A drop once the last byte left is ambiguous (see
+          // [FlashUnconfirmedException]); never retry it.
+          if (drop.complete) {
+            if (isExpectedRebootSocketDrop(e)) {
+              _log.warning(
+                'Device dropped the connection without replying: $e',
+              );
+              throw FlashUnconfirmedException(e.message ?? e.toString());
+            }
+            throw e;
+          }
+          final canRetry =
+              attempt <= retryDelays.length &&
+              // Each connect timeout already took the full connect timeout.
+              !(e.type == DioExceptionType.connectionTimeout && attempt > 1);
 
-      try {
-        final response = await _dio.post(
-          '/update',
-          data: formData,
-          // The `force` arg makes the device skip its target-name check and
-          // commit the image in this same request (supported since 2.x).
-          queryParameters: force ? {'force': '1'} : null,
-          options: Options(
-            headers: {
-              Headers.contentLengthHeader: evaluatedLength,
-              'X-FileSize': payload.bytes.length.toString(),
-            },
-            receiveTimeout: const Duration(seconds: 120),
-            sendTimeout: const Duration(seconds: 120),
-          ),
-          onSendProgress: (sent, total) {
-            _log.info(
-              'Upload Progress: ${(sent / total * 100).toStringAsFixed(1)}%',
-            );
-            if (total > 0 && sent >= total) uploadComplete = true;
-            onSendProgress?.call(sent, total);
-          },
-        );
+          if (drop.sentBytes == 0) {
+            // The device never received any of the upload, so it hasn't
+            // started updating: trying again is always safe.
+            if (!canRetry || !isRetryableConnectionError(e)) throw e;
+            _log.warning('Upload could not start ($e); retrying.');
+          } else {
+            // Part of the image reached the device, which is now stuck
+            // mid-update until it is reset.
+            _log.warning('Upload dropped after ${drop.sentBytes} bytes: $e');
+            if (!canRetry ||
+                !canResetUpdater ||
+                resetUpdater ||
+                !await _resetUpdater()) {
+              throw UploadInterruptedException(e.message ?? e.toString());
+            }
+            resetUpdater = true;
+          }
+          onUploadRetry?.call();
+          await Future<void>.delayed(retryDelays[attempt - 1]);
+          continue;
+        }
 
+        final response = result.response;
         _log.info('Device response: ${response.data}');
         final status = _responseStatus(response.data);
+        // "Aborted" is the update an earlier, dropped upload left running:
+        // this upload landed on top of it, and the failure cleared it, so the
+        // next upload starts cleanly (seen on an ESP32 receiver after a WiFi
+        // drop). Nothing was installed, so trying again is safe.
+        if (status == 'error' &&
+            _responseMessage(response.data).trim().toLowerCase() == 'aborted' &&
+            !retriedAbort &&
+            attempt <= retryDelays.length) {
+          _log.warning('Device reported a leftover aborted update; retrying.');
+          retriedAbort = true;
+          onUploadRetry?.call();
+          await Future<void>.delayed(retryDelays[attempt - 1]);
+          continue;
+        }
         if (status == 'mismatch') {
           // Let the upper layer handle mismatch via confirmForceUpdate
           throw Exception('mismatch');
@@ -275,19 +331,90 @@ class DeviceRepository {
           );
         }
         _log.info('Flash successful!');
-      } on DioException catch (e) {
-        // A drop mid-upload is a plain failure; one after the last byte left
-        // the phone is ambiguous (see [FlashUnconfirmedException]).
-        if (uploadComplete && isExpectedRebootSocketDrop(e)) {
-          _log.warning('Device dropped the connection without replying: $e');
-          throw FlashUnconfirmedException(e.message ?? e.toString());
-        }
-        rethrow;
+        return;
       }
     } on FlashUnconfirmedException {
       rethrow;
+    } on UploadInterruptedException {
+      rethrow;
     } catch (e) {
       throw Exception('Failed to flash firmware: $e');
+    }
+  }
+
+  /// Sends one `/update` request. A network failure is reported as
+  /// [_UploadDropped] with how far the upload got.
+  Future<_UploadResult> _postUpdate(
+    ({Uint8List bytes, String filename}) payload,
+    bool force,
+    void Function(int, int)? onSendProgress,
+  ) async {
+    // A FormData can only be sent once, so each attempt builds its own.
+    final formData = FormData.fromMap({
+      'upload': MultipartFile.fromBytes(
+        payload.bytes,
+        filename: payload.filename,
+      ),
+    });
+    // Bypassing chunked encoding by explicitly evaluating payload size
+    final evaluatedLength = formData.length;
+    var sentBytes = 0;
+    var uploadComplete = false;
+
+    try {
+      final response = await _dio.post(
+        '/update',
+        data: formData,
+        // The `force` arg makes the device skip its target-name check and
+        // commit the image in this same request (supported since 2.x).
+        queryParameters: force ? {'force': '1'} : null,
+        options: Options(
+          headers: {
+            Headers.contentLengthHeader: evaluatedLength,
+            'X-FileSize': payload.bytes.length.toString(),
+          },
+          receiveTimeout: const Duration(seconds: 120),
+          sendTimeout: const Duration(seconds: 120),
+        ),
+        onSendProgress: (sent, total) {
+          _log.info(
+            'Upload Progress: ${(sent / total * 100).toStringAsFixed(1)}%',
+          );
+          sentBytes = sent;
+          if (total > 0 && sent >= total) uploadComplete = true;
+          onSendProgress?.call(sent, total);
+        },
+      );
+      return _UploadResult(response);
+    } on DioException catch (e) {
+      // An HTTP error reply or a cancel is an answer, not a dropped upload.
+      if (e.type == DioExceptionType.badResponse ||
+          e.type == DioExceptionType.cancel) {
+        rethrow;
+      }
+      throw _UploadDropped(e, sentBytes: sentBytes, complete: uploadComplete);
+    }
+  }
+
+  /// Cancels the update an interrupted upload left running on an ESP32, so
+  /// a new upload starts cleanly. This is the cancel the device's own web
+  /// page sends (any `/forceupdate` action other than `confirm`). Returns
+  /// whether the device answered.
+  Future<bool> _resetUpdater() async {
+    try {
+      _log.info('Cancelling the interrupted update on the device...');
+      await _dio.post(
+        '/forceupdate',
+        data: FormData.fromMap({'action': 'cancel'}),
+        options: Options(
+          sendTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 10),
+        ),
+      );
+      return true;
+    } catch (e) {
+      _log.warning('Could not cancel the interrupted update: $e');
+      return false;
     }
   }
 
@@ -339,5 +466,49 @@ class DeviceRepository {
       }
     }
     return null;
+  }
+}
+
+class _UploadResult {
+  const _UploadResult(this.response);
+  final Response<dynamic> response;
+}
+
+/// The `/update` request failed on the network, after [sentBytes] bytes of
+/// the body; [complete] when the whole body had been sent.
+class _UploadDropped implements Exception {
+  const _UploadDropped(
+    this.error, {
+    required this.sentBytes,
+    required this.complete,
+  });
+  final DioException error;
+  final int sentBytes;
+  final bool complete;
+}
+
+/// Whether [e] is a network failure worth retrying when the device received
+/// none of the request: refused, reset, timed out connecting, or briefly
+/// unreachable while the phone settles on the device's WiFi.
+@visibleForTesting
+bool isRetryableConnectionError(DioException e) {
+  switch (e.type) {
+    case DioExceptionType.connectionTimeout:
+    case DioExceptionType.connectionError:
+    case DioExceptionType.sendTimeout:
+      return true;
+    case DioExceptionType.unknown:
+      final description = '${e.message} ${e.error}'.toLowerCase();
+      return const [
+        'connection refused',
+        'connection reset',
+        'connection closed',
+        'broken pipe',
+        'software caused connection abort',
+        'network is unreachable',
+        'no route to host',
+      ].any(description.contains);
+    default:
+      return false;
   }
 }

@@ -13,6 +13,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import androidx.activity.enableEdgeToEdge
 import android.os.Bundle
+import android.provider.Settings
 
 class MainActivity : FlutterFragmentActivity() {
     private val CHANNEL = "org.expresslrs.elrs_mobile/network"
@@ -80,11 +81,37 @@ class MainActivity : FlutterFragmentActivity() {
                 "isWiFiValidated" -> {
                     result.success(isWiFiValidated())
                 }
+                "openWifiSettings" -> {
+                    result.success(openWifiSettings())
+                }
                 else -> {
                     result.notImplemented()
                 }
             }
         }
+    }
+
+    /**
+     * Opens the WiFi picker so the pilot can join a device's hotspot: the
+     * in-app WiFi panel on Android 10+, the WiFi settings screen before that.
+     * Returns false if neither could be opened.
+     */
+    private fun openWifiSettings(): Boolean {
+        val intents = buildList {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                add(Intent(Settings.Panel.ACTION_WIFI))
+            }
+            add(Intent(Settings.ACTION_WIFI_SETTINGS))
+        }
+        for (intent in intents) {
+            try {
+                startActivity(intent)
+                return true
+            } catch (e: Exception) {
+                // Try the next one; some OEM builds lack the panel.
+            }
+        }
+        return false
     }
 
     private fun isWiFiValidated(): Boolean {

@@ -60,6 +60,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String get retryLabel => '再試行';
 
   @override
+  String get noDeviceFoundHint =>
+      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
+
+  @override
+  String get wifiSettingsLabel => 'WiFi Settings';
+
+  @override
+  String get enterIpAddressLabel => 'Enter IP Address';
+
+  @override
+  String get connectHelpLink => 'How to connect';
+
+  @override
+  String get connectHelpTitle => 'Connect to Your Device';
+
+  @override
+  String get connectHelpStep1 =>
+      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+
+  @override
+  String get connectHelpStep2 =>
+      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+
+  @override
+  String get connectHelpStep3 =>
+      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+
+  @override
+  String get connectHelpStep4 =>
+      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+
+  @override
+  String get wifiSettingsUnavailable =>
+      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+
+  @override
   String get manualConnectionLabel => '手動接続';
 
   @override
@@ -526,6 +562,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get flashErrorNotEnoughSpace =>
       'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+
+  @override
+  String get flashErrorUploadInterrupted =>
+      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
 
   @override
   String get validationSsidTooLong => 'SSIDは32文字以下である必要があります';

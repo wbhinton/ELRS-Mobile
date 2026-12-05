@@ -71,7 +71,13 @@ DioException _drop(RequestOptions options) => DioException(
   );
   final dio = Dio(BaseOptions(baseUrl: 'http://10.0.0.1/'))
     ..httpClientAdapter = adapter;
-  return (repo: DeviceRepository(dio), adapter: adapter);
+  return (
+    repo: DeviceRepository(
+      dio,
+      retryDelays: const [Duration.zero, Duration.zero],
+    ),
+    adapter: adapter,
+  );
 }
 
 final _firmware = Uint8List.fromList(List<int>.generate(4096, (i) => i & 0xff));

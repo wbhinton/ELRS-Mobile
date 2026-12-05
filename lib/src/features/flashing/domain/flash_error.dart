@@ -121,6 +121,16 @@ final class ImageRejectedByDevice extends FlashError {
 }
 
 /// The device has no room for the image ("Not Enough Space").
+/// The connection dropped during the upload and the device was left
+/// mid-update; see `UploadInterruptedException`.
+final class UploadInterrupted extends FlashError {
+  const UploadInterrupted(this.detail);
+  @override
+  final String detail;
+  @override
+  String get code => 'upload_interrupted';
+}
+
 final class ImageTooLargeForDevice extends FlashError {
   const ImageTooLargeForDevice(this.detail);
   @override
@@ -167,6 +177,7 @@ String describeFailure(Object error) =>
 String failureCode(Object error) {
   final msg = error.toString().toLowerCase();
   if (msg.contains('no host specified')) return 'no_host';
+  if (msg.startsWith('upload interrupted')) return 'upload_interrupted';
   if (msg.contains('magic byte')) return 'wrong_magic_byte';
   if (msg.contains('not enough space')) return 'not_enough_space';
   if (msg.contains('mismatch')) return 'target_mismatch';

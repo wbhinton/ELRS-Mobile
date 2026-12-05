@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ip_address_keypad/ip_address_keypad.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import '../../../config/domain/runtime_config_model.dart';
 import '../../../config/domain/device_identity.dart';
 import '../../../config/presentation/config_view_model.dart';
 import '../../../config/state/connected_backpack_provider.dart';
 import '../../../flashing/presentation/flashing_controller.dart';
 import '../backpack_identity_line.dart';
+import 'connect_help_sheet.dart';
 
 class HardwareStatusCard extends ConsumerWidget {
   const HardwareStatusCard({super.key});
@@ -123,9 +125,8 @@ class HardwareStatusCard extends ConsumerWidget {
                   deviceProduct == 'ELRS Device'
                       ? AppLocalizations.of(context)!.unknownDeviceName
                       : deviceProduct,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Wrap(
@@ -199,32 +200,66 @@ class HardwareStatusCard extends ConsumerWidget {
       return _buildBackpackContent(context, backpack);
     }
 
-    // Disconnected / Failed state
-    return Row(
+    // Disconnected / Failed state: offer the next step straight away.
+    final l10n = AppLocalizations.of(context)!;
+    final manualIp = ref.read(configViewModelProvider.notifier).manualIp;
+    return Column(
       key: const ValueKey('disconnected'),
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.wifi_off, size: 48, color: Colors.grey),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppLocalizations.of(context)!.noDeviceFoundLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: Colors.grey[600],
-                  fontWeight: FontWeight.bold,
-                ),
+        Row(
+          children: [
+            const Icon(Icons.wifi_off, size: 48, color: Colors.grey),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.noDeviceFoundLabel,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      color: Colors.grey[600],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.noDeviceFoundHint,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
               ),
-              TextButton.icon(
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: OutlinedButton.icon(
+                onPressed: () => showConnectHelpSheet(
+                  context,
+                  onEnterIp: () => _showIpDialog(context, manualIp),
+                ),
+                icon: const Icon(Icons.help_outline),
+                label: Text(l10n.connectHelpLink),
+              ),
+            ),
+            const SizedBox(width: 8),
+            // Flexible so a long translation of Retry wraps instead of
+            // squeezing the main button.
+            Flexible(
+              flex: 2,
+              child: TextButton.icon(
                 onPressed: () {
                   ref.read(configViewModelProvider.notifier).restartDiscovery();
                 },
                 icon: const Icon(Icons.refresh),
-                label: Text(AppLocalizations.of(context)!.retryLabel),
+                label: Text(l10n.retryLabel),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );
@@ -254,9 +289,8 @@ class HardwareStatusCard extends ConsumerWidget {
             children: [
               Text(
                 backpackIdentityLine(backpack, l10n),
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 4),
               Text(

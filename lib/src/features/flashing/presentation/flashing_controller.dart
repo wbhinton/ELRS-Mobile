@@ -94,6 +94,9 @@ class FlashingController extends _$FlashingController {
   /// Size of the last payload built, for the flash error event.
   int? _lastImageSize;
 
+  /// Upload retries in the current flash; see `DeviceRepository.flashFirmware`.
+  int _uploadRetries = 0;
+
   // The device write/verify/reboot that happens after the upload finishes
   // has no progress signal of its own, so the upload phase is capped below
   // 1.0 and the remainder is shown as an indeterminate "finalizing" step.
@@ -847,6 +850,7 @@ class FlashingController extends _$FlashingController {
       return;
     }
 
+    _uploadRetries = 0;
     ref.read(analyticsServiceProvider).trackEvent('Flash Started', {
       ..._flashEventProps(),
       'force': force,
@@ -897,6 +901,7 @@ class FlashingController extends _$FlashingController {
           isTx: isTx,
           force: force,
           onSendProgress: _onUploadProgress,
+          onUploadRetry: () => _uploadRetries++,
         );
       } catch (e) {
         // A device that still reports a mismatch despite the force arg has
@@ -911,6 +916,7 @@ class FlashingController extends _$FlashingController {
       ref.read(analyticsServiceProvider).trackEvent('Firmware Flashed', {
         ..._flashEventProps(),
         'force': force,
+        'uploadRetries': _uploadRetries,
       });
     } catch (e) {
       final isMismatch = e.toString().contains('mismatch');
@@ -935,6 +941,8 @@ class FlashingController extends _$FlashingController {
           ? InvalidFirmwareImage(detail)
           : e is FlashUnconfirmedException
           ? FlashUnconfirmed(e.cause)
+          : e is UploadInterruptedException
+          ? UploadInterrupted(e.cause)
           : failedBeforeUpload && _isOffline(e)
           ? const OfflineMissingFiles(duringFlash: true)
           : switch (failureCode(e)) {
@@ -1002,6 +1010,7 @@ class FlashingController extends _$FlashingController {
       'error': detail,
       'force': force,
       'imageSize': ?imageSize,
+      'uploadRetries': _uploadRetries,
     });
   }
 

@@ -227,6 +227,66 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retryLabel;
 
+  /// Short hint under 'No Device Found' on the dashboard, telling the pilot how to connect to an ExpressLRS receiver or transmitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Join your device\'s WiFi hotspot, or the same WiFi as it.'**
+  String get noDeviceFoundHint;
+
+  /// Button on the dashboard that opens the phone's WiFi settings, so the pilot can join the device's WiFi hotspot. Android only.
+  ///
+  /// In en, this message translates to:
+  /// **'WiFi Settings'**
+  String get wifiSettingsLabel;
+
+  /// Button on the dashboard that opens a dialog to type the device's IP address by hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter IP Address'**
+  String get enterIpAddressLabel;
+
+  /// Link on the dashboard, shown when no device is found, that opens step-by-step instructions for connecting to a receiver or transmitter.
+  ///
+  /// In en, this message translates to:
+  /// **'How to connect'**
+  String get connectHelpLink;
+
+  /// Title of a bottom sheet with step-by-step instructions for connecting the phone to an ExpressLRS receiver or transmitter over WiFi.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to Your Device'**
+  String get connectHelpTitle;
+
+  /// First step of the connection instructions. 'WiFi Connectivity' and 'Enable WiFi' are menu entries of the ExpressLRS Lua script on the radio: keep them in English exactly as written, optionally followed by a translation in parentheses.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.'**
+  String get connectHelpStep1;
+
+  /// Second step of the connection instructions, for devices set up to join the pilot's home WiFi network.
+  ///
+  /// In en, this message translates to:
+  /// **'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.'**
+  String get connectHelpStep2;
+
+  /// Third step of the connection instructions. The WiFi network names 'ExpressLRS RX' and 'ExpressLRS TX' and the password 'expresslrs' are literal values that must be typed exactly: do not translate them.
+  ///
+  /// In en, this message translates to:
+  /// **'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".'**
+  String get connectHelpStep3;
+
+  /// Fourth step of the connection instructions. '10.0.0.1' is a literal network address: do not change it.
+  ///
+  /// In en, this message translates to:
+  /// **'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.'**
+  String get connectHelpStep4;
+
+  /// Message shown if the phone's WiFi settings could not be opened from the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.'**
+  String get wifiSettingsUnavailable;
+
   /// No description provided for @manualConnectionLabel.
   ///
   /// In en, this message translates to:
@@ -1060,6 +1120,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.'**
   String get flashErrorNotEnoughSpace;
+
+  /// Error shown when the WiFi connection dropped part-way through sending firmware to the device and could not be resumed. The device's own message is shown untranslated underneath.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.'**
+  String get flashErrorUploadInterrupted;
 
   /// Validation error under the WiFi network name (SSID) field.
   ///
