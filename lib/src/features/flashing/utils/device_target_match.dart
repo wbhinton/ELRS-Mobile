@@ -1,4 +1,5 @@
 import '../domain/target_definition.dart';
+import 'chip_family.dart';
 
 /// Names a device reports when it has no real product identity. Nothing can
 /// be matched against them, and the mismatch guard skips them.
@@ -41,4 +42,33 @@ TargetDefinition? findTargetForDevice(
     if (_normalize(targetProductName(t)) == name) return t;
   }
   return null;
+}
+
+/// The connected device's chip family (targets.json `platform` spelling), or
+/// null when it can't be told.
+///
+/// Unified firmware names the chip in its target (`UNIFIED_ESP32_2400_RX`).
+/// Older and factory firmware report a per-product name instead, such as a
+/// RadioMaster Pocket's `RadioMaster_Zorro_2400_TX`, so the catalog fills the
+/// gap: the product the device reports, else the target that used to be
+/// called what the device reports (`prior_target_name`). Each of those names
+/// belongs to one chip.
+String? deviceChipFamily(
+  Iterable<TargetDefinition> targets, {
+  required String deviceTarget,
+  required String deviceProductName,
+}) {
+  final named = chipFamilyOf(deviceTarget);
+  if (named != null) return named;
+  final target = _normalize(deviceTarget);
+  final match =
+      findTargetForDevice(targets, deviceProductName) ??
+      targets
+          .where(
+            (t) =>
+                t.priorTargetName != null &&
+                _normalize(t.priorTargetName!) == target,
+          )
+          .firstOrNull;
+  return chipFamilyOf(match?.platform);
 }
