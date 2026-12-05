@@ -356,6 +356,7 @@ class _SupportContentList extends StatelessWidget {
             final item = entry.value;
             return ExpansionPanelRadio(
               value: index,
+              canTapOnHeader: true,
               headerBuilder: (BuildContext context, bool isExpanded) {
                 return ListTile(
                   title: Text(
