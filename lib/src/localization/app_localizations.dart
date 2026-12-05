@@ -779,6 +779,18 @@ abstract class AppLocalizations {
   /// **'Regulatory Domain'**
   String get regulatoryDomainLabel;
 
+  /// Label of the sub-GHz regulatory domain dropdown for dual-band hardware, which has a separate 2.4GHz setting. Frequencies are standard identifiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Regulatory Domain (900/433MHz)'**
+  String get regulatoryDomainSubGhzLabel;
+
+  /// Label of the 2.4GHz regulatory domain dropdown for dual-band hardware, set separately from the 900/433MHz one.
+  ///
+  /// In en, this message translates to:
+  /// **'Regulatory Domain (2.4GHz)'**
+  String get regulatoryDomain2400Label;
+
   /// Regulatory domain option. Region codes, frequencies and 'ISM'/'LBT'/'CE'/'FCC' are standard identifiers and should normally stay as-is.
   ///
   /// In en, this message translates to:

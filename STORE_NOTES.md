@@ -38,6 +38,7 @@ What's new in ELRS Mobile 1.0.47:
 • Backpack flashing: flash ExpressLRS TX, VRx (goggles and video receivers), Timer and AAT Backpacks over the Backpack's own Wi-Fi hotspot, with your binding phrase and Wi-Fi settings applied.
 • Offline Backpack firmware: download a Backpack release once, then flash at the field with no internet.
 • Safety checks stop receiver firmware going onto a Backpack, and the reverse.
+• Dual-band hardware: set the 2.4GHz and 900/433MHz regulatory domains separately (for example ISM 2.4GHz with EU 868MHz), and the connected device's domains are filled in for you.
 • Firmware Manager: downloaded firmware is split into RX/TX and Backpack tabs, each with its own storage limit.
 • Flashing a fleet is faster: when you swap to a different device, the target updates on its own. A new "Use Connected Device" button switches to the connected device's target in one tap.
 • Fixed: after swapping devices, the app could keep showing the previous one until it was restarted.

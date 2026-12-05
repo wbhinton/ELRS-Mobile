@@ -107,7 +107,7 @@ final class FlashModeControllerProvider
 }
 
 String _$flashModeControllerHash() =>
-    r'77f647b523d0f3df35505cef8cd6a0a07d8cd86c';
+    r'6ba1d01880b97a27847b494c7dc1bb2efeb2df70';
 
 /// Holds the flashing screen's [FlashMode]. It follows the connected device
 /// whenever the screen opens or the connected device's family changes while no

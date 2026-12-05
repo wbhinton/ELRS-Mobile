@@ -374,6 +374,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get regulatoryDomainLabel => 'Dominio Normativo';
 
   @override
+  String get regulatoryDomainSubGhzLabel => 'Regulatory Domain (900/433MHz)';
+
+  @override
+  String get regulatoryDomain2400Label => 'Regulatory Domain (2.4GHz)';
+
+  @override
   String get regDomainIsm => 'ISM (2.4GHz)';
 
   @override

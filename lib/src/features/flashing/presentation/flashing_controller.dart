@@ -38,6 +38,7 @@ import '../data/targets_provider.dart';
 import '../utils/chip_family.dart';
 import '../domain/device_kind_guard.dart';
 import '../utils/device_target_match.dart';
+import '../utils/regulatory_domain.dart';
 import '../domain/flash_error.dart';
 import '../../config/domain/device_identity.dart';
 import '../../config/state/connected_backpack_provider.dart';
@@ -79,6 +80,10 @@ abstract class FlashingState with _$FlashingState {
     @Default('') String wifiSsid,
     @Default('') String wifiPassword,
     @Default(0) int regulatoryDomain,
+
+    /// A dual-band target's 2.4GHz region, set separately from its sub-GHz
+    /// domain ([regulatoryDomain]); see `regulatory_domain.dart`.
+    @Default(0) int region2400,
     @Default(60) int wifiOnInterval,
     String? autosavingField,
     FieldValidationError? bindPhraseError,
@@ -126,6 +131,7 @@ class FlashingController extends _$FlashingController {
           wifiSsid: nextActive.wifiSsid,
           wifiPassword: nextActive.wifiPassword,
           regulatoryDomain: regDomain,
+          region2400: dualBandRegion2400For(nextActive),
           wifiOnInterval: nextActive.wifiOnInterval == 0
               ? 60
               : nextActive.wifiOnInterval,
@@ -152,6 +158,7 @@ class FlashingController extends _$FlashingController {
       wifiSsid: activeProfile.wifiSsid,
       wifiPassword: activeProfile.wifiPassword,
       regulatoryDomain: initialRegDomain,
+      region2400: dualBandRegion2400For(activeProfile),
       wifiOnInterval: activeProfile.wifiOnInterval == 0
           ? 60
           : activeProfile.wifiOnInterval,
@@ -176,6 +183,7 @@ class FlashingController extends _$FlashingController {
       wifiSsid: activeProfile.wifiSsid,
       wifiPassword: activeProfile.wifiPassword,
       regulatoryDomain: regDomain,
+      region2400: dualBandRegion2400For(activeProfile),
       wifiOnInterval: activeProfile.wifiOnInterval == 0
           ? 60
           : activeProfile.wifiOnInterval,
@@ -229,6 +237,7 @@ class FlashingController extends _$FlashingController {
         selectedFrequency: match.frequencyType,
         targetAutoSelected: true,
       );
+      _prefillDomainsFromDevice(configState.value!, match);
       _log.info('Auto-selected target: ${match.name}');
       return true;
     } catch (e) {
@@ -311,6 +320,7 @@ class FlashingController extends _$FlashingController {
       targetAutoSelected: false,
       selectedVersion: updatedVersion,
       regulatoryDomain: regDomain,
+      region2400: dualBandRegion2400For(activeProfile),
       status: FlashingStatus.idle,
       error: null,
     );
@@ -389,9 +399,42 @@ class FlashingController extends _$FlashingController {
     final updatedProfile = is2G4
         ? activeProfile.copyWith(defaultDomain2400: id)
         : activeProfile.copyWith(defaultDomain900: id);
+    // Until the pilot picks a dual-band 2.4GHz region, it follows the
+    // sub-GHz domain (LBT with EU868/EU433), as it always did.
+    state = state.copyWith(region2400: dualBandRegion2400For(updatedProfile));
     await ref
         .read(settingsControllerProvider.notifier)
         .updateActiveProfile(updatedProfile);
+  }
+
+  /// Sets a dual-band target's 2.4GHz region and saves it to the profile.
+  Future<void> setRegion2400(int region) async {
+    state = state.copyWith(region2400: region);
+    final settings = ref.read(settingsControllerProvider);
+    final activeProfile = settings.profiles.firstWhere(
+      (p) => p.id == settings.activeProfileId,
+      orElse: () =>
+          const FlashingProfile(id: 'default', name: 'Default Profile'),
+    );
+    await ref
+        .read(settingsControllerProvider.notifier)
+        .updateActiveProfile(activeProfile.copyWith(dualBandRegion2400: region));
+  }
+
+  /// Sets the domains the connected device reports, so a flash keeps what
+  /// the device already runs. Only for this selection: the profile's saved
+  /// choices are left alone, and changing a dropdown saves as usual.
+  void _prefillDomainsFromDevice(RuntimeConfig device, TargetDefinition target) {
+    final reported = deviceDomainsFor(device.settings, target);
+    if (reported.domain == null && reported.region2400 == null) return;
+    state = state.copyWith(
+      regulatoryDomain: reported.domain ?? state.regulatoryDomain,
+      region2400: reported.region2400 ?? state.region2400,
+    );
+    _log.info(
+      'Domains from the device: ${device.settings.regDomainLow ?? '-'} / '
+      '${device.settings.regDomainHigh ?? device.settings.regDomain ?? '-'}',
+    );
   }
 
   Future<void> setWifiOnInterval(int value) async {
@@ -559,18 +602,13 @@ class FlashingController extends _$FlashingController {
     FirmwareData firmwareData;
 
     final target = state.selectedTarget;
-    final domainId = state.regulatoryDomain & 0x0F;
-    bool isLbt = false;
-
-    if (target != null) {
-      if (target.is2400Mhz && !target.isDualBand) {
-        isLbt = (domainId == 1); // 1 = EU LBT in 2.4GHz dropdown
-      } else if (target.isDualBand) {
-        isLbt =
-            (domainId == 2 ||
-            domainId == 5); // EU868 or EU433 in Sub-GHz dropdown
-      }
-    }
+    final isLbt =
+        target != null &&
+        usesLbtBuild(
+          target,
+          regulatoryDomain: state.regulatoryDomain,
+          region2400: state.region2400,
+        );
 
     if (cachedZip != null && cachedHardwareZip != null) {
       _log.info('Building firmware from local cache for version $version');

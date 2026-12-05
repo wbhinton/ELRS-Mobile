@@ -13,6 +13,10 @@ abstract class FlashingProfile with _$FlashingProfile {
     @Default('') String wifiPassword,
     @Default(0) int defaultDomain2400,
     @Default(1) int defaultDomain900,
+
+    /// 2.4GHz region (0 ISM, 1 EU LBT) for dual-band targets; null until the
+    /// pilot picks one. See `dualBandRegion2400For`.
+    int? dualBandRegion2400,
     @Default(60) int wifiOnInterval,
   }) = _FlashingProfile;
 
