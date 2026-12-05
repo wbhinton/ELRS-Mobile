@@ -1151,11 +1151,20 @@ abstract class AppLocalizations {
   /// **'Target Mismatch'**
   String get targetMismatchTitle;
 
-  /// Body of the target mismatch warning dialog. 'Force flash' means flashing anyway, overriding the safety check.
+  /// Body of the warning dialog shown when the product the connected device reports differs from the selected firmware target. 'Force Flash' is the button label (forceFlashLabel); keep it consistent. 'USB' and 'passthrough' are flashing methods.
   ///
   /// In en, this message translates to:
-  /// **'The selected firmware target does not match the hardware currently running on the device. Are you sure you want to force flash?'**
-  String get targetMismatchMessage;
+  /// **'The device reports that it is a {deviceProduct}, but you selected {selectedProduct}.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.'**
+  String targetMismatchNamedMessage(
+    String deviceProduct,
+    String selectedProduct,
+  );
+
+  /// Body of the target mismatch warning dialog when the device's product name isn't known. 'Force Flash' is the button label (forceFlashLabel); keep it consistent. 'USB' and 'passthrough' are flashing methods.
+  ///
+  /// In en, this message translates to:
+  /// **'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.'**
+  String get targetMismatchUnnamedMessage;
 
   /// Body of the warning dialog shown before flashing a Backpack when the firmware target it is running differs from the selected product. 'Force flash' means flashing anyway, overriding the safety check.
   ///

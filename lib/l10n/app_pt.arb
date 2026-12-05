@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "A senha deve ter pelo menos 8 caracteres",
   "validationPasswordTooLong": "A senha deve ter 63 caracteres ou menos",
   "targetMismatchTitle": "Incompatibilidade de Alvo",
-  "targetMismatchMessage": "O alvo de firmware selecionado não corresponde ao hardware atualmente em execução no dispositivo. Tem certeza de que deseja forçar a gravação?",
   "forceFlashLabel": "FORÇAR GRAVAÇÃO",
   "noBindPhraseTitle": "Sem Frase de Vinculação",
   "noBindPhraseMessage": "Nenhuma frase de vinculação definida. Continuar com a padrão (vazia)?",

@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Kata sandi minimal 8 karakter",
   "validationPasswordTooLong": "Kata sandi harus 63 karakter atau kurang",
   "targetMismatchTitle": "Target Tidak Cocok",
-  "targetMismatchMessage": "Target firmware yang dipilih tidak cocok dengan perangkat keras yang sedang berjalan di perangkat. Anda yakin ingin mem-flash paksa?",
   "forceFlashLabel": "FLASH PAKSA",
   "noBindPhraseTitle": "Tidak Ada Frasa Pengikat",
   "noBindPhraseMessage": "Tidak ada frasa pengikat yang diatur. Lanjutkan dengan nilai bawaan (kosong)?",

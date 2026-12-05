@@ -54,7 +54,49 @@ void main() {
       ValidationUtils.validatePassword('short')?.message(l10n),
       l10n.validationPasswordTooShort,
     );
-    expect(ValidationUtils.validateSsid('a' * 33), FieldValidationError.ssidTooLong);
+    expect(
+      ValidationUtils.validateSsid('a' * 33),
+      FieldValidationError.ssidTooLong,
+    );
     expect(ValidationUtils.validateSsid(''), isNull);
+  });
+
+  group('targetMismatchText', () {
+    test('names what the device reports and what was selected', () {
+      final text = targetMismatchText(
+        l10n,
+        deviceProduct: 'RadioMaster RP1 2.4GHz RX',
+        selectedProduct: 'HappyModel EP2 2.4GHz RX',
+      );
+      expect(text, contains('RadioMaster RP1 2.4GHz RX'));
+      expect(text, contains('HappyModel EP2 2.4GHz RX'));
+      expect(text, contains('Force Flash'));
+      expect(text, contains('earlier name for the same hardware'));
+    });
+
+    test('explains without names when the device name says nothing', () {
+      for (final device in [null, '', 'ELRS Device', 'Unknown Device']) {
+        expect(
+          targetMismatchText(
+            l10n,
+            deviceProduct: device,
+            selectedProduct: 'HappyModel EP2 2.4GHz RX',
+          ),
+          l10n.targetMismatchUnnamedMessage,
+        );
+      }
+    });
+
+    test('explains without names when the device rejected matching names', () {
+      // The device's own check can still refuse an upload the app matched.
+      expect(
+        targetMismatchText(
+          l10n,
+          deviceProduct: 'HappyModel EP2 2.4GHz RX',
+          selectedProduct: 'happymodel ep2 2.4ghz rx',
+        ),
+        l10n.targetMismatchUnnamedMessage,
+      );
+    });
   });
 }

@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "รหัสผ่านต้องมีความยาวอย่างน้อย 8 ตัวอักษร",
   "validationPasswordTooLong": "รหัสผ่านต้องมีความยาวไม่เกิน 63 ตัวอักษร",
   "targetMismatchTitle": "เป้าหมายไม่ตรงกัน",
-  "targetMismatchMessage": "เป้าหมายเฟิร์มแวร์ที่เลือกไม่ตรงกับฮาร์ดแวร์ที่ใช้งานบนอุปกรณ์ปัจจุบัน คุณแน่ใจหรือไม่ว่าต้องการแฟลชแบบบังคับ?",
   "forceFlashLabel": "แฟลชแบบบังคับ",
   "noBindPhraseTitle": "ไม่มี Binding Phrase",
   "noBindPhraseMessage": "ไม่ได้ตั้งค่า Binding Phrase ดำเนินการต่อด้วยค่าเริ่มต้น (ว่างเปล่า) หรือไม่?",

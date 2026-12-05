@@ -578,8 +578,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get targetMismatchTitle => '대상 불일치';
 
   @override
-  String get targetMismatchMessage =>
-      '선택한 펌웨어 대상이 현재 장치에서 실행 중인 하드웨어와 일치하지 않습니다. 강제로 플래싱하시겠습니까?';
+  String targetMismatchNamedMessage(
+    String deviceProduct,
+    String selectedProduct,
+  ) {
+    return 'The device reports that it is a $deviceProduct, but you selected $selectedProduct.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+  }
+
+  @override
+  String get targetMismatchUnnamedMessage =>
+      'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
 
   @override
   String backpackTargetMismatchMessage(

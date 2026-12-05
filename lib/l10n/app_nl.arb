@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Wachtwoord moet minimaal 8 tekens bevatten.",
   "validationPasswordTooLong": "Wachtwoord mag maximaal 63 tekens bevatten.",
   "targetMismatchTitle": "Doel komt niet overeen",
-  "targetMismatchMessage": "De geselecteerde firmware komt niet overeen met de hardware die momenteel op het apparaat draait. Weet u zeker dat u geforceerd wilt flashen?",
   "forceFlashLabel": "GEFORCEERD FLASHE N",
   "noBindPhraseTitle": "Geen Bindingsfrase",
   "noBindPhraseMessage": "Er is geen bindingsfrase ingesteld. Doorgaan met de standaard (leeg)?",

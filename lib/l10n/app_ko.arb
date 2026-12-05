@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "비밀번호는 8자 이상이어야 합니다.",
   "validationPasswordTooLong": "비밀번호는 63자 이하여야 합니다.",
   "targetMismatchTitle": "대상 불일치",
-  "targetMismatchMessage": "선택한 펌웨어 대상이 현재 장치에서 실행 중인 하드웨어와 일치하지 않습니다. 강제로 플래싱하시겠습니까?",
   "forceFlashLabel": "강제 플래싱",
   "noBindPhraseTitle": "바인딩 문구 없음",
   "noBindPhraseMessage": "바인딩 문구가 설정되지 않았습니다. 기본값(비어 있음)으로 진행하시겠습니까?",

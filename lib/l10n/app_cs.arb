@@ -121,7 +121,6 @@
   "validationPasswordTooShort": "Heslo musí mít alespoň 8 znaků",
   "validationPasswordTooLong": "Heslo musí mít 63 znaků nebo méně",
   "targetMismatchTitle": "Neshoda cílového zařízení",
-  "targetMismatchMessage": "Vybraný cílový firmware neodpovídá hardwaru, který je aktuálně na zařízení. Opravdu chcete vynutit nahrání?",
   "forceFlashLabel": "VYNUTIT NAHRÁNÍ",
   "noBindPhraseTitle": "Bez bindovací fráze",
   "noBindPhraseMessage": "Není nastavena bindovací fráze. Pokračovat s výchozí (prázdnou)?",
