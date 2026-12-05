@@ -4,6 +4,7 @@
 1. **Connect to the Internet:** Ensure your phone is connected to the internet (e.g. home wifi or mobile network).
 2. **Open Firmware Manager:** Navigate to the Firmware Manager in the app.
 3. **Download Release:** Tap the download icon next to your desired ExpressLRS release. This securely caches the required firmware targets and hardware definitions on your phone for 100% offline use.
+4. **Backpack Firmware:** To flash a Backpack, open the **Backpack** tab in the Firmware Manager and download a Backpack release the same way.
 
 ## Phase 2: Connecting to Your Device
 1. **Power on Device:** Power on your ExpressLRS Receiver (RX) or Transmitter (TX).
@@ -19,12 +20,37 @@
 5. **Build & Flash:** Tap **FLASH**. The system patches the binary with your local credentials and uploads it.
 * **Crucial:** Always wait for the success confirmation and for the device LED to resume blinking before unplugging!
 
+## Flashing a Backpack
+1. **Download Backpack Firmware:** While online, download a Backpack release (1.5.0 or newer) from the **Backpack** tab of the Firmware Manager.
+2. **Start the Backpack's Wi-Fi:** Each Backpack type starts its hotspot differently. On the Flash screen, switch to **Backpack**, pick your **Backpack Type**, and tap **How do I connect to my Backpack?** for the steps.
+3. **Join the Backpack's Hotspot:** Connect your phone to the Backpack's own network (for example `ExpressLRS TX Backpack`) with the password `expresslrs`. The app finds the Backpack and switches the Flash screen to Backpack mode.
+4. **Select Target and Version:** Choose the vendor and product of your Backpack, and a downloaded Backpack version.
+5. **Flash:** Tap **FLASH**. Your binding phrase, Wi-Fi network and password, and Wi-Fi auto-on interval from the active profile are built into the Backpack firmware, as the ExpressLRS Web Flasher does.
+
 ---
 
 # FAQ
 
 ## Do I need an internet connection or cellular service to flash firmware?
 No. ELRS Mobile features **100% Offline Flashing**. As long as you have previously downloaded the firmware version via the Firmware Manager while on home Wi-Fi, the app can dynamically assemble and flash the firmware completely offline.
+
+## Can I flash my ExpressLRS Backpack with ELRS Mobile?
+Yes. ELRS Mobile flashes all four Backpack types over Wi-Fi: **TX Backpacks** (built into many radios and TX modules), **VRx Backpacks** (goggles and video receivers, such as HDZero Goggles), **Timer Backpacks** (RotorHazard race timers) and **AAT Backpacks** (antenna trackers). Backpack releases from 1.5.0 onward are supported, and like receiver firmware they can be downloaded at home and flashed offline at the field.
+
+## How do I put my Backpack into Wi-Fi mode?
+Every Backpack joins its own hotspot with the password `expresslrs`:
+* **TX Backpack:** In the ExpressLRS Lua script on your radio, open **WiFi Connectivity** and choose **Enable Backpack WiFi**. Join `ExpressLRS TX Backpack`.
+* **VRx Backpack:** With the goggles or video receiver on and bound to your TX, open **WiFi Connectivity** in the Lua script and choose **Enable VRx WiFi**. Join `ExpressLRS VRx Backpack`.
+* **Timer Backpack:** In RotorHazard, open the ExpressLRS Backpack plugin settings and choose **Start Backpack WiFi**. Join `ExpressLRS Timer Backpack`.
+* **AAT Backpack:** Press the button on the AAT Backpack once, until its screen shows "Wifi mode". Join `ExpressLRS AAT Backpack`.
+
+**Note:** For a TX Backpack, don't join `ExpressLRS TX`. That network belongs to the transmitter itself, and it can't update the Backpack.
+
+## The app says my device is not a Backpack (or not a receiver/transmitter).
+A Backpack is a separate Wi-Fi chip with its own firmware. Backpack firmware would leave a receiver or transmitter unusable, and receiver/transmitter firmware would do the same to a Backpack, so the app refuses to send either one to the wrong device. It also checks that the firmware is for the connected Backpack type. Make sure your phone is joined to the right hotspot, and that the **RX/TX | Backpack** switch and the Backpack Type match the device you're flashing.
+
+## My Backpack reports a target name the app doesn't recognise.
+Many Backpacks still on their factory firmware report a target name of their own, so this is common on the first flash. The app asks you to confirm instead of blocking the flash. Check that the vendor and product you selected are your actual hardware, then continue.
 
 ## What are Flashing Profiles and how do I use them?
 Flashing Profiles allow you to save and switch between multiple flashing configurations (e.g., "My Quads", "Stock / Factory Reset", "Race Spec"). Each profile securely stores its own binding phrase, Wi-Fi SSID, Wi-Fi password, regulatory domains, and Wi-Fi auto-on interval.

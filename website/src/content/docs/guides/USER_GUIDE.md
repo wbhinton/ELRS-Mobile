@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-ELRS Mobile flashes and configures ExpressLRS receivers (RX) and transmitters (TX) from your phone, over Wi-Fi, with no laptop and no internet connection at the field. It works with ESP-based hardware (ESP8285, ESP32, ESP32-C3, ESP32-S3) and ExpressLRS 3.3.x and 4.x firmware. See [Supported Hardware](/supported_hardware) for every compatible device.
+ELRS Mobile flashes and configures ExpressLRS receivers (RX) and transmitters (TX) from your phone, over Wi-Fi, with no laptop and no internet connection at the field. It works with ESP-based hardware (ESP8285, ESP32, ESP32-C3, ESP32-S3) and ExpressLRS 3.3.x and 4.x firmware. It also flashes ExpressLRS Backpacks: TX, VRx, Timer and AAT. See [Supported Hardware](/supported_hardware) for every compatible device.
 
 The workflow has two halves: download firmware while you have internet, then flash anywhere.
 
@@ -37,7 +37,7 @@ On first launch the app shows a short disclaimer. Flashing firmware always carri
 
 Download firmware on your home Wi-Fi or mobile data. You can't download while your phone is connected to a receiver's or transmitter's Wi-Fi hotspot, because that network has no internet.
 
-The header shows how many versions you've stored against your limit. Change the limit in **Settings → App & Storage → Max Cached Versions**, and delete versions you no longer need.
+The Firmware Manager has two tabs: **RX/TX** for receiver and transmitter firmware, and **Backpack** for [Backpack firmware](#flashing-a-backpack). The header shows how many versions you've stored against your limit. The limit applies to each tab separately, so downloading a Backpack release never removes receiver firmware. Change it in **Settings → App & Storage → Max Cached Versions**, and delete versions you no longer need.
 
 ### Step 2: Connect to your device
 
@@ -61,6 +61,48 @@ The progress bar follows each step: locating and unpacking your downloaded firmw
 
 ---
 
+## Flashing a Backpack
+
+An ExpressLRS Backpack is a separate Wi-Fi chip that sits alongside a transmitter, goggles, a race timer or an antenna tracker, with its own firmware. ELRS Mobile flashes all four types over the Backpack's own Wi-Fi hotspot, offline, the same way it flashes receivers:
+
+| Backpack type | Found in |
+| :--- | :--- |
+| TX Backpack | Radios and TX modules |
+| VRx Backpack | FPV goggles and video receivers, such as HDZero Goggles |
+| Timer Backpack | RotorHazard race timers |
+| AAT Backpack | Antenna trackers |
+
+Backpack releases from 1.5.0 onward are supported.
+
+### Step 1: Download Backpack firmware (at home)
+
+In **Firmware Manager**, open the **Backpack** tab and tap the download icon next to the Backpack release you want.
+
+### Step 2: Start the Backpack's Wi-Fi
+
+Each Backpack type starts its hotspot differently. The app shows these steps too: on the flashing screen, switch to **Backpack**, choose your **Backpack Type**, and tap **How do I connect to my Backpack?**
+
+- **TX Backpack:** Turn on your radio with the TX module installed. In the ExpressLRS Lua script, open **WiFi Connectivity** and choose **Enable Backpack WiFi**. Join **ExpressLRS TX Backpack**.
+- **VRx Backpack:** Turn on the goggles or video receiver, and the radio whose TX it's bound to. In the Lua script, open **WiFi Connectivity** and choose **Enable VRx WiFi**. Join **ExpressLRS VRx Backpack**.
+- **Timer Backpack:** With the timer powered on, open the ExpressLRS Backpack plugin settings in RotorHazard and choose **Start Backpack WiFi**. Join **ExpressLRS Timer Backpack**.
+- **AAT Backpack:** Power on the tracker and press the button on the AAT Backpack once. Its screen shows "Wifi mode". Join **ExpressLRS AAT Backpack**.
+
+The password is `expresslrs`. Return to ELRS Mobile: it finds the Backpack automatically, and the Dashboard shows that a Backpack is connected.
+
+:::caution[TX Backpack: join the Backpack's network]
+A transmitter can start two hotspots. **ExpressLRS TX** belongs to the transmitter itself and can't update the Backpack; join **ExpressLRS TX Backpack**.
+:::
+
+### Step 3: Flash
+
+1. On the Dashboard, tap **Flash Device**. The **RX/TX | Backpack** switch at the top is set to **Backpack** when a Backpack is connected.
+2. Choose the Backpack type, vendor and product. If the app can tell which Backpack is connected, it fills these in for you.
+3. Choose a downloaded Backpack version.
+4. Check the options. Your binding phrase, Wi-Fi network and password, and Wi-Fi auto-on interval from the active flashing profile are built into the Backpack firmware, as the ExpressLRS Web Flasher does.
+5. Tap **Flash** and wait for the confirmation before powering off.
+
+---
+
 ## Safety checks
 
 The app checks your choices before flashing and stops if something looks wrong.
@@ -71,6 +113,14 @@ Firmware for one chip can never run on another (for example, ESP32 firmware on a
 
 :::caution[Target mismatch]
 If the selected target doesn't match the product the device reports, you'll see **Target Mismatch**. Check your selection first. If you're sure it's right (for example, recovering from a bad flash or moving to a newer target definition), tap **Force Flash**.
+:::
+
+:::danger[Backpack or receiver firmware on the wrong device]
+Backpack firmware would leave a receiver or transmitter unusable, and receiver or transmitter firmware would do the same to a Backpack. The app recognises which kind of device is connected, and which Backpack type, and blocks firmware meant for anything else. Join the right device's hotspot, or switch the **RX/TX | Backpack** setting.
+:::
+
+:::note[Backpack on factory firmware]
+Many Backpacks still on their factory firmware report a target name of their own (a RadioMaster Pocket's reports `DUPLETX_TX_BACKPACK`). When the app doesn't recognise the name, it explains this instead of warning of a mismatch, and asks you to confirm your hardware before flashing.
 :::
 
 :::note[No binding phrase]
@@ -109,7 +159,7 @@ On the Dashboard, tap **Device Config** to open the connected device's own Expre
 | Section | What's there |
 | :--- | :--- |
 | Profiles & Network | Flashing profiles, binding phrase, home Wi-Fi network and password, default 2.4 GHz and sub-GHz regulatory domains |
-| App & Storage | Max cached versions, Firmware Manager, clear the firmware cache, app language, anonymous usage analytics (on by default; turn off with **Share Analytics**) |
+| App & Storage | Max cached versions (counted separately for RX/TX and Backpack firmware), Firmware Manager, clear the firmware cache, app language, anonymous usage analytics (on by default; turn off with **Share Analytics**) |
 | Advanced & Debug | Expert Mode and its tools (below) |
 | About & Legal | App version, legal notice and license, support development, and **Check for Updates** in the direct-download APK |
 
@@ -131,6 +181,8 @@ Turn on **Settings → Advanced & Debug → Expert Mode** to unlock:
 ## Troubleshooting
 
 **The Dashboard can't find my device.** Make sure your phone is still joined to the device's Wi-Fi network; some phones leave networks that have no internet. On Android, ELRS Mobile keeps its traffic on that Wi-Fi network even without internet. Tap **Retry**, or enter the IP address from the gear icon (`10.0.0.1` on the device's own hotspot).
+
+**My Backpack isn't found.** Check that your phone joined the Backpack's own network (for example **ExpressLRS TX Backpack**, not **ExpressLRS TX**), and that the Backpack's Wi-Fi is still on. If it timed out, start Wi-Fi again as described in [Flashing a Backpack](#flashing-a-backpack).
 
 **I can't download firmware.** Disconnect from the device's hotspot and use a network with internet.
 
