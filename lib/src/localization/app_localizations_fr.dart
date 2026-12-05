@@ -62,39 +62,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noDeviceFoundHint =>
-      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
+      'Rejoignez le point d\'accès WiFi de votre appareil ou le même réseau WiFi que lui.';
 
   @override
-  String get wifiSettingsLabel => 'WiFi Settings';
+  String get wifiSettingsLabel => 'Paramètres WiFi';
 
   @override
-  String get enterIpAddressLabel => 'Enter IP Address';
+  String get enterIpAddressLabel => 'Entrer l\'adresse IP';
 
   @override
-  String get connectHelpLink => 'How to connect';
+  String get connectHelpLink => 'Comment se connecter';
 
   @override
-  String get connectHelpTitle => 'Connect to Your Device';
+  String get connectHelpTitle => 'Se connecter à votre appareil';
 
   @override
   String get connectHelpStep1 =>
-      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+      'Mettez l\'appareil en mode WiFi. Un récepteur active automatiquement le WiFi environ 60 secondes après sa mise sous tension si aucun émetteur ne s\'y connecte. Pour un émetteur, ouvrez le script Lua ExpressLRS sur la radio, puis choisissez WiFi Connectivity (Connexion WiFi) et enfin Enable WiFi (Activer le WiFi).';
 
   @override
   String get connectHelpStep2 =>
-      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+      'Si l\'appareil a été flasché avec les identifiants de votre WiFi domestique, il s\'y connectera. Gardez votre téléphone sur le même réseau et l\'application trouvera l\'appareil d\'elle-même.';
 
   @override
   String get connectHelpStep3 =>
-      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+      'Sinon, rejoignez le point d\'accès WiFi de l\'appareil : \"ExpressLRS RX\" pour un récepteur ou \"ExpressLRS TX\" pour un émetteur, avec le mot de passe \"expresslrs\".';
 
   @override
   String get connectHelpStep4 =>
-      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+      'Toujours introuvable ? Entrez l\'adresse IP de l\'appareil. Sur son propre point d\'accès, il s\'agit de 10.0.0.1.';
 
   @override
   String get wifiSettingsUnavailable =>
-      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+      'Impossible d\'ouvrir les paramètres WiFi. Ouvrez-les depuis les paramètres de votre téléphone pour rejoindre le point d\'accès de l\'appareil.';
 
   @override
   String get manualConnectionLabel => 'Connexion manuelle';
@@ -375,10 +375,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get regulatoryDomainLabel => 'Domaine réglementaire';
 
   @override
-  String get regulatoryDomainSubGhzLabel => 'Regulatory Domain (900/433MHz)';
+  String get regulatoryDomainSubGhzLabel =>
+      'Domaine réglementaire (900/433 MHz)';
 
   @override
-  String get regulatoryDomain2400Label => 'Regulatory Domain (2.4GHz)';
+  String get regulatoryDomain2400Label => 'Domaine réglementaire (2,4 GHz)';
 
   @override
   String get regDomainIsm => 'ISM (2,4 GHz)';
@@ -433,124 +434,125 @@ class AppLocalizationsFr extends AppLocalizations {
   String get flashModeBackpack => 'Backpack';
 
   @override
-  String get deviceKindRxTx => 'receiver or transmitter';
+  String get deviceKindRxTx => 'récepteur ou émetteur';
 
   @override
   String get deviceKindBackpack => 'Backpack';
 
   @override
-  String get deviceKindTxBackpack => 'TX Backpack';
+  String get deviceKindTxBackpack => 'Backpack TX';
 
   @override
-  String get deviceKindVrxBackpack => 'VRx Backpack';
+  String get deviceKindVrxBackpack => 'Backpack VRx';
 
   @override
-  String get deviceKindTimerBackpack => 'Timer Backpack';
+  String get deviceKindTimerBackpack => 'Backpack Minuteur';
 
   @override
-  String get deviceKindAatBackpack => 'AAT Backpack';
+  String get deviceKindAatBackpack => 'Backpack AAT';
 
   @override
   String get flashErrorBackpackFirmwareOnRxTx =>
-      'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.';
+      'L\'appareil connecté est un récepteur ou un émetteur, pas un Backpack. Le micrologiciel du Backpack est réservé à la puce Wi-Fi séparée du Backpack et rendrait cet appareil inutilisable. Connectez-vous au point d\'accès Wi-Fi du Backpack, ou passez au micrologiciel pour récepteur ou émetteur.';
 
   @override
   String flashErrorRxTxFirmwareOnBackpack(String kind) {
-    return 'The connected device is a $kind, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.';
+    return 'L\'appareil connecté est un $kind, pas un récepteur ou un émetteur. Un Backpack est une puce Wi-Fi séparée dotée de son propre micrologiciel, et le micrologiciel pour récepteur ou émetteur le rendrait inutilisable. Passez au micrologiciel pour Backpack, ou connectez-vous au point d\'accès de votre récepteur ou émetteur.';
   }
 
   @override
   String flashErrorWrongBackpackType(String found, String expected) {
-    return 'The connected device is a $found, but this firmware is for a $expected. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.';
+    return 'L\'appareil connecté est un $found, mais ce micrologiciel est destiné à un $expected. Chaque type de Backpack n\'exécute que son propre micrologiciel. Sélectionnez le micrologiciel qui correspond à l\'appareil connecté.';
   }
 
   @override
-  String get backpackTypeLabel => 'Backpack Type';
+  String get backpackTypeLabel => 'Type de Backpack';
 
   @override
-  String get backpackConnectHelpLink => 'How do I connect to my Backpack?';
+  String get backpackConnectHelpLink => 'Comment me connecter à mon Backpack ?';
 
   @override
   String backpackConnectTitle(String kind) {
-    return 'Connect to your $kind';
+    return 'Connexion à votre $kind';
   }
 
   @override
   String get backpackConnectStepTx1 =>
-      'Turn on your radio with the TX module installed.';
+      'Allumez votre radiocommande avec le module TX installé.';
 
   @override
   String get backpackConnectStepTx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.';
+      'Dans le script Lua ExpressLRS de la radio, ouvrez WiFi Connectivity (Connectivité WiFi), puis choisissez Enable Backpack WiFi (Activer le WiFi du Backpack).';
 
   @override
   String get backpackConnectStepTx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.';
+      'Sur votre téléphone, rejoignez le réseau WiFi \"ExpressLRS TX Backpack\" avec le mot de passe \"expresslrs\". Ne rejoignez pas \"ExpressLRS TX\" : il ne peut pas mettre à jour le Backpack.';
 
   @override
   String get backpackConnectStepTx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Revenez dans cette application. Le Backpack est détecté automatiquement.';
 
   @override
   String get backpackConnectStepVrx1 =>
-      'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.';
+      'Allumez vos lunettes ou votre récepteur vidéo, ainsi que votre radio avec le module TX installé. Le Backpack doit être lié (bound) à ce TX.';
 
   @override
   String get backpackConnectStepVrx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.';
+      'Dans le script Lua ExpressLRS de la radio, ouvrez WiFi Connectivity (Connectivité WiFi), puis choisissez Enable VRx WiFi (Activer le WiFi VRx).';
 
   @override
   String get backpackConnectStepVrx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".';
+      'Sur votre téléphone, rejoignez le réseau WiFi \"ExpressLRS VRx Backpack\" avec le mot de passe \"expresslrs\".';
 
   @override
   String get backpackConnectStepVrx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Revenez dans cette application. Le Backpack est détecté automatiquement.';
 
   @override
   String get backpackConnectStepTimer1 =>
-      'Make sure your race timer with the Timer Backpack is powered on.';
+      'Assurez-vous que votre chronomètre de course équipé du Timer Backpack est allumé.';
 
   @override
   String get backpackConnectStepTimer2 =>
-      'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.';
+      'Dans RotorHazard, ouvrez les paramètres du plugin ExpressLRS Backpack et choisissez Start Backpack WiFi (Démarrer le WiFi du Backpack).';
 
   @override
   String get backpackConnectStepTimer3 =>
-      'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".';
+      'Sur votre téléphone, rejoignez le réseau WiFi \"ExpressLRS Timer Backpack\" avec le mot de passe \"expresslrs\".';
 
   @override
   String get backpackConnectStepTimer4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Revenez dans cette application. Le Backpack est détecté automatiquement.';
 
   @override
-  String get backpackConnectStepAat1 => 'Power on your antenna tracker.';
+  String get backpackConnectStepAat1 =>
+      'Allumez votre radiogoniomètre (tracker d\'antenne).';
 
   @override
   String get backpackConnectStepAat2 =>
-      'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".';
+      'Appuyez une fois sur le bouton du module AAT Backpack. Son écran affiche « Wifi mode ».';
 
   @override
   String get backpackConnectStepAat3 =>
-      'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".';
+      'Sur votre téléphone, connectez-vous au réseau Wi-Fi « ExpressLRS AAT Backpack » avec le mot de passe « expresslrs ».';
 
   @override
   String get backpackConnectStepAat4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Revenez dans cette application. Le Backpack est détecté automatiquement.';
 
   @override
   String get backpackFlashErrorUnconfirmed =>
-      'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
+      'Le Backpack s\'est déconnecté avant de confirmer la mise à jour, il est donc possible qu\'elle n\'ait pas abouti. Reconnectez-vous au point d\'accès Wi-Fi du Backpack et vérifiez sa version de micrologiciel sur le tableau de bord. Si elle n\'a pas changé, relancez la mise à jour.';
 
   @override
-  String get targetUnverifiedTitle => 'Target Not Verified';
+  String get targetUnverifiedTitle => 'Cible non vérifiée';
 
   @override
   String get targetUnverifiedMessage =>
-      'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.';
+      'Le Backpack n\'a pas indiqué quel micrologiciel il exécute, impossible donc de vérifier la cible sélectionnée. Ne continuez que si vous êtes sûr qu\'il s\'agit de la bonne cible.';
 
   @override
-  String get flashAnywayLabel => 'Flash Anyway';
+  String get flashAnywayLabel => 'Mettre à jour quand même';
 
   @override
   String get flashErrorOfflineFlash =>
@@ -573,23 +575,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get flashErrorDeviceAddressMissing =>
-      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+      'La connexion à l\'appareil a été perdue, le micrologiciel n\'a donc pas été envoyé. Attendez que l\'appareil indique à nouveau qu\'il est connecté, puis réessayez. S\'il ne se reconnecte pas, rejoignez le point d\'accès Wi-Fi de l\'appareil ou vérifiez qu\'il est bien sur votre réseau Wi-Fi.';
 
   @override
   String get flashErrorInvalidImage =>
-      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+      'Le fichier du micrologiciel a échoué au contrôle de sécurité et n\'a pas été envoyé à l\'appareil. Supprimez cette version dans le Gestionnaire de micrologiciels, téléchargez-la à nouveau et réessayez.';
 
   @override
   String get flashErrorWrongMagicByte =>
-      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+      'L\'appareil a rejeté ce micrologiciel car il n\'est pas conçu pour sa puce. Aucune écriture n\'a été effectuée et l\'appareil fonctionne toujours. Vérifiez que la cible sélectionnée correspond exactement à votre matériel, puis réessayez.';
 
   @override
   String get flashErrorNotEnoughSpace =>
-      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+      'Le micrologiciel est plus grand que l\'espace disponible sur l\'appareil, qui l\'a donc refusé. Rien n\'a été écrit. Vérifiez que la cible sélectionnée correspond bien à votre matériel. Si c\'est le cas, flashez plutôt cet appareil avec l\'ExpressLRS Configurator via USB ou par passthrough EdgeTX.';
 
   @override
   String get flashErrorUploadInterrupted =>
-      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
+      'La connexion a été perdue pendant le téléversement, donc rien n\'a été installé et l\'appareil conserve son ancien micrologiciel. L\'appareil reste bloqué en cours de mise à jour jusqu\'à son redémarrage : débranchez son alimentation ou la batterie, rebranchez-la, reconnectez-vous à l\'appareil, puis relancez le flash.';
 
   @override
   String get validationSsidTooLong =>
@@ -611,24 +613,24 @@ class AppLocalizationsFr extends AppLocalizations {
     String deviceProduct,
     String selectedProduct,
   ) {
-    return 'The device reports that it is a $deviceProduct, but you selected $selectedProduct.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+    return 'L\'appareil indique qu\'il s\'agit d\'un $deviceProduct, mais vous avez sélectionné $selectedProduct.\n\nC\'est parfois normal : un appareil avec son micrologiciel d\'usine ou plus ancien rapporte parfois un ancien nom pour le même matériel, et certains produits ont été renommés.\n\nSi vous êtes sûr que la cible sélectionnée correspond à votre matériel, l\'option Forcer le flash l\'installera quand même. S\'il s\'agit de la mauvaise cible, l\'appareil risque de ne pas fonctionner correctement jusqu\'à ce qu\'il soit de nouveau flashé avec la bonne, ce qui peut nécessiter une connexion USB ou par passthrough.';
   }
 
   @override
   String get targetMismatchUnnamedMessage =>
-      'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+      'La cible de micrologiciel que vous avez sélectionnée est différente de celle rapportée par l\'appareil.\n\nC\'est parfois normal : un appareil avec son micrologiciel d\'usine ou plus ancien rapporte parfois un ancien nom pour le même matériel, et certains produits ont été renommés.\n\nSi vous êtes sûr que la cible sélectionnée correspond à votre matériel, l\'option Forcer le flash l\'installera quand même. S\'il s\'agit de la mauvaise cible, l\'appareil risque de ne pas fonctionner correctement jusqu\'à ce qu\'il soit de nouveau flashé avec la bonne, ce qui peut nécessiter une connexion USB ou par passthrough.';
 
   @override
   String backpackTargetMismatchMessage(
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'The Backpack is running the $deviceTarget firmware target, but you selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return 'Le Backpack exécute la cible de micrologiciel $deviceTarget, mais vous avez sélectionné $selectedProduct. Flasher la mauvaise cible peut rendre le Backpack inutilisable. Voulez-vous vraiment forcer le flash ?';
   }
 
   @override
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
-    return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return 'Le Backpack a refusé ce micrologiciel car il ne correspond pas au matériel sur lequel il s\'exécute. Vous avez sélectionné $selectedProduct. Flasher la mauvaise cible peut rendre le Backpack inutilisable. Voulez-vous vraiment forcer le flash ?';
   }
 
   @override
@@ -636,23 +638,23 @@ class AppLocalizationsFr extends AppLocalizations {
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
+    return 'Ce Backpack signale la cible de micrologiciel $deviceTarget, que l\'application ne reconnaît pas. Les Backpacks encore dotés de leur micrologiciel d\'usine signalent souvent leur propre nom, c\'est donc fréquent lors du premier flash. Assurez-vous que $selectedProduct correspond bien à votre matériel avant de flasher.';
   }
 
   @override
   String get forceFlashLabel => 'FORCER LE FLASH';
 
   @override
-  String get useConnectedDeviceLabel => 'Use Connected Device';
+  String get useConnectedDeviceLabel => 'Utiliser l\'appareil connecté';
 
   @override
   String connectedDeviceTargetHint(String targetName) {
-    return 'Connected device: $targetName';
+    return 'Appareil connecté : $targetName';
   }
 
   @override
   String targetAutoUpdatedSnackbar(String targetName) {
-    return 'Target set to $targetName for the connected device';
+    return 'Cible définie sur $targetName pour l\'appareil connecté';
   }
 
   @override
@@ -794,8 +796,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count versions',
-      one: '1 version',
+      other: '$count versions pour chacun des micrologiciels RX/TX et Backpack',
+      one: '1 version pour le micrologiciel RX/TX et Backpack',
     );
     return '$_temp0';
   }

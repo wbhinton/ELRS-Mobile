@@ -1,69 +1,95 @@
-# 教程
+# 演练
 
 ## 阶段 1：缓存固件
-1. **连接到互联网：** 确保您的手机已连接到互联网（例如，家庭 Wi-Fi 或移动网络）。
-2. **打开固件管理器：** 在应用程序中导航到 Firmware Manager。
-3. **下载版本：** 点击您所需 ExpressLRS release 旁边的下载图标。这会将所需的 firmware targets 和 hardware definitions 安全地缓存到您的手机上，以实现 100% 离线使用。
+1. **连接互联网：** 确保您的手机已连接到互联网（例如家庭 Wi-Fi 或移动网络）。
+2. **打开固件管理器：** 在应用中导航至“固件管理器 (Firmware Manager)”。
+3. **下载发行版：** 点击您所需的 ExpressLRS 发行版旁边的下载图标。这会将所需的固件目标和硬件定义安全地缓存到您的手机上，以便完全离线使用。
+4. **Backpack 固件：** 要刷写 Backpack，请打开固件管理器中的 **Backpack** 选项卡，并以相同的方式下载 Backpack 发行版。
 
 ## 阶段 2：连接到您的设备
-1. **开启设备电源：** 开启您的 ExpressLRS Receiver (RX) 或 Transmitter (TX) 的电源。
-2. **等待热点：** 等待设备进入 Wi-Fi Hotspot Mode（由快速闪烁的 LED 指示）。
-3. **连接到热点：** 使用密码 `expresslrs` 将您手机的 Wi-Fi 连接到 `ExpressLRS RX` 或 `ExpressLRS TX` 网络。
-* **注意：** ELRS Mobile 本机处理强制路由，确保您的手机不会悄悄切换回 5G/LTE。
+1. **设备通电：** 给您的 ExpressLRS 接收机 (RX) 或发射机 (TX) 通电。
+2. **等待热点：** 等待设备进入 Wi-Fi 热点模式（由快速闪烁的 LED 指示）。
+3. **连接热点：** 使用密码 `expresslrs` 将手机的 Wi-Fi 连接到 `ExpressLRS RX` 或 `ExpressLRS TX` 网络。
+* **注意：** ELRS Mobile 原生处理强制路由，确保您的手机不会静默切回 5G/LTE。
 
 ## 阶段 3：刷写固件
-1. **导航到刷写设备：** 从主 Dashboard，选择 **Flash Device**。
-2. **目标选择：** 使用级联下拉菜单选择 vendor 和特定的 hardware target。
-3. **版本选择：** 从您的 offline repository 中选择一个可用的 firmware version。
-4. **配置与配置文件：** 选择或创建一个 **Flashing Profile**（例如，“My Quads”、“Race Spec”）来加载您的 custom credentials。应用程序会将 Wi-Fi SSID、Wi-Fi Password、Binding Phrase、Regulatory Domain 和 Auto-On intervals 保存在这些命名 profiles 中，这样您在切换不同 setups 时就无需重新输入它们。
-5. **构建与刷写：** 点击 **FLASH**。系统会使用您的 local credentials 修补 binary 并上传。
-* **重要：** 在拔掉电源之前，务必等待 success confirmation 并且设备 LED 恢复闪烁！
+1. **导航至刷写设备：** 从主仪表盘 (Dashboard) 中选择**刷写设备 (Flash Device)**。
+2. **选择目标：** 使用级联下拉菜单选择厂商和具体的硬件目标。
+3. **选择版本：** 从您的离线仓库中选择一个可用的固件版本。
+4. **配置与配置文件：** 选择或创建一个**刷写配置文件 (Flashing Profile)**（例如“我的穿越机 (My Quads)”、“比赛规格 (Race Spec)”）以加载您的自定义凭据。应用程序会将 Wi-Fi SSID、Wi-Fi 密码、绑定短语 (Binding Phrase)、监管域 (Regulatory Domain) 以及自动开启间隔保存在这些命名配置文件中，这样您在不同设置之间切换时就不需要重新输入它们。
+5. **构建并刷写：** 点击 **FLASH**。系统会使用您的本地凭据为二进制文件打补丁并将其上传。
+* **至关重要：** 拔掉电源之前，务必等待成功提示以及设备 LED 恢复闪烁！
+
+## 刷写 Backpack
+1. **下载 Backpack 固件：** 在联网状态下，从固件管理器的 **Backpack** 选项卡下载 Backpack 发行版（1.5.0 或更新版本）。
+2. **启动 Backpack 的 Wi-Fi：** 每种 Backpack 类型的热点启动方式各不相同。在刷写屏幕上，切换到 **Backpack**，选择您的 **Backpack 类型 (Backpack Type)**，然后点击**如何连接到我的 Backpack？(How do I connect to my Backpack?)** 查看步骤。
+3. **加入 Backpack 的热点：** 使用密码 `expresslrs` 将您的手机连接到 Backpack 自己的网络（例如 `ExpressLRS TX Backpack`）。应用会找到 Backpack 并将刷写屏幕切换到 Backpack 模式。
+4. **选择目标和版本：** 选择您的 Backpack 的厂商和产品，以及下载的 Backpack 版本。
+5. **刷写：** 点击 **FLASH**。来自活动配置文件的绑定短语、Wi-Fi 网络及密码以及 Wi-Fi 自动开启间隔会内置到 Backpack 固件中，正如 ExpressLRS Web Flasher 所做的那样。
 
 ---
 
-# 常见问题
+# 常见问题 (FAQ)
 
-## 刷写固件需要互联网连接或蜂窝服务吗？
-不需要。ELRS Mobile 具有 **100% 离线刷写** 功能。只要您之前在家用 Wi-Fi 环境下通过 Firmware Manager 下载了 firmware version，应用程序就可以完全离线地动态组装和刷写 firmware。
+## 刷写固件需要互联网连接或蜂窝网络吗？
+不需要。ELRS Mobile 具备**100% 离线刷写**功能。只要您之前在连接家庭 Wi-Fi 时通过固件管理器下载过固件版本，应用就可以在完全离线的情况下动态组装并刷写固件。
 
-## 什么是 Flashing Profiles 以及如何使用它们？
-Flashing Profiles 允许您保存和切换多个 flashing configurations（例如，“My Quads”、“Stock / Factory Reset”、“Race Spec”）。每个 profile 都安全地存储其自己的 binding phrase、Wi-Fi SSID、Wi-Fi password、regulatory domains 和 Wi-Fi auto-on interval。
+## 我可以使用 ELRS Mobile 刷写我的 ExpressLRS Backpack 吗？
+可以。ELRS Mobile 支持通过 Wi-Fi 刷写所有四种 Backpack 类型：**TX Backpacks**（内置于许多遥控器和 TX 模块中）、**VRx Backpacks**（眼镜和图传接收机，例如 HDZero Goggles）、**Timer Backpacks**（RotorHazard 比赛计时器）和 **AAT Backpacks**（天线追踪器）。支持 1.5.0 及更高版本的 Backpack 发行版，并且像接收机固件一样，它们可以在家里下载并在场地离线刷写。
 
-如何使用它们：
-1. 在 **Configuration Options** 卡中的“Flashing Profile”下拉菜单旁边，点击 **+** (添加) 图标。
-2. 命名您的新 profile 并自定义 settings。编辑会即时 auto-saved。
-3. 从下拉菜单中选择任何 profile 以自动 swap 所有 parameters。
-4. 要删除一个 profile，请选择它并点击垃圾桶/删除图标（必须至少有两个 profile 才能删除一个）。
+## 如何将我的 Backpack 置于 Wi-Fi 模式？
+每个 Backpack 都会加入其自己的热点，密码为 `expresslrs`：
+* **TX Backpack：** 在遥控器的 ExpressLRS Lua 脚本中，打开 **WiFi Connectivity** 并选择 **Enable Backpack WiFi**。加入 `ExpressLRS TX Backpack`。
+* **VRx Backpack：** 在眼镜或图传接收机开机并与您的 TX 绑定后，在 Lua 脚本中打开 **WiFi Connectivity** 并选择 **Enable VRx WiFi**。加入 `ExpressLRS VRx Backpack`。
+* **Timer Backpack：** 在 RotorHazard 中，打开 ExpressLRS Backpack 插件设置并选择 **Start Backpack WiFi**。加入 `ExpressLRS Timer Backpack`。
+* **AAT Backpack：** 按一下 AAT Backpack 上的按钮，直到其屏幕显示“Wifi mode”。加入 `ExpressLRS AAT Backpack`。
 
-## 刷写我的 ESP8285 接收机时收到“空间不足”错误。
-ESP8285 芯片（如许多 AIO 板上发现的）只有 1MB 的总物理存储空间。通过 Wi-Fi 直接更新到 major release（例如从 3.x 到 4.x）可能会耗尽 dual-partition space，因为传入文件太大，无法与当前运行的 firmware 一起 unpack。
+**注意：** 对于 TX Backpack，请勿加入 `ExpressLRS TX`。该网络属于发射机本身，它无法更新 Backpack。
 
-**如何解决：** 首先，将您的 receiver 刷写到 intermediate version（例如 **3.6.3**）。一旦它运行了 leaner 3.6.3 firmware，您将有足够的 partition space 成功刷写到您所需的 4.0 target。或者，在 Settings 中启用 **Expert Mode**，将构建的 binary 本地保存，并通过有线 Betaflight Passthrough 连接手动刷写。
+## 应用提示我的设备不是 Backpack（或者不是接收机/发射机）。
+Backpack 是一个带有自身固件的独立 Wi-Fi 芯片。Backpack 固件会让接收机或发射机无法使用，反之亦然，因此应用拒绝向错误的设备发送任何一方。它还会检查固件是否适用于所连接的 Backpack 类型。请确保您的手机已加入正确的 mesma 热点，并且 **RX/TX | Backpack** 开关和 Backpack 类型与您正在刷写的设备相匹配。
 
-## 我的 radio 的 ExpressLRS Lua 脚本在哪里可以找到？
-ELRS Mobile 内置了通用的、version-agnostic Lua script！要获取它：
-1. 进入 **Settings** 并打开 **Expert Mode**。
+## 我的 Backpack 报告了一个应用无法识别的目标名称。
+许多仍在出厂固件上的 Backpack 会报告它们自己的目标名称，因此这在第一次刷写时很常见。应用会要求您进行确认，而不是阻止刷写。请检查您所选的厂商和产品是否为您的实际硬件，然后继续。
+
+## 什么是刷写配置文件，如何使用它们？
+刷写配置文件允许您保存并在多个刷写配置之间切换（例如“我的Quads”、“库存/恢复出厂设置”、“比赛规格”）。每个配置文件都安全地存储其自己的绑定短语、Wi-Fi SSID、Wi-Fi 密码、监管域和 Wi-Fi 自动开启间隔。
+
+使用方法：
+1. 点击**配置选项 (Configuration Options)** 卡片中“刷写配置文件”下拉菜单旁边的 **+**（添加）图标。
+2. 命名您的新配置文件并自定义设置。修改会立即自动保存。
+3. 从下拉菜单中选择任何配置文件以自动切换所有参数。
+4. 要删除配置文件，请选中它并点击垃圾桶/删除图标（必须至少有两个配置文件才能删除一个）。
+
+## 刷写我的 ESP8285 接收机时出现“空间不足 (Not enough space)”错误。
+ESP8285 芯片（例如许多 AIO 飞控板上的芯片）总共只有 1MB 的物理存储空间。通过 Wi-Fi 直接更新到大版本（例如从 3.x 到 4.x）可能会耗尽双分区空间，因为传入的文件太大，无法与当前运行的固件一起解包。
+
+**如何修复：** 首先，将您的接收机刷写到中间版本（例如 **3.6.3**）。一旦它运行精简的 3.6.3 固件，您将有足够的分区空间成功刷写到您所需的 4.0 目标。或者，在设置中启用**专家模式 (Expert Mode)**，在本地保存构建好的二进制文件，并通过有线 Betaflight Passthrough 连接手动刷写它。
+
+## 在哪里可以找到适用于我遥控器的 ExpressLRS Lua 脚本？
+ELRS Mobile 内置了通用的、与版本无关的 Lua 脚本！获取方法：
+1. 前往**设置 (Settings)** 并开启**专家模式 (Expert Mode)**。
 2. 点击 **Export ELRS Lua Script**。
-3. 这会将 `elrs.lua` 直接保存到您手机的 local storage。打开您的 radio 并通过 USB 将其插入您的手机，请务必在您的 radio 上选择“USB Storage”模式，并使用手机的文件管理器将文件传输到您的 `SCRIPTS/TOOLS` 文件夹中。
+3. 这会将 `elrs.lua` 直接保存到您手机的本地存储中。打开您的遥控器并通过 USB 将其插入手机，确保在遥控器上选择“USB 存储”模式，并使用手机的文件管理器将文件传输到您的 `SCRIPTS/TOOLS` 文件夹中。
 
-**注意：** 在使用新 script 之前，您需要从 radio 的 SD card 中删除任何以前版本的 elrs.lua script（例如 elrs_v2.lua、elrs_v3.lua 等）。
+**Note:** 在使用新脚本之前，您需要从遥控器的 SD 卡中删除任何旧版本的 elrs.lua 脚本（例如 elrs_v2.lua、elrs_v3.lua 等）。
 
-## 如果刷写失败，我的设备无响应怎么办？
-如果您的设备在刷写失败后无响应，您可以轻松恢复它：
-1. 在通过 USB 插入设备时按住设备上的 BOOT 按钮，以进入 bootloader mode。
-2. 使用计算机和 ELRS Web Flasher 通过有线 USB/UART 连接重新刷写设备。
-3. 对于支持 Wi-Fi 的设备，您也可以按住 BOOT
+## 如果刷写失败导致设备无响应怎么办？
+如果您的设备在刷写失败后没有响应，您可以轻松恢复它：
+1. 通过 USB 插入设备时按住设备上的 BOOT 按钮以进入引导加载程序模式。
+2. 使用电脑和 ELRS Web Flasher 通过有线 USB/UART 连接重新刷写设备。
+3. 对于支持 Wi-Fi 的设备，您也可以按住 BOOT 
 
-**注意：** 在 Resources Tab 上有一个视频链接展示了如何操作。
+**注意：**“资源”选项卡上有一个视频链接，演示了如何操作。
 
-## 我可以将 firmware 文件保存到手机而不刷写它吗？
-是的。通过进入 **Settings** 并启用 **Expert Mode**，您将解锁将组装好的 firmware binary 直接保存到您的 mobile device 的 local storage，而不是立即通过 Over-The-Air (OTA) 刷写它。
+## 我可以将固件文件保存到手机而不刷写它吗？
+可以。通过进入**设置**并启用**Expert Mode**，您可以解锁直接将组装好的固件二进制文件保存到移动设备本地存储的能力，而不是立即通过空中无线 (OTA) 刷写它。
 
-这在您希望使用专用 hardware programmer（例如 STLink 或 FTDI adapter）手动刷写设备时特别有用。
+如果您想使用专用的硬件编程器（例如 STLink 或 FTDI 适配器）手动刷写设备，这会特别有用。
 
-## 我收到“Target Mismatch”错误。我该怎么办？
-当您在应用程序中选择的 hardware target 与设备上当前运行的 firmware 的 target 不匹配时，就会发生 target mismatch 错误。
+## 我遇到了“目标不匹配 (Target Mismatch)”错误。我该怎么办？
+当您在应用中选择的硬件目标与当前在设备上运行的固件目标不匹配时，就会发生目标不匹配错误。
 
-为了防止 accidental damage，如果检测到 mismatch，应用程序将警告您。但是，如果您确定所选的 target 是正确的（例如，如果您正在将设备转换为不同的 firmware variant 或纠正之前 incorrect flash），您可以在 mismatch dialog 中点击 **FORCE FLASH** 以 override the check 并proceed with the flash。
+为了防止意外损坏，如果检测到不匹配，应用会向您发出警告。但是，如果您确信所选的目标是正确的（例如，如果您正在将设备转换为不同的固件变体或纠正先前错误的刷写），您可以在不匹配对话框中点击 **FORCE FLASH** 以覆盖检查并继续刷写。
 
-<!-- source_hash: 4de4fb02852e8f160449fd60465b7888 -->
+<!-- source_hash: b979e04d58b9307fc2389f7a85824aee -->

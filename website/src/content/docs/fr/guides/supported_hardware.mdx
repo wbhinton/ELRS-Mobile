@@ -18,17 +18,18 @@ import HardwareList from '~/components/HardwareList.astro';
     <ul class="space-y-2 text-sm text-text-muted list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> Toutes les cibles ESP8285, ESP32, ESP32-C3 et ESP32-S3</li>
       <li class="flex gap-2"><span>•</span> Récepteurs et émetteurs compatibles Wi-Fi</li>
-      <li class="flex gap-2"><span>•</span> Versions d'ELRS 3.3.x et 4.x</li>
+      <li class="flex gap-2"><span>•</span> Versions ELRS 3.3.x et 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpacks (TX, VRx, Timer, AAT), firmware Backpack 1.5.0 et supérieur</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
     <div class="flex items-center gap-2 mb-3 text-white/70">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>
-      <h3 class="text-lg font-bold m-0 italic">Non pris en charge (en cours)</h3>
+      <h3 class="text-lg font-bold m-0 italic">Non pris en charge (En cours de développement)</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> Cibles STM32 nécessitant un flashage série STLink</li>
-      <li class="flex gap-2"><span>•</span> Méthodes de flashage Betaflight Passthrough</li>
+      <li class="flex gap-2"><span>•</span> Méthodes de flashage par passthrough Betaflight</li>
       <li class="flex gap-2"><span>•</span> Connexions USB/Série directes sur iOS</li>
     </ul>
   </div>
@@ -38,12 +39,14 @@ import HardwareList from '~/components/HardwareList.astro';
 
 ## Appareils pris en charge
 
+Pour les ExpressLRS Backpacks, l'application répertorie les cibles Backpack publiées dans la version de Backpack que vous téléchargez ; voir [Flashing a Backpack](/user_guide#flashing-a-backpack).
+
 <HardwareList />
 
 ---
 
 ## Binaires testés
-L'assembleur de firmware interne a été vérifié fonctionnellement par rapport aux sorties du compilateur officiel ExpressLRS pour les cibles suivantes :
+L'assembleur de firmware interne a été vérifié fonctionnellement par rapport aux sorties du compilateur ExpressLRS officiel pour les cibles suivantes :
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ L'assembleur de firmware interne a été vérifié fonctionnellement par rapport
   <div class="break-inside-avoid px-2 py-1">• Squid Stick dongle V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}

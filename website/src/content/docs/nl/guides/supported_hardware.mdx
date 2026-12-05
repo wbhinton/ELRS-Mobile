@@ -1,5 +1,5 @@
 ---
-title: "Ondersteunde hardware"
+title: "Ondersteunde Hardware"
 slug: nl/supported_hardware
 sidebar:
   order: 4
@@ -7,7 +7,7 @@ sidebar:
 
 import HardwareList from '~/components/HardwareList.astro';
 
-## Ondersteunde platforms
+## Ondersteunde Platformen
 
 <div class="not-content grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
   <div class="p-5 rounded-2xl bg-primary/5 border border-primary/20 backdrop-blur-sm">
@@ -17,8 +17,9 @@ import HardwareList from '~/components/HardwareList.astro';
     </div>
     <ul class="space-y-2 text-sm text-text-muted list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> Alle ESP8285, ESP32, ESP32-C3 en ESP32-S3 targets</li>
-      <li class="flex gap-2"><span>•</span> Wi-Fi-compatibele ontvangers en zenders</li>
+      <li class="flex gap-2"><span>•</span> Wi-Fi-geschikte ontvangers en zenders</li>
       <li class="flex gap-2"><span>•</span> ELRS Versies 3.3.x en 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpacks (TX, VRx, Timer, AAT), Backpack firmware 1.5.0 en newer</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
@@ -28,22 +29,24 @@ import HardwareList from '~/components/HardwareList.astro';
     </div>
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> STM32 targets die seriële STLink-flashing vereisen</li>
-      <li class="flex gap-2"><span>•</span> Betaflight Passthrough flashing methodes</li>
-      <li class="flex gap-2"><span>•</span> Directe USB/Seriële verbindingen op iOS</li>
+      <li class="flex gap-2"><span>•</span> Betaflight Passthrough flashing-methoden</li>
+      <li class="flex gap-2"><span>•</span> Directe USB/Serial-verbindingen op iOS</li>
     </ul>
   </div>
 </div>
 
 ---
 
-## Ondersteunde apparaten
+## Ondersteunde Apparaten
+
+Voor ExpressLRS Backpacks toont de app de Backpack targets die zijn gepubliceerd in de Backpack-release die je downloadt; zie [Een Backpack flashen](/user_guide#flashing-a-backpack).
 
 <HardwareList />
 
 ---
 
-## Geteste binaire bestanden
-De interne firmware-assembler is functioneel geverifieerd tegen de officiële ExpressLRS compiler-outputs voor de volgende targets:
+## Geteste Binaries
+De interne firmware-assembler is functioneel geverifieerd tegen de officiële ExpressLRS-compileroutputs voor de volgende targets:
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ De interne firmware-assembler is functioneel geverifieerd tegen de officiële Ex
   <div class="break-inside-avoid px-2 py-1">• Squid Stick dongle V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}

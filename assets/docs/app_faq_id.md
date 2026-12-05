@@ -1,69 +1,95 @@
 # Panduan
 
-## Fase 1: Mengunduh Firmware ke Cache
-1. **Terhubung ke Internet:** Pastikan ponsel Anda terhubung ke internet (misalnya, wifi rumah atau jaringan seluler).
-2. **Buka Firmware Manager:** Arahkan ke Firmware Manager di aplikasi.
-3. **Unduh Rilis:** Ketuk ikon unduh di sebelah rilis ExpressLRS yang Anda inginkan. Ini akan dengan aman menyimpan target firmware dan definisi hardware yang diperlukan di ponsel Anda untuk penggunaan offline 100%.
+## Tahap 1: Menyimpan Cache Firmware
+1. **Sambungkan ke Internet:** Pastikan ponsel Anda terhubung ke internet (misalnya, wifi rumah atau jaringan seluler).
+2. **Buka Firmware Manager:** Navigasikan ke Firmware Manager di dalam aplikasi.
+3. **Unduh Rilis:** Ketuk ikon unduh di sebelah rilis ExpressLRS yang Anda inginkan. Ini akan menyimpan cache target firmware yang diperlukan dan definisi perangkat keras secara aman di ponsel Anda untuk penggunaan 100% offline.
+4. **Firmware Backpack:** Untuk mem-flash Backpack, buka tab **Backpack** di Firmware Manager dan unduh rilis Backpack dengan cara yang sama.
 
-## Fase 2: Menghubungkan ke Perangkat Anda
+## Tahap 2: Menghubungkan ke Perangkat Anda
 1. **Nyalakan Perangkat:** Nyalakan ExpressLRS Receiver (RX) atau Transmitter (TX) Anda.
-2. **Tunggu Hotspot:** Tunggu perangkat masuk ke Mode Wi-Fi Hotspot (ditunjukkan oleh LED yang berkedip cepat).
-3. **Hubungkan ke Hotspot:** Hubungkan Wi-Fi ponsel Anda ke jaringan `ExpressLRS RX` atau `ExpressLRS TX` menggunakan kata sandi `expresslrs`.
-* **Catatan:** ELRS Mobile secara native menangani forced routing, memastikan ponsel Anda tidak secara diam-diam beralih kembali ke 5G/LTE.
+2. **Tunggu Hotspot:** Tunggu perangkat masuk ke Mode Hotspot Wi-Fi (ditunjukkan oleh LED yang berkedip cepat).
+3. **Hubungkan ke Hotspot:** Sambungkan Wi-Fi ponsel Anda ke jaringan `ExpressLRS RX` atau `ExpressLRS TX` menggunakan kata sandi `expresslrs`.
+* **Catatan:** ELRS Mobile secara native menangani perutean paksa, memastikan ponsel Anda tidak diam-diam beralih kembali ke 5G/LTE.
 
-## Fase 3: Melakukan Flash Firmware
-1. **Arahkan ke Flash Device:** Dari Dashboard utama, pilih **Flash Device**.
-2. **Pemilihan Target:** Gunakan dropdown bertingkat untuk memilih vendor dan target hardware spesifik.
+## Tahap 3: Mem-flash Firmware
+1. **Navigasikan ke Flash Device:** Dari Dashboard utama, pilih **Flash Device**.
+2. **Pemilihan Target:** Gunakan dropdown bertingkat untuk memilih vendor dan target perangkat keras tertentu.
 3. **Pemilihan Versi:** Pilih versi firmware yang tersedia dari repositori offline Anda.
-4. **Konfigurasi & Profil:** Pilih atau buat **Flashing Profile** (misalnya, "My Quads", "Race Spec") untuk memuat kredensial kustom Anda. Aplikasi menyimpan Wi-Fi SSID, Wi-Fi Password, Binding Phrase, Regulatory Domain, dan Auto-On intervals dalam profil-profil bernama ini sehingga Anda tidak perlu memasukkannya kembali saat beralih di antara pengaturan yang berbeda.
-5. **Build & Flash:** Ketuk **FLASH**. Sistem akan menambal binary dengan kredensial lokal Anda dan mengunggahnya.
-* **Penting:** Selalu tunggu konfirmasi keberhasilan dan hingga LED perangkat kembali berkedip sebelum mencabutnya!
+4. **Konfigurasi & Profil:** Pilih atau buat **Flashing Profile** (misalnya, "My Quads", "Race Spec") untuk memuat kredensial kustom Anda. Aplikasi ini mempertahankan Wi-Fi SSID, Wi-Fi Password, Binding Phrase, Regulatory Domain, dan interval Auto-On di dalam profil bernama ini sehingga Anda tidak perlu memasukkannya kembali saat beralih di antara pengaturan yang berbeda.
+5. **Build & Flash:** Ketuk **FLASH**. Sistem menambal file biner dengan kredensial lokal Anda dan mengunggahnya.
+* **Penting:** Selalu tunggu konfirmasi sukses dan LED perangkat mulai berkedip kembali sebelum mencabut kabel!
+
+## Mem-flash Backpack
+1. **Unduh Firmware Backpack:** Saat online, unduh rilis Backpack (1.5.0 atau lebih baru) dari tab **Backpack** di Firmware Manager.
+2. **Mulai Wi-Fi Backpack:** Setiap jenis Backpack memulai hotspot-nya secara berbeda. Pada layar Flash, beralihlah ke **Backpack**, pilih **Backpack Type** Anda, dan ketuk **How do I connect to my Backpack?** untuk melihat langkah-langkahnya.
+3. **Gabung ke Hotspot Backpack:** Hubungkan ponsel Anda ke jaringan Backpack itu sendiri (misalnya `ExpressLRS TX Backpack`) dengan kata sandi `expresslrs`. Aplikasi akan menemukan Backpack dan mengalihkan layar Flash ke mode Backpack.
+4. **Pilih Target dan Versi:** Pilih vendor dan produk dari Backpack Anda, serta versi Backpack yang telah diunduh.
+5. **Flash:** Ketuk **FLASH**. Binding phrase, jaringan Wi-Fi dan kata sandi, serta interval auto-on Wi-Fi dari profil aktif akan dimasukkan ke dalam firmware Backpack, seperti yang dilakukan oleh ExpressLRS Web Flasher.
 
 ---
 
-# Pertanyaan yang Sering Diajukan (FAQ)
+# FAQ
 
-## Apakah saya memerlukan koneksi internet atau layanan seluler untuk melakukan flash firmware?
-Tidak. ELRS Mobile menawarkan **100% Offline Flashing**. Selama Anda sebelumnya telah mengunduh versi firmware melalui Firmware Manager saat terhubung ke Wi-Fi rumah, aplikasi dapat secara dinamis merakit dan melakukan flash firmware sepenuhnya secara offline.
+## Apakah saya memerlukan koneksi internet atau layanan seluler untuk mem-flash firmware?
+Tidak. ELRS Mobile dilengkapi fitur **100% Offline Flashing**. Selama Anda sebelumnya telah mengunduh versi firmware melalui Firmware Manager saat terhubung ke Wi-Fi rumah, aplikasi dapat merakit dan mem-flash firmware secara dinamis sepenuhnya secara offline.
 
-## Apa itu Flashing Profile dan bagaimana cara menggunakannya?
-Flashing Profiles memungkinkan Anda untuk menyimpan dan beralih di antara beberapa konfigurasi flashing (misalnya, "My Quads", "Stock / Factory Reset", "Race Spec"). Setiap profil menyimpan frase pengikatan (binding phrase), Wi-Fi SSID, kata sandi Wi-Fi, domain regulasi, dan interval auto-on Wi-Fi-nya sendiri dengan aman.
+## Bisakah saya mem-flash ExpressLRS Backpack dengan ELRS Mobile?
+Ya. ELRS Mobile mem-flash keempat jenis Backpack melalui Wi-Fi: **TX Backpacks** (terintegrasi di banyak radio dan modul TX), **VRx Backpacks** (goggles dan penerima video, seperti HDZero Goggles), **Timer Backpacks** (pengatur waktu balapan RotorHazard) dan **AAT Backpacks** (pelacak antena). Rilis Backpack dari versi 1.5.0 ke atas didukung, dan seperti firmware receiver, mereka dapat diunduh di rumah dan di-flash secara offline di lapangan.
 
-Untuk menggunakannya:
-1. Ketuk ikon **+** (Tambah) di sebelah dropdown "Flashing Profile" di kartu **Configuration Options**.
-2. Beri nama profil baru Anda dan sesuaikan pengaturannya. Perubahan akan otomatis tersimpan secara instan.
-3. Pilih profil mana pun dari dropdown untuk secara otomatis menukar semua parameter.
-4. Untuk menghapus profil, pilih dan ketuk ikon sampah/hapus (Anda harus memiliki setidaknya dua profil untuk menghapus satu).
+## Bagaimana cara memasukkan Backpack saya ke mode Wi-Fi?
+Setiap Backpack terhubung ke hotspot-nya sendiri dengan kata sandi `expresslrs`:
+* **TX Backpack:** Di dalam skrip Lua ExpressLRS pada radio Anda, buka **WiFi Connectivity** dan pilih **Enable Backpack WiFi**. Bergabunglah ke `ExpressLRS TX Backpack`.
+* **VRx Backpack:** Dengan goggles atau penerima video menyala dan terikat (bound) ke TX Anda, buka **WiFi Connectivity** di skrip Lua dan pilih **Enable VRx WiFi**. Bergabunglah ke `ExpressLRS VRx Backpack`.
+* **Timer Backpack:** Di RotorHazard, buka pengaturan plugin ExpressLRS Backpack dan pilih **Start Backpack WiFi**. Bergabunglah ke `ExpressLRS Timer Backpack`.
+* **AAT Backpack:** Tekan tombol pada AAT Backpack sekali, hingga layarnya menampilkan "Wifi mode". Bergabunglah ke `ExpressLRS AAT Backpack`.
 
-## Saya mendapatkan kesalahan "Not enough space" saat melakukan flash receiver ESP8285 saya.
-Chip ESP8285 (seperti yang ditemukan pada banyak papan AIO) hanya memiliki total penyimpanan fisik 1MB. Memperbarui langsung ke rilis mayor (seperti dari 3.x ke 4.x) melalui Wi-Fi dapat kehabisan ruang partisi ganda karena file yang masuk terlalu besar untuk di-unpack bersamaan dengan firmware yang sedang berjalan.
+**Catatan:** Untuk TX Backpack, jangan bergabung ke `ExpressLRS TX`. Jaringan tersebut milik transmitter itu sendiri, dan tidak dapat memperbarui Backpack.
 
-**Cara mengatasi:** Pertama, lakukan flash receiver Anda ke versi menengah (seperti **3.6.3**). Setelah menjalankan firmware 3.6.3 yang lebih ringan, Anda akan memiliki cukup ruang partisi untuk berhasil melakukan flash ke target 4.0 yang Anda inginkan. Alternatifnya, aktifkan **Expert Mode** di Settings, simpan built binary secara lokal, dan lakukan flash secara manual melalui koneksi Betaflight Passthrough berkabel.
+## Aplikasi mengatakan perangkat saya bukan Backpack (atau bukan receiver/transmitter).
+Backpack adalah chip Wi-Fi terpisah dengan firmwarenya sendiri. Firmware Backpack akan membuat receiver atau transmitter tidak dapat digunakan, dan firmware receiver/transmitter akan melakukan hal yang sama pada Backpack, sehingga aplikasi menolak mengirimkan keduanya ke perangkat yang salah. Aplikasi ini juga memeriksa apakah firmware tersebut sesuai dengan jenis Backpack yang terhubung. Pastikan ponsel Anda terhubung ke hotspot yang benar, dan tombol **RX/TX | Backpack** serta Backpack Type cocok dengan perangkat yang sedang Anda flash.
 
-## Di mana saya menemukan script ExpressLRS Lua untuk radio saya?
-ELRS Mobile hadir dengan script Lua universal yang tidak tergantung versi yang sudah terpasang di dalamnya! Untuk mendapatkannya:
+## Backpack saya melaporkan nama target yang tidak dikenali oleh aplikasi.
+Banyak Backpack yang masih menggunakan firmware pabrik melaporkan nama target mereka sendiri, jadi ini biasa terjadi pada flash pertama. Aplikasi meminta Anda untuk mengonfirmasi alih-alih memblokir proses flash. Periksa apakah vendor dan produk yang Anda pilih adalah perangkat keras yang sebenarnya, lalu lanjutkan.
+
+## Apa itu Flashing Profiles dan bagaimana cara menggunakannya?
+Flashing Profiles memungkinkan Anda untuk menyimpan dan beralih di antara beberapa konfigurasi flashing (misalnya, "My Quads", "Stock / Factory Reset", "Race Spec"). Setiap profil menyimpan binding phrase, Wi-Fi SSID, Wi-Fi password, regulatory domains, dan interval auto-on Wi-Fi secara aman.
+
+Cara menggunakannya:
+1. Ketuk ikon **+** (Tambah) di sebelah dropdown "Flashing Profile" pada kartu **Configuration Options**.
+2. Beri nama profil baru Anda dan sesuaikan pengaturan. Perubahan disimpan secara otomatis dan instan.
+3. Pilih profil apa pun dari dropdown untuk secara otomatis menukar semua parameter.
+4. Untuk menghapus profil, pilih profil tersebut dan ketuk ikon tempat sampah/hapus (harus memiliki setidaknya dua profil untuk menghapus salah satunya).
+
+## Saya mendapatkan error "Not enough space" saat mem-flash ESP8285 receiver saya.
+Chip ESP8285 (seperti yang ditemukan pada banyak board AIO) hanya memiliki total penyimpanan fisik 1MB. Melakukan pembaruan langsung ke rilis mayor (seperti dari 3.x ke 4.x) melalui Wi-Fi dapat kehabisan ruang dual-partisi karena file yang masuk terlalu besar untuk diekstrak berdampingan dengan firmware yang sedang berjalan.
+
+**Cara memperbaiki:** Pertama, flash receiver Anda ke versi intermediet (seperti **3.6.3**). Setelah menjalankan firmware 3.6.3 yang lebih ringan, Anda akan memiliki cukup ruang partisi untuk berhasil mem-flash ke target 4.0 yang Anda inginkan. Sebagai alternatif, aktifkan **Expert Mode** di Pengaturan, simpan file biner yang telah di-build secara lokal, dan flash secara manual melalui koneksi kabel Betaflight Passthrough.
+
+## Di mana saya dapat menemukan skrip Lua ExpressLRS untuk radio saya?
+ELRS Mobile dilengkapi dengan skrip Lua universal yang tidak bergantung pada versi! Untuk mendapatkannya:
 1. Buka **Settings** dan aktifkan **Expert Mode**.
 2. Ketuk **Export ELRS Lua Script**.
-3. Ini menyimpan `elrs.lua` langsung ke penyimpanan lokal ponsel Anda. Nyalakan radio Anda dan sambungkan ke ponsel Anda melalui USB, pastikan untuk memilih mode "USB Storage" di radio Anda dan transfer file ke folder `SCRIPTS/TOOLS` Anda menggunakan pengelola file ponsel Anda.
+3. Ini akan menyimpan `elrs.lua` langsung ke penyimpanan lokal ponsel Anda. Nyalakan radio Anda dan colokkan ke ponsel Anda via USB, pastikan untuk memilih mode "USB Storage" pada radio Anda dan transfer file ke folder `SCRIPTS/TOOLS` menggunakan pengelola file ponsel Anda.
 
-**Catatan:** Anda perlu menghapus versi sebelumnya dari script elrs.lua (misalnya, elrs_v2.lua, elrs_v3.lua, dll) dari kartu SD radio Anda sebelum menggunakan script baru.
+**Note:** Anda perlu menghapus versi sebelumnya dari skrip elrs.lua (misalnya elrs_v2.lua, elrs_v3.lua, dll) dari kartu SD radio Anda sebelum menggunakan skrip baru.
 
-## Bagaimana jika proses flash gagal dan perangkat saya menjadi tidak responsif?
-Jika perangkat Anda tidak responsif setelah flash yang gagal, Anda dapat dengan mudah memulihkannya:
-1. Tahan tombol BOOT pada perangkat saat mencolokkannya melalui USB untuk masuk ke mode bootloader.
-2. Gunakan komputer dan ELRS Web Flasher untuk melakukan re-flash perangkat melalui koneksi USB/UART berkabel.
-3. Untuk perangkat yang mendukung Wi-Fi, Anda juga bisa menahan BOOT
+## Bagaimana jika proses flash gagal dan perangkat saya tidak merespons?
+Jika perangkat Anda tidak merespons setelah proses flash yang gagal, Anda dapat memulihkannya dengan mudah:
+1. Tahan tombol BOOT pada perangkat saat mencolokkannya via USB untuk masuk ke mode bootloader.
+2. Gunakan komputer dan ELRS Web Flasher untuk mem-flash ulang perangkat melalui koneksi kabel USB/UART.
+3. Untuk perangkat yang mendukung Wi-Fi, Anda juga dapat menahan tombol BOOT.
 
-**Catatan:** Ada tautan video di Tab Sumber Daya yang menunjukkan cara melakukannya.
+**Catatan:** Terdapat tautan video di Tab Resources yang menunjukkan cara melakukan ini.
 
-## Bisakah saya menyimpan file firmware ke ponsel saya tanpa melakukan flash?
-Ya. Dengan masuk ke **Settings** dan mengaktifkan **Expert Mode**, Anda membuka kemampuan untuk menyimpan built binary firmware langsung ke penyimpanan lokal perangkat seluler Anda daripada langsung melakukan flash secara Over-The-Air (OTA).
+## Bisakah saya menyimpan file firmware ke ponsel saya tanpa mem-flash-nya?
+Ya. Dengan masuk ke **Settings** dan mengaktifkan **Expert Mode**, Anda membuka kemampuan untuk menyimpan file biner firmware yang telah dirakit langsung ke penyimpanan lokal perangkat seluler Anda alih-alih langsung mem-flash-nya secara Over-The-Air (OTA).
 
-Ini sangat berguna jika Anda ingin melakukan flash perangkat secara manual menggunakan programmer hardware khusus (seperti STLink atau adaptor FTDI).
+Ini sangat berguna jika Anda ingin mem-flash perangkat secara manual menggunakan programmer perangkat keras khusus (seperti adapter STLink atau FTDI).
 
-## Saya mendapatkan kesalahan "Target Mismatch". Apa yang harus saya lakukan?
-Kesalahan "Target Mismatch" terjadi ketika target hardware yang Anda pilih di aplikasi tidak cocok dengan target firmware yang sedang berjalan di perangkat.
+## Saya mendapatkan error "Target Mismatch". Apa yang harus saya lakukan?
+Error target mismatch terjadi ketika target perangkat keras yang Anda pilih di aplikasi tidak cocok dengan target firmware yang sedang berjalan di perangkat.
 
-Untuk mencegah kerusakan yang tidak disengaja, aplikasi akan memperingatkan Anda jika terdeteksi ketidakcocokan. Namun, jika Anda yakin bahwa target yang dipilih sudah benar (misalnya, jika Anda mengonversi perangkat ke varian firmware yang berbeda atau mengoreksi flash yang salah sebelumnya), Anda dapat mengetuk **FORCE FLASH** di dialog ketidakcocokan untuk mengesampingkan pemeriksaan dan melanjutkan proses flash.
+Untuk mencegah kerusakan yang tidak disengaja, aplikasi akan memperingatkan Anda jika ketidakcocokan terdeteksi. Namun, jika Anda yakin bahwa target yang dipilih sudah benar (misalnya, jika Anda mengonversi perangkat ke varian firmware yang berbeda atau memperbaiki flash yang salah sebelumnya), Anda dapat mengetuk **FORCE FLASH** pada dialog mismatch untuk mengabaikan pemeriksaan tersebut dan melanjutkan proses flash.
 
-<!-- source_hash: 4de4fb02852e8f160449fd60465b7888 -->
+<!-- source_hash: b979e04d58b9307fc2389f7a85824aee -->

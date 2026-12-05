@@ -61,39 +61,39 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noDeviceFoundHint =>
-      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
+      'เชื่อมต่อกับฮอตสปอต WiFi ของอุปกรณ์คุณ หรือใช้ WiFi วงเดียวกัน';
 
   @override
-  String get wifiSettingsLabel => 'WiFi Settings';
+  String get wifiSettingsLabel => 'การตั้งค่า WiFi';
 
   @override
-  String get enterIpAddressLabel => 'Enter IP Address';
+  String get enterIpAddressLabel => 'ป้อนที่อยู่ IP';
 
   @override
-  String get connectHelpLink => 'How to connect';
+  String get connectHelpLink => 'วิธีเชื่อมต่อ';
 
   @override
-  String get connectHelpTitle => 'Connect to Your Device';
+  String get connectHelpTitle => 'เชื่อมต่อกับอุปกรณ์ของคุณ';
 
   @override
   String get connectHelpStep1 =>
-      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+      'ทำให้อุปกรณ์อยู่ในโหมด WiFi ตัวรับสัญญาณจะเปิด WiFi เองโดยอัตโนมัติหลังจากเปิดเครื่องประมาณ 60 วินาที หากไม่มีตัวส่งสัญญาณเชื่อมต่อเข้ามา สำหรับตัวส่งสัญญาณ ให้เปิดสคริปต์ ExpressLRS Lua บนวิทยุบังคับ จากนั้นเลือก WiFi Connectivity แล้วเลือก Enable WiFi';
 
   @override
   String get connectHelpStep2 =>
-      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+      'หากอุปกรณ์เคยถูกแฟลชข้อมูล WiFi บ้านของคุณไว้ อุปกรณ์จะเชื่อมต่อกับ WiFi บ้านโดยอัตโนมัติ ให้เชื่อมต่อโทรศัพท์ของคุณกับเครือข่ายเดียวกัน แล้วแอปจะค้นหาอุปกรณ์เอง';
 
   @override
   String get connectHelpStep3 =>
-      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+      'หากไม่ใช่ ให้เชื่อมต่อกับฮอตสปอต WiFi ของตัวอุปกรณ์เอง: \"ExpressLRS RX\" สำหรับตัวรับสัญญาณ หรือ \"ExpressLRS TX\" สำหรับตัวส่งสัญญาณ ด้วยรหัสผ่าน \"expresslrs\"';
 
   @override
   String get connectHelpStep4 =>
-      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+      'ยังหาไม่เจอใช่ไหม? ให้ป้อนที่อยู่ IP ของอุปกรณ์ หากอยู่บนฮอตสปอตของอุปกรณ์เอง ที่อยู่คือ 10.0.0.1';
 
   @override
   String get wifiSettingsUnavailable =>
-      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+      'ไม่สามารถเปิดการตั้งค่า WiFi ได้ กรุณาเปิดจากการตั้งค่าของโทรศัพท์เพื่อเชื่อมต่อกับฮอตสปอตของอุปกรณ์';
 
   @override
   String get manualConnectionLabel => 'การเชื่อมต่อด้วยตนเอง';
@@ -370,10 +370,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get regulatoryDomainLabel => 'โดเมนกำกับดูแล';
 
   @override
-  String get regulatoryDomainSubGhzLabel => 'Regulatory Domain (900/433MHz)';
+  String get regulatoryDomainSubGhzLabel => 'ย่านความถี่กำกับดูแล (900/433MHz)';
 
   @override
-  String get regulatoryDomain2400Label => 'Regulatory Domain (2.4GHz)';
+  String get regulatoryDomain2400Label => 'ย่านความถี่กำกับดูแล (2.4GHz)';
 
   @override
   String get regDomainIsm => 'ISM (2.4GHz)';
@@ -427,124 +427,124 @@ class AppLocalizationsTh extends AppLocalizations {
   String get flashModeBackpack => 'Backpack';
 
   @override
-  String get deviceKindRxTx => 'receiver or transmitter';
+  String get deviceKindRxTx => 'ตัวรับหรือตัวส่งสัญญาณ';
 
   @override
-  String get deviceKindBackpack => 'Backpack';
+  String get deviceKindBackpack => 'แบ็คแพ็ค';
 
   @override
-  String get deviceKindTxBackpack => 'TX Backpack';
+  String get deviceKindTxBackpack => 'TX แบ็คแพ็ค';
 
   @override
-  String get deviceKindVrxBackpack => 'VRx Backpack';
+  String get deviceKindVrxBackpack => 'VRx แบ็คแพ็ค';
 
   @override
-  String get deviceKindTimerBackpack => 'Timer Backpack';
+  String get deviceKindTimerBackpack => 'ไทเมอร์แบ็คแพ็ค';
 
   @override
-  String get deviceKindAatBackpack => 'AAT Backpack';
+  String get deviceKindAatBackpack => 'AAT แบ็คแพ็ค';
 
   @override
   String get flashErrorBackpackFirmwareOnRxTx =>
-      'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.';
+      'อุปกรณ์ที่เชื่อมต่อคือตัวรับสัญญาณหรือตัวส่งสัญญาณ ไม่ใช่แบ็คแพ็ค เฟิร์มแวร์แบ็คแพ็คมีไว้สำหรับชิป WiFi ของแบ็คแพ็คแยกต่างหากเท่านั้น และจะทำให้อุปกรณ์นี้ใช้งานไม่ได้ กรุณาเชื่อมต่อฮอตสปอตของแบ็คแพ็ค หรือสลับไปใช้เฟิร์มแวร์ตัวรับ/ตัวส่งสัญญาณ';
 
   @override
   String flashErrorRxTxFirmwareOnBackpack(String kind) {
-    return 'The connected device is a $kind, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.';
+    return 'อุปกรณ์ที่เชื่อมต่อคือ $kind ไม่ใช่ตัวรับสัญญาณหรือตัวส่งสัญญาณ แบ็คแพ็คคือชิป WiFi แยกต่างหากที่มีเฟิร์มแวร์ของตัวเอง และเฟิร์มแวร์ตัวรับ/ตัวส่งสัญญาณจะทำให้อุปกรณ์ใช้งานไม่ได้ กรุณาสลับไปใช้เฟิร์มแวร์แบ็คแพ็ค หรือเชื่อมต่อฮอตสปอตของตัวรับหรือตัวส่งสัญญาณของคุณ';
   }
 
   @override
   String flashErrorWrongBackpackType(String found, String expected) {
-    return 'The connected device is a $found, but this firmware is for a $expected. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.';
+    return 'อุปกรณ์ที่เชื่อมต่อคือ $found แต่เฟิร์มแวร์นี้สำหรับ $expected แบ็คแพ็คแต่ละประเภทจะทำงานกับเฟิร์มแวร์ของตัวเองเท่านั้น กรุณาเลือกเฟิร์มแวร์ที่ตรงกับอุปกรณ์ที่เชื่อมต่อ';
   }
 
   @override
-  String get backpackTypeLabel => 'Backpack Type';
+  String get backpackTypeLabel => 'ประเภทแบ็คแพ็ค';
 
   @override
-  String get backpackConnectHelpLink => 'How do I connect to my Backpack?';
+  String get backpackConnectHelpLink => 'จะเชื่อมต่อกับแบ็คแพ็คได้อย่างไร?';
 
   @override
   String backpackConnectTitle(String kind) {
-    return 'Connect to your $kind';
+    return 'เชื่อมต่อกับ $kind ของคุณ';
   }
 
   @override
   String get backpackConnectStepTx1 =>
-      'Turn on your radio with the TX module installed.';
+      'เปิดรีโมทวิทยุของคุณโดยติดตั้งโมดูล TX ไว้';
 
   @override
   String get backpackConnectStepTx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.';
+      'ในสคริปต์ ExpressLRS Lua บนวิทยุ ให้เปิด WiFi Connectivity (การเชื่อมต่อ WiFi) แล้วเลือก Enable Backpack WiFi (เปิดใช้งาน Backpack WiFi)';
 
   @override
   String get backpackConnectStepTx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.';
+      'บนโทรศัพท์ของคุณ ให้เข้าร่วมเครือข่าย WiFi \"ExpressLRS TX Backpack\" ด้วยรหัสผ่าน \"expresslrs\" ห้ามเข้าร่วม \"ExpressLRS TX\": เนื่องจากไม่สามารถอัปเดต Backpack ได้';
 
   @override
   String get backpackConnectStepTx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'กลับมาที่แอปนี้ ระบบจะค้นหา Backpack โดยอัตโนมัติ';
 
   @override
   String get backpackConnectStepVrx1 =>
-      'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.';
+      'เปิดแว่นตา FPV หรือเครื่องรับวิดีโอของคุณ รวมถึงวิทยุที่มีโมดูล TX ติดตั้งอยู่ Backpack จะต้องเชื่อมโยง (Bound) กับ TX นั้น';
 
   @override
   String get backpackConnectStepVrx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.';
+      'ในสคริปต์ ExpressLRS Lua บนวิทยุ ให้เปิด WiFi Connectivity (การเชื่อมต่อ WiFi) แล้วเลือก Enable VRx WiFi (เปิดใช้งาน VRx WiFi)';
 
   @override
   String get backpackConnectStepVrx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".';
+      'บนโทรศัพท์ของคุณ ให้เข้าร่วมเครือข่าย WiFi \"ExpressLRS VRx Backpack\" ด้วยรหัสผ่าน \"expresslrs\"';
 
   @override
   String get backpackConnectStepVrx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'กลับมาที่แอปนี้ ระบบจะค้นหา Backpack โดยอัตโนมัติ';
 
   @override
   String get backpackConnectStepTimer1 =>
-      'Make sure your race timer with the Timer Backpack is powered on.';
+      'ตรวจสอบให้แน่ใจว่าตัวจับเวลาการแข่งขันของคุณที่ติดตั้ง Timer Backpack เปิดใช้งานอยู่';
 
   @override
   String get backpackConnectStepTimer2 =>
-      'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.';
+      'ใน RotorHazard ให้เปิดการตั้งค่าปลั๊กอิน ExpressLRS Backpack แล้วเลือก Start Backpack WiFi (เริ่มใช้งาน Backpack WiFi)';
 
   @override
   String get backpackConnectStepTimer3 =>
-      'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".';
+      'บนโทรศัพท์ของคุณ ให้เข้าร่วมเครือข่าย WiFi \"ExpressLRS Timer Backpack\" ด้วยรหัสผ่าน \"expresslrs\"';
 
   @override
   String get backpackConnectStepTimer4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'กลับมาที่แอปนี้ ระบบจะค้นหา Backpack โดยอัตโนมัติ';
 
   @override
-  String get backpackConnectStepAat1 => 'Power on your antenna tracker.';
+  String get backpackConnectStepAat1 => 'เปิดเครื่องติดตามเสาอากาศของคุณ';
 
   @override
   String get backpackConnectStepAat2 =>
-      'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".';
+      'กดปุ่มบน AAT Backpack หนึ่งครั้ง หน้าจอจะแสดงคำว่า \"Wifi mode\"';
 
   @override
   String get backpackConnectStepAat3 =>
-      'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".';
+      'บนโทรศัพท์ของคุณ ให้เชื่อมต่อกับเครือข่าย WiFi \"ExpressLRS AAT Backpack\" ด้วยรหัสผ่าน \"expresslrs\"';
 
   @override
   String get backpackConnectStepAat4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'กลับมาที่แอปนี้ แบ็คแพ็คจะถูกค้นหาโดยอัตโนมัติ';
 
   @override
   String get backpackFlashErrorUnconfirmed =>
-      'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
+      'แบ็คแพ็คตัดการเชื่อมต่อก่อนยืนยันการแฟลช การอัปเดตจึงอาจยังไม่เสร็จสมบูรณ์ ให้เชื่อมต่อกับฮอตสปอต WiFi ของแบ็คแพ็คอีกครั้งแล้วตรวจสอบเวอร์ชันเฟิร์มแวร์บนหน้าปัด หากเวอร์ชันไม่เปลี่ยนแปลง ให้ทำการแฟลชอีกครั้ง';
 
   @override
-  String get targetUnverifiedTitle => 'Target Not Verified';
+  String get targetUnverifiedTitle => 'ไม่สามารถตรวจสอบเป้าหมายได้';
 
   @override
   String get targetUnverifiedMessage =>
-      'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.';
+      'แบ็คแพ็คไม่ได้รายงานว่ากำลังรันเฟิร์มแวร์ใด จึงไม่สามารถตรวจสอบเป้าหมายที่เลือกได้ โปรดดำเนินการต่อเฉพาะเมื่อคุณแน่ใจว่าเป็นเป้าหมายที่ถูกต้องเท่านั้น';
 
   @override
-  String get flashAnywayLabel => 'Flash Anyway';
+  String get flashAnywayLabel => 'แฟลชต่อไป';
 
   @override
   String get flashErrorOfflineFlash =>
@@ -566,23 +566,23 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get flashErrorDeviceAddressMissing =>
-      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+      'ขาดการเชื่อมต่อกับอุปกรณ์ จึงไม่ได้ส่งเฟิร์มแวร์ โปรดรอจนกว่าอุปกรณ์จะแสดงสถานะว่าเชื่อมต่อแล้ว จากนั้นลองอีกครั้ง หากอุปกรณ์ไม่เชื่อมต่อใหม่ ให้เข้าร่วมฮอตสปอต WiFi ของอุปกรณ์อีกครั้ง หรือตรวจสอบว่าอุปกรณ์อยู่ในเครือข่าย WiFi ของคุณ';
 
   @override
   String get flashErrorInvalidImage =>
-      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+      'ไฟล์เฟิร์มแวร์ไม่ผ่านการตรวจสอบความปลอดภัย จึงไม่ได้ถูกส่งไปยังอุปกรณ์ โปรดลบเวอร์ชันนี้ในตัวจัดการเฟิร์มแวร์ ดาวน์โหลดใหม่อีกครั้ง และลองใหม่อีกครั้ง';
 
   @override
   String get flashErrorWrongMagicByte =>
-      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+      'อุปกรณ์ปฏิเสธเฟิร์มแวร์นี้เนื่องจากไม่ได้สร้างมาสำหรับชิปของอุปกรณ์ ไม่มีข้อมูลใดถูกเขียนลงไป และอุปกรณ์ยังคงทำงานตามปกติ โปรดตรวจสอบว่าเป้าหมายที่เลือกตรงกับฮาร์ดแวร์ของคุณทุกประการ แล้วลองอีกครั้ง';
 
   @override
   String get flashErrorNotEnoughSpace =>
-      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+      'เฟิร์มแวร์มีขนาดใหญ่กว่าพื้นที่ว่างบนอุปกรณ์ อุปกรณ์จึงปฏิเสธและไม่มีการเขียนข้อมูลใดๆ โปรดตรวจสอบว่าเป้าหมายที่เลือกตรงกับฮาร์ดแวร์ของคุณ หากตรงกัน ให้แฟลชอุปกรณ์นี้ด้วย ExpressLRS Configurator ผ่าน USB หรือ EdgeTX passthrough แทน';
 
   @override
   String get flashErrorUploadInterrupted =>
-      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
+      'การเชื่อมต่อหลุดระหว่างการอัปโหลด จึงไม่มีการติดตั้งสิ่งใดและอุปกรณ์ยังคงใช้เฟิร์มแวร์เดิม อุปกรณ์จะค้างอยู่ระหว่างการอัปเดตจนกว่าจะรีสตาร์ท: ให้ถอดปลั๊กไฟหรือแบตเตอรี่ เสียบกลับเข้าไปใหม่ เชื่อมต่อใหม่อีกครั้ง แล้วจึงทำการแฟลชใหม่อีกครั้ง';
 
   @override
   String get validationSsidTooLong => 'SSID ต้องมีความยาวไม่เกิน 32 ตัวอักษร';
@@ -603,24 +603,24 @@ class AppLocalizationsTh extends AppLocalizations {
     String deviceProduct,
     String selectedProduct,
   ) {
-    return 'The device reports that it is a $deviceProduct, but you selected $selectedProduct.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+    return 'อุปกรณ์รายงานว่าเป็น $deviceProduct แต่คุณเลือก $selectedProduct\n\nนี่อาจไม่ใช่ปัญหา: อุปกรณ์ที่ใช้เฟิร์มแวร์จากโรงงานหรือเฟิร์มแวร์เก่าบางครั้งอาจรายงานชื่อเดิมสำหรับฮาร์ดแวร์เดียวกัน และผลิตภัณฑ์บางรายการได้ถูกเปลี่ยนชื่อแล้ว\n\nหากคุณแน่ใจว่าเป้าหมายที่เลือกคือฮาร์ดแวร์ของคุณ \"บังคับแฟลช\" จะทำการติดตั้งต่อไป หากเลือกเป้าหมายผิด อุปกรณ์อาจทำงานไม่ถูกต้องจนกว่าจะถูกแฟลชใหม่อีกครั้งด้วยเป้าหมายที่ถูกต้อง ซึ่งอาจต้องใช้การเชื่อมต่อผ่าน USB หรือ passthrough';
   }
 
   @override
   String get targetMismatchUnnamedMessage =>
-      'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+      'เป้าหมายเฟิร์มแวร์ที่คุณเลือกแตกต่างจากที่อุปกรณ์รายงาน\n\nนี่อาจไม่ใช่ปัญหา: อุปกรณ์ที่ใช้เฟิร์มแวร์จากโรงงานหรือเฟิร์มแวร์เก่าบางครั้งอาจรายงานชื่อเดิมสำหรับฮาร์ดแวร์เดียวกัน และผลิตภัณฑ์บางรายการได้ถูกเปลี่ยนชื่อแล้ว\n\nหากคุณแน่ใจว่าเป้าหมายที่เลือกคือฮาร์ดแวร์ของคุณ \"บังคับแฟลช\" จะทำการติดตั้งต่อไป หากเลือกเป้าหมายผิด อุปกรณ์อาจทำงานไม่ถูกต้องจนกว่าจะถูกแฟลชใหม่อีกครั้งด้วยเป้าหมายที่ถูกต้อง ซึ่งอาจต้องใช้การเชื่อมต่อผ่าน USB หรือ passthrough';
 
   @override
   String backpackTargetMismatchMessage(
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'The Backpack is running the $deviceTarget firmware target, but you selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return 'Backpack กำลังใช้งานเป้าหมายเฟิร์มแวร์ $deviceTarget แต่คุณเลือก $selectedProduct การแฟลชเป้าหมายที่ผิดอาจทำให้ Backpack ไม่สามารถใช้งานได้ คุณแน่ใจหรือไม่ว่าต้องการบังคับแฟลช?';
   }
 
   @override
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
-    return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return 'Backpack ปฏิเสธเฟิร์มแวร์นี้เนื่องจากไม่ตรงกับฮาร์ดแวร์ที่กำลังใช้งาน คุณเลือก $selectedProduct การแฟลชเป้าหมายที่ไม่ถูกต้องอาจทำให้ Backpack ไม่สามารถใช้งานได้ คุณแน่ใจหรือไม่ว่าต้องการบังคับแฟลช?';
   }
 
   @override
@@ -628,23 +628,23 @@ class AppLocalizationsTh extends AppLocalizations {
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
+    return 'Backpack นี้รายงานเป้าหมายเฟิร์มแวร์ $deviceTarget ซึ่งแอปไม่รู้จัก Backpack ที่ยังคงใช้เฟิร์มแวร์จากโรงงานมักจะรายงานชื่อของตัวเอง ดังนั้นจึงพบบ่อยในการแฟลชครั้งแรก ตรวจสอบให้แน่ใจว่า $selectedProduct คือฮาร์ดแวร์ของคุณก่อนทำการแฟลช';
   }
 
   @override
   String get forceFlashLabel => 'แฟลชแบบบังคับ';
 
   @override
-  String get useConnectedDeviceLabel => 'Use Connected Device';
+  String get useConnectedDeviceLabel => 'ใช้อุปกรณ์ที่เชื่อมต่อ';
 
   @override
   String connectedDeviceTargetHint(String targetName) {
-    return 'Connected device: $targetName';
+    return 'อุปกรณ์ที่เชื่อมต่อ: $targetName';
   }
 
   @override
   String targetAutoUpdatedSnackbar(String targetName) {
-    return 'Target set to $targetName for the connected device';
+    return 'ตั้งค่าเป้าหมายเป็น $targetName สำหรับอุปกรณ์ที่เชื่อมต่อแล้ว';
   }
 
   @override
@@ -785,8 +785,7 @@ class AppLocalizationsTh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count เวอร์ชัน',
-      one: '1 เวอร์ชัน',
+      other: 'เฟิร์มแวร์ RX/TX และ Backpack อย่างละ $count เวอร์ชัน',
     );
     return '$_temp0';
   }

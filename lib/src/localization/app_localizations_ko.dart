@@ -60,40 +60,39 @@ class AppLocalizationsKo extends AppLocalizations {
   String get retryLabel => '다시 시도';
 
   @override
-  String get noDeviceFoundHint =>
-      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
+  String get noDeviceFoundHint => '기기의 WiFi 핫스팟 또는 기기와 동일한 WiFi에 연결하세요.';
 
   @override
-  String get wifiSettingsLabel => 'WiFi Settings';
+  String get wifiSettingsLabel => 'WiFi 설정';
 
   @override
-  String get enterIpAddressLabel => 'Enter IP Address';
+  String get enterIpAddressLabel => 'IP 주소 입력';
 
   @override
-  String get connectHelpLink => 'How to connect';
+  String get connectHelpLink => '연결 방법';
 
   @override
-  String get connectHelpTitle => 'Connect to Your Device';
+  String get connectHelpTitle => '기기에 연결';
 
   @override
   String get connectHelpStep1 =>
-      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+      '기기를 WiFi 모드로 전환하세요. 수신기는 송신기가 연결되지 않은 상태로 전원이 켜진 후 약 60초가 지나면 자동으로 WiFi를 시작합니다. 송전기의 경우 조종기에서 ExpressLRS Lua 스크립트를 열고 WiFi Connectivity(WiFi 연결), Enable WiFi(WiFi 활성화)를 차례로 선택하세요.';
 
   @override
   String get connectHelpStep2 =>
-      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+      '기기에 홈 WiFi 정보가 플래싱된 경우, 기기가 홈 WiFi에 자동으로 연결됩니다. 휴대폰을 동일한 네트워크에 유지하면 앱이 기기를 자동으로 찾습니다.';
 
   @override
   String get connectHelpStep3 =>
-      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+      '그렇지 않은 경우, 수신기는 \"ExpressLRS RX\", 송신기는 \"ExpressLRS TX\"로 표시된 기기 자체의 WiFi 핫스팟에 연결하세요. 비밀번호는 \"expresslrs\"입니다.';
 
   @override
   String get connectHelpStep4 =>
-      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+      '그래도 찾을 수 없나요? 기기의 IP 주소를 입력하세요. 기기 자체의 핫스팟에서는 10.0.0.1입니다.';
 
   @override
   String get wifiSettingsUnavailable =>
-      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+      'WiFi 설정을 열 수 없습니다. 휴대폰 설정에서 직접 열어 기기 핫스팟에 연결하세요.';
 
   @override
   String get manualConnectionLabel => '수동 연결';
@@ -358,10 +357,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get regulatoryDomainLabel => '규제 도메인';
 
   @override
-  String get regulatoryDomainSubGhzLabel => 'Regulatory Domain (900/433MHz)';
+  String get regulatoryDomainSubGhzLabel => '규제 대역 (900/433MHz)';
 
   @override
-  String get regulatoryDomain2400Label => 'Regulatory Domain (2.4GHz)';
+  String get regulatoryDomain2400Label => '규제 대역 (2.4GHz)';
 
   @override
   String get regDomainIsm => 'ISM (2.4GHz)';
@@ -411,127 +410,122 @@ class AppLocalizationsKo extends AppLocalizations {
   String get flashModeRxTx => 'RX/TX';
 
   @override
-  String get flashModeBackpack => 'Backpack';
+  String get flashModeBackpack => '백팩(Backpack)';
 
   @override
-  String get deviceKindRxTx => 'receiver or transmitter';
+  String get deviceKindRxTx => '수신기 또는 송신기';
 
   @override
-  String get deviceKindBackpack => 'Backpack';
+  String get deviceKindBackpack => '백팩';
 
   @override
-  String get deviceKindTxBackpack => 'TX Backpack';
+  String get deviceKindTxBackpack => 'TX 백팩';
 
   @override
-  String get deviceKindVrxBackpack => 'VRx Backpack';
+  String get deviceKindVrxBackpack => 'VRx 백팩';
 
   @override
-  String get deviceKindTimerBackpack => 'Timer Backpack';
+  String get deviceKindTimerBackpack => '타이머 백팩';
 
   @override
-  String get deviceKindAatBackpack => 'AAT Backpack';
+  String get deviceKindAatBackpack => 'AAT 백팩';
 
   @override
   String get flashErrorBackpackFirmwareOnRxTx =>
-      'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.';
+      '연결된 기기는 백팩이 아니라 수신기 또는 송신기입니다. 백팩 펌웨어는 별도의 백팩 와이파이 칩 전용이므로, 이 기기에 설치하면 사용할 수 없게 됩니다. 백팩 자체의 핫스팟에 연결하거나 수신기/송신기 펌웨어로 전환하세요.';
 
   @override
   String flashErrorRxTxFirmwareOnBackpack(String kind) {
-    return 'The connected device is a $kind, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.';
+    return '연결된 기기는 수신기나 송신기가 아니라 $kind입니다. 백팩은 자체 펌웨어를 사용하는 별도의 와이파이 칩이므로, 수신기/송신기 펌웨어를 설치하면 사용할 수 없게 됩니다. 백팩 펌웨어로 전환하거나 수신기 또는 송신기의 핫스팟에 연결하세요.';
   }
 
   @override
   String flashErrorWrongBackpackType(String found, String expected) {
-    return 'The connected device is a $found, but this firmware is for a $expected. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.';
+    return '연결된 기기는 $found이지만, 이 펌웨어는 $expected용입니다. 각 백팩 유형은 해당 펌웨어만 실행할 수 있습니다. 연결된 기기에 맞는 펌웨어를 선택하세요.';
   }
 
   @override
-  String get backpackTypeLabel => 'Backpack Type';
+  String get backpackTypeLabel => '백팩 유형';
 
   @override
-  String get backpackConnectHelpLink => 'How do I connect to my Backpack?';
+  String get backpackConnectHelpLink => '백팩에 어떻게 연결하나요?';
 
   @override
   String backpackConnectTitle(String kind) {
-    return 'Connect to your $kind';
+    return '$kind에 연결';
   }
 
   @override
-  String get backpackConnectStepTx1 =>
-      'Turn on your radio with the TX module installed.';
+  String get backpackConnectStepTx1 => 'TX 모듈이 장착된 조종기를 켭니다.';
 
   @override
   String get backpackConnectStepTx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.';
+      '조종기의 ExpressLRS Lua 스크립트에서 WiFi Connectivity를 연 다음 Enable Backpack WiFi를 선택하세요.';
 
   @override
   String get backpackConnectStepTx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.';
+      '휴대폰에서 비밀번호 \"expresslrs\"를 사용하여 \"ExpressLRS TX Backpack\" Wi-Fi 네트워크에 연결하세요. \"ExpressLRS TX\"에는 연결하지 마세요. 백팩을 업데이트할 수 없습니다.';
 
   @override
-  String get backpackConnectStepTx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepTx4 => '이 앱으로 돌아오세요. 백팩이 자동으로 검색됩니다.';
 
   @override
   String get backpackConnectStepVrx1 =>
-      'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.';
+      '고글 또는 비디오 수신기와, TX 모듈이 장착된 조종기를 켜세요. 백팩은 해당 TX에 바인딩되어 있어야 합니다.';
 
   @override
   String get backpackConnectStepVrx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.';
+      '조종기의 ExpressLRS Lua 스크립트에서 WiFi Connectivity를 연 다음 Enable VRx WiFi를 선택하세요.';
 
   @override
   String get backpackConnectStepVrx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".';
+      '휴대폰에서 비밀번호 \"expresslrs\"를 사용하여 \"ExpressLRS VRx Backpack\" Wi-Fi 네트워크에 연결하세요.';
 
   @override
-  String get backpackConnectStepVrx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepVrx4 => '이 앱으로 돌아오세요. 백팩이 자동으로 검색됩니다.';
 
   @override
   String get backpackConnectStepTimer1 =>
-      'Make sure your race timer with the Timer Backpack is powered on.';
+      '타이머 백팩이 장착된 레이스 타이머의 전원이 켜져 있는지 확인하세요.';
 
   @override
   String get backpackConnectStepTimer2 =>
-      'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.';
+      'RotorHazard에서 ExpressLRS Backpack 플러그인 설정을 열고 Start Backpack WiFi를 선택하세요.';
 
   @override
   String get backpackConnectStepTimer3 =>
-      'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".';
+      '휴대폰에서 비밀번호 \"expresslrs\"를 사용하여 \"ExpressLRS Timer Backpack\" Wi-Fi 네트워크에 연결하세요.';
 
   @override
-  String get backpackConnectStepTimer4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepTimer4 => '이 앱으로 돌아오세요. 백팩이 자동으로 검색됩니다.';
 
   @override
-  String get backpackConnectStepAat1 => 'Power on your antenna tracker.';
+  String get backpackConnectStepAat1 => '안테나 트래커의 전원을 켭니다.';
 
   @override
   String get backpackConnectStepAat2 =>
-      'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".';
+      'AAT 백팩의 버튼을 한 번 누릅니다. 화면에 \"Wifi mode\"가 표시됩니다.';
 
   @override
   String get backpackConnectStepAat3 =>
-      'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".';
+      '휴대전화에서 Wi-Fi 네트워크 \"ExpressLRS AAT Backpack\"에 연결하세요. 비밀번호는 \"expresslrs\"입니다.';
 
   @override
-  String get backpackConnectStepAat4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepAat4 => '이 앱으로 돌아오세요. 백팩이 자동으로 검색됩니다.';
 
   @override
   String get backpackFlashErrorUnconfirmed =>
-      'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
+      '백팩이 플래싱 완료를 확인하기 전에 연결이 끊어졌으므로 완료되지 않았을 수 있습니다. 백팩의 Wi-Fi 핫스팟에 다시 연결하고 대시보드에서 펌웨어 버전을 확인하세요. 변경되지 않았다면 다시 플래싱하세요.';
 
   @override
-  String get targetUnverifiedTitle => 'Target Not Verified';
+  String get targetUnverifiedTitle => '타겟 확인 안 됨';
 
   @override
   String get targetUnverifiedMessage =>
-      'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.';
+      '백팩이 실행 중인 펌웨어를 보고하지 않아 선택한 타겟을 확인할 수 없습니다. 올바른 타겟인지 확실한 경우에만 계속 진행하세요.';
 
   @override
-  String get flashAnywayLabel => 'Flash Anyway';
+  String get flashAnywayLabel => '무시하고 플래싱';
 
   @override
   String get flashErrorOfflineFlash =>
@@ -553,23 +547,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get flashErrorDeviceAddressMissing =>
-      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+      '기기와의 연결이 끊어져 펌웨어가 전송되지 않았습니다. 기기가 다시 연결된 것으로 표시될 때까지 기다린 후 다시 시도하세요. 다시 연결되지 않으면 기기의 Wi-Fi 핫스팟에 다시 참여하거나 Wi-Fi 네트워크에 연결되어 있는지 확인하세요.';
 
   @override
   String get flashErrorInvalidImage =>
-      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+      '펌웨어 파일이 안전성 검사를 통과하지 못해 기기로 전송되지 않았습니다. 펌웨어 관리자에서 이 버전을 삭제하고 다시 다운로드한 후 다시 시도하세요.';
 
   @override
   String get flashErrorWrongMagicByte =>
-      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+      '기기가 이 펌웨어가 기기 칩용으로 빌드되지 않았다는 이유로 거부했습니다. 아무것도 기록되지 않았으며 기기는 정상적으로 작동합니다. 선택한 타겟이 하드웨어와 정확히 일치하는지 확인한 후 다시 시도하세요.';
 
   @override
   String get flashErrorNotEnoughSpace =>
-      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+      '펌웨어가 기기의 가용 공간보다 커서 기기에서 거부했습니다. 기록된 내용이 없습니다. 선택한 타겟이 하드웨어와 일치하는지 확인하세요. 일치하는 경우, 대신 USB 또는 EdgeTX 패스스루를 통해 ExpressLRS Configurator로 이 기기에 펌웨어를 플래싱하세요.';
 
   @override
   String get flashErrorUploadInterrupted =>
-      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
+      '업로드 중 연결이 끊어져 설치된 내용이 없으며 기기에는 여전히 기존 펌웨어가 유지됩니다. 기기가 재시작될 때까지 업데이트 과정의 중간 단계에서 멈춰 있게 됩니다. 전원이나 배터리를 뽑았다가 다시 꽂고, 재연결한 후 다시 플래싱하세요.';
 
   @override
   String get validationSsidTooLong => 'SSID는 32자 이하여야 합니다.';
@@ -588,24 +582,24 @@ class AppLocalizationsKo extends AppLocalizations {
     String deviceProduct,
     String selectedProduct,
   ) {
-    return 'The device reports that it is a $deviceProduct, but you selected $selectedProduct.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+    return '기기에서는 $deviceProduct(으)로 보고하지만, 사용자는 $selectedProduct을(를) 선택했습니다.\n\n출고 시 펌웨어나 구형 펌웨어를 사용하는 기기의 경우 동일한 하드웨어에 대해 이전 이름을 보고하거나 일부 제품의 이름이 변경되었을 수 있으므로 이는 정상일 수 있습니다.\n\n선택한 타겟이 하드웨어가 맞다고 확신하는 경우, 강제 플래싱(Force Flash)을 통해 그대로 설치할 수 있습니다. 잘못된 타겟인 경우 올바른 타겟으로 다시 플래싱할 때까지 기기가 제대로 작동하지 않을 수 있으며, 이 경우 USB 또는 패스스루 연결이 필요할 수 있습니다.';
   }
 
   @override
   String get targetMismatchUnnamedMessage =>
-      'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+      '선택한 펌웨어 타겟이 기기에서 보고하는 타겟과 다릅니다.\n\n출고 시 펌웨어나 구형 펌웨어를 사용하는 기기의 경우 동일한 하드웨어에 대해 이전 이름을 보고하거나 일부 제품의 이름이 변경되었을 수 있으므로 이는 정상일 수 있습니다.\n\n선택한 타겟이 하드웨어가 맞다고 확신하는 경우, 강제 플래싱(Force Flash)을 통해 그대로 설치할 수 있습니다. 잘못된 타겟인 경우 올바른 타겟으로 다시 플래싱할 때까지 기기가 제대로 작동하지 않을 수 있으며, 이 경우 USB 또는 패스스루 연결이 필요할 수 있습니다.';
 
   @override
   String backpackTargetMismatchMessage(
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'The Backpack is running the $deviceTarget firmware target, but you selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return '백팩이 $deviceTarget 펌웨어 타겟으로 실행 중이지만, 사용자가 $selectedProduct을(를) 선택했습니다. 잘못된 타겟을 플래싱하면 백팩을 사용할 수 없게 될 수 있습니다. 정말 강제로 플래싱하시겠습니까?';
   }
 
   @override
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
-    return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return '백팩이 실행 중인 하드웨어와 일치하지 않아 이 펌웨어를 거부했습니다. 선택한 제품: $selectedProduct. 잘못된 타겟을 플래싱하면 백팩을 사용할 수 없게 될 수 있습니다. 강제로 플래싱하시겠습니까?';
   }
 
   @override
@@ -613,23 +607,23 @@ class AppLocalizationsKo extends AppLocalizations {
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
+    return '이 백팩이 앱에서 인식하지 못하는 펌웨어 타겟 $deviceTarget(을)를 보고했습니다. 공장 출고 시 펌웨어가 설치된 백팩은 자체 이름을 보고하는 경우가 많으므로, 이는 최초 플래싱 시 흔히 발생합니다. 플래싱하기 전에 $selectedProduct(이)가 사용 중인 하드웨어와 일치하는지 확인하세요.';
   }
 
   @override
   String get forceFlashLabel => '강제 플래싱';
 
   @override
-  String get useConnectedDeviceLabel => 'Use Connected Device';
+  String get useConnectedDeviceLabel => '연결된 장치 사용';
 
   @override
   String connectedDeviceTargetHint(String targetName) {
-    return 'Connected device: $targetName';
+    return '연결된 장치: $targetName';
   }
 
   @override
   String targetAutoUpdatedSnackbar(String targetName) {
-    return 'Target set to $targetName for the connected device';
+    return '연결된 장치에 맞게 타겟이 $targetName(으)로 설정되었습니다.';
   }
 
   @override
@@ -765,12 +759,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String maxCachedVersionsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 버전',
-    );
-    return '$_temp0';
+    return 'RX/TX 및 백팩 펌웨어 각각 $count개 버전';
   }
 
   @override

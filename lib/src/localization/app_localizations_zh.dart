@@ -60,40 +60,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get retryLabel => '重试';
 
   @override
-  String get noDeviceFoundHint =>
-      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
+  String get noDeviceFoundHint => '加入您的设备 WiFi 热点，或与其相同的 WiFi。';
 
   @override
-  String get wifiSettingsLabel => 'WiFi Settings';
+  String get wifiSettingsLabel => 'WiFi 设置';
 
   @override
-  String get enterIpAddressLabel => 'Enter IP Address';
+  String get enterIpAddressLabel => '输入 IP 地址';
 
   @override
-  String get connectHelpLink => 'How to connect';
+  String get connectHelpLink => '如何连接';
 
   @override
-  String get connectHelpTitle => 'Connect to Your Device';
+  String get connectHelpTitle => '连接至您的设备';
 
   @override
   String get connectHelpStep1 =>
-      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+      '将设备置于 WiFi 模式。如果没有发射机连接，接收机在上电约 60 秒后会自动启动 WiFi。对于发射机，请打开遥控器上的 ExpressLRS Lua 脚本，然后选择 WiFi Connectivity（WiFi 连接），再选择 Enable WiFi（启用 WiFi）。';
 
   @override
   String get connectHelpStep2 =>
-      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+      '如果设备已烧录您的家庭 WiFi 信息，它将加入您的家庭 WiFi。保持手机处于同一网络，应用将自动找到设备。';
 
   @override
   String get connectHelpStep3 =>
-      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+      '否则，请加入设备自身的 WiFi 热点：接收机为 \"ExpressLRS RX\"，发射机为 \"ExpressLRS TX\"，密码为 \"expresslrs\"。';
 
   @override
-  String get connectHelpStep4 =>
-      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+  String get connectHelpStep4 => '仍然找不到？请输入设备的 IP 地址。在设备自身的的热点下，地址为 10.0.0.1。';
 
   @override
-  String get wifiSettingsUnavailable =>
-      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+  String get wifiSettingsUnavailable => '无法打开 WiFi 设置。请从手机系统设置中打开以加入设备热点。';
 
   @override
   String get manualConnectionLabel => '手动连接';
@@ -354,10 +351,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get regulatoryDomainLabel => '监管区域';
 
   @override
-  String get regulatoryDomainSubGhzLabel => 'Regulatory Domain (900/433MHz)';
+  String get regulatoryDomainSubGhzLabel => '管制域 (900/433MHz)';
 
   @override
-  String get regulatoryDomain2400Label => 'Regulatory Domain (2.4GHz)';
+  String get regulatoryDomain2400Label => '管制域 (2.4GHz)';
 
   @override
   String get regDomainIsm => 'ISM (2.4GHz)';
@@ -407,127 +404,120 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flashModeRxTx => 'RX/TX';
 
   @override
-  String get flashModeBackpack => 'Backpack';
+  String get flashModeBackpack => '背包 (Backpack)';
 
   @override
-  String get deviceKindRxTx => 'receiver or transmitter';
+  String get deviceKindRxTx => '接收机或发射机';
 
   @override
-  String get deviceKindBackpack => 'Backpack';
+  String get deviceKindBackpack => '背包';
 
   @override
-  String get deviceKindTxBackpack => 'TX Backpack';
+  String get deviceKindTxBackpack => '发射机背包';
 
   @override
-  String get deviceKindVrxBackpack => 'VRx Backpack';
+  String get deviceKindVrxBackpack => '图传接收机背包';
 
   @override
-  String get deviceKindTimerBackpack => 'Timer Backpack';
+  String get deviceKindTimerBackpack => '计时器背包';
 
   @override
-  String get deviceKindAatBackpack => 'AAT Backpack';
+  String get deviceKindAatBackpack => '天线追踪器背包';
 
   @override
   String get flashErrorBackpackFirmwareOnRxTx =>
-      'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.';
+      '所连接的设备是接收机或发射机，而非背包。背包固件仅适用于独立的背包 WiFi 芯片，刷入此设备将导致其无法使用。请连接背包自身的无线热点，或切换为接收机/发射机固件。';
 
   @override
   String flashErrorRxTxFirmwareOnBackpack(String kind) {
-    return 'The connected device is a $kind, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.';
+    return '所连接的设备是$kind，而非接收机或发射机。背包是带有独立固件的独立 WiFi 芯片，刷入接收机/发射机固件将导致其无法使用。请切换为背包固件，或连接您的接收机或发射机自身的无线热点。';
   }
 
   @override
   String flashErrorWrongBackpackType(String found, String expected) {
-    return 'The connected device is a $found, but this firmware is for a $expected. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.';
+    return '所连接的设备是$found，但此固件适用于$expected。每种背包类型仅运行与其匹配的固件。请选择与所连接设备相符的固件。';
   }
 
   @override
-  String get backpackTypeLabel => 'Backpack Type';
+  String get backpackTypeLabel => '背包类型';
 
   @override
-  String get backpackConnectHelpLink => 'How do I connect to my Backpack?';
+  String get backpackConnectHelpLink => '如何连接到我的背包？';
 
   @override
   String backpackConnectTitle(String kind) {
-    return 'Connect to your $kind';
+    return '连接到您的$kind';
   }
 
   @override
-  String get backpackConnectStepTx1 =>
-      'Turn on your radio with the TX module installed.';
+  String get backpackConnectStepTx1 => '开启已安装发射模块的遥控器电源。';
 
   @override
   String get backpackConnectStepTx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.';
+      '在遥控器的 ExpressLRS Lua 脚本中，打开 WiFi Connectivity（WiFi 连接），然后选择 Enable Backpack WiFi（启用背包 WiFi）。';
 
   @override
   String get backpackConnectStepTx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.';
+      '在手机上加入名为“ExpressLRS TX Backpack”的 WiFi 网络，密码为“expresslrs”。不要加入“ExpressLRS TX”：它无法更新背包。';
 
   @override
-  String get backpackConnectStepTx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepTx4 => '回到此应用。背包将被自动找到。';
 
   @override
   String get backpackConnectStepVrx1 =>
-      'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.';
+      '打开你的视频眼镜或图传接收机，以及安装了高频头（TX 模块）的遥控器。背包必须已对频到该高频头。';
 
   @override
   String get backpackConnectStepVrx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.';
+      '在遥控器的 ExpressLRS Lua 脚本中，打开 WiFi Connectivity（WiFi 连接），然后选择 Enable VRx WiFi（启用 VRx WiFi）。';
 
   @override
   String get backpackConnectStepVrx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".';
+      '在手机上加入名为“ExpressLRS VRx Backpack”的 WiFi 网络，密码为“expresslrs”。';
 
   @override
-  String get backpackConnectStepVrx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepVrx4 => '回到此应用。背包将被自动找到。';
 
   @override
-  String get backpackConnectStepTimer1 =>
-      'Make sure your race timer with the Timer Backpack is powered on.';
+  String get backpackConnectStepTimer1 => '确保装有计时器背包（Timer Backpack）的比赛计时器已通电。';
 
   @override
   String get backpackConnectStepTimer2 =>
-      'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.';
+      '在 RotorHazard 中，打开 ExpressLRS Backpack 插件设置并选择 Start Backpack WiFi（启动背包 WiFi）。';
 
   @override
   String get backpackConnectStepTimer3 =>
-      'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".';
+      '在手机上加入名为“ExpressLRS Timer Backpack”的 WiFi 网络，密码为“expresslrs”。';
 
   @override
-  String get backpackConnectStepTimer4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepTimer4 => '回到此应用。背包将被自动找到。';
 
   @override
-  String get backpackConnectStepAat1 => 'Power on your antenna tracker.';
+  String get backpackConnectStepAat1 => '请打开天线追踪器的电源。';
 
   @override
-  String get backpackConnectStepAat2 =>
-      'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".';
+  String get backpackConnectStepAat2 => '按下 AAT 背包上的按钮一次。其屏幕上将显示“Wifi mode”。';
 
   @override
   String get backpackConnectStepAat3 =>
-      'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".';
+      '在手机上连接名为“ExpressLRS AAT Backpack”的 Wi-Fi 网络，密码为“expresslrs”。';
 
   @override
-  String get backpackConnectStepAat4 =>
-      'Come back to this app. The Backpack is found automatically.';
+  String get backpackConnectStepAat4 => '返回此应用。系统将会自动发现背包设备。';
 
   @override
   String get backpackFlashErrorUnconfirmed =>
-      'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
+      '背包在确认刷写完成之前断开连接，因此可能未成功完成。请重新连接到背包的 Wi-Fi 热点，并在仪表板上检查其固件版本。如果版本未变，请再次刷写。';
 
   @override
-  String get targetUnverifiedTitle => 'Target Not Verified';
+  String get targetUnverifiedTitle => '目标未验证';
 
   @override
   String get targetUnverifiedMessage =>
-      'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.';
+      '背包未报告其运行的固件，因此无法检查所选的目标。请仅在确定目标正确的情况下继续。';
 
   @override
-  String get flashAnywayLabel => 'Flash Anyway';
+  String get flashAnywayLabel => '仍然刷写';
 
   @override
   String get flashErrorOfflineFlash =>
@@ -549,23 +539,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get flashErrorDeviceAddressMissing =>
-      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+      '与设备的连接已丢失，固件未发送。请等待设备重新显示为已连接状态，然后重试。如果仍然无法重新连接，请重新加入设备的 Wi-Fi 热点，或检查它是否在您的 Wi-Fi 网络上。';
 
   @override
   String get flashErrorInvalidImage =>
-      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+      '固件文件未通过安全检查，未发送至设备。请在“固件管理器”中删除此版本，重新下载后再试。';
 
   @override
   String get flashErrorWrongMagicByte =>
-      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+      '设备拒绝此固件，因为它不是为该设备的芯片构建的。未写入任何数据，设备仍可正常工作。请检查所选目标是否与您的硬件完全匹配，然后重试。';
 
   @override
   String get flashErrorNotEnoughSpace =>
-      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+      '固件大小超过了设备上的可用空间，因此设备拒绝接收。未写入任何数据。请检查所选目标硬件是否与您的硬件匹配。如果匹配，请改用 ExpressLRS Configurator 通过 USB 或 EdgeTX 透传为该设备刷写固件。';
 
   @override
   String get flashErrorUploadInterrupted =>
-      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
+      '上传过程中连接中断，因此未安装任何内容，设备仍保留旧固件。设备在重启前会停留在更新的某个阶段：请拔掉电源或电池，重新插上，重新连接，然后再次刷写。';
 
   @override
   String get validationSsidTooLong => 'SSID必须在32个字符以内';
@@ -584,24 +574,24 @@ class AppLocalizationsZh extends AppLocalizations {
     String deviceProduct,
     String selectedProduct,
   ) {
-    return 'The device reports that it is a $deviceProduct, but you selected $selectedProduct.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+    return '设备报告其型号为 $deviceProduct，但您选择了 $selectedProduct。\n\n这可能没有问题：出厂固件或旧版本固件的设备有时会报告相同硬件的早期名称，且某些产品已被重命名。\n\n如果您确定所选目标是您的硬件，点击“强制刷写”仍会进行安装。如果目标错误，设备可能无法正常工作，直到使用正确的固件重新刷写（这可能需要 USB 或透传连接）。';
   }
 
   @override
   String get targetMismatchUnnamedMessage =>
-      'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+      '您选择的固件目标与设备报告的目标不同。\n\n这可能没有问题：出厂固件或旧版本固件的设备有时会报告相同硬件的早期名称，且某些产品已被重命名。\n\n如果您确定所选目标是您的硬件，点击“强制刷写”仍会进行安装。如果目标错误，设备可能无法正常工作，直到使用正确的固件重新刷写（这可能需要 USB 或透传连接）。';
 
   @override
   String backpackTargetMismatchMessage(
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'The Backpack is running the $deviceTarget firmware target, but you selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return '背光（Backpack）正在运行 $deviceTarget 固件目标，但您选择了 $selectedProduct。刷写错误的目标可能会导致背光无法使用。您确定要强制刷写吗？';
   }
 
   @override
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
-    return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return '背夹拒绝了此固件，因为它与运行它的硬件不匹配。您选择了 $selectedProduct。刷入错误的目标可能会导致背夹无法使用。您确定要强制刷写吗？';
   }
 
   @override
@@ -609,23 +599,23 @@ class AppLocalizationsZh extends AppLocalizations {
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
+    return '此背夹报告了固件目标 $deviceTarget，应用无法识别。仍在使用出厂固件的背夹通常会报告其自身的名称，因此这在首次刷写时很常见。刷写前请确保 $selectedProduct 是您的硬件。';
   }
 
   @override
   String get forceFlashLabel => '强制刷写';
 
   @override
-  String get useConnectedDeviceLabel => 'Use Connected Device';
+  String get useConnectedDeviceLabel => '使用已连接的设备';
 
   @override
   String connectedDeviceTargetHint(String targetName) {
-    return 'Connected device: $targetName';
+    return '已连接的设备：$targetName';
   }
 
   @override
   String targetAutoUpdatedSnackbar(String targetName) {
-    return 'Target set to $targetName for the connected device';
+    return '目标已设置为已连接设备的 $targetName';
   }
 
   @override
@@ -763,7 +753,8 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 个版本',
+      other: '收发器 (RX/TX) 和背夹固件各缓存 $count 个版本',
+      one: '收发器 (RX/TX) 和背夹固件各缓存 1 个版本',
     );
     return '$_temp0';
   }

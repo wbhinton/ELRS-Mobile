@@ -19,6 +19,7 @@ import HardwareList from '~/components/HardwareList.astro';
       <li class="flex gap-2"><span>•</span> Alle ESP8285-, ESP32-, ESP32-C3- og ESP32-S3-mål</li>
       <li class="flex gap-2"><span>•</span> Wi-Fi-kompatible mottakere og sendere</li>
       <li class="flex gap-2"><span>•</span> ELRS versjon 3.3.x og 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpacks (TX, VRx, Timer, AAT), Backpack-firmware 1.5.0 og nyere</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
@@ -29,7 +30,7 @@ import HardwareList from '~/components/HardwareList.astro';
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> STM32-mål som krever seriell STLink-flashing</li>
       <li class="flex gap-2"><span>•</span> Betaflight Passthrough-flashingmetoder</li>
-      <li class="flex gap-2"><span>•</span> Direkte USB/seriell-tilkoblinger på iOS</li>
+      <li class="flex gap-2"><span>•</span> Direkte USB/serielle tilkoblinger på iOS</li>
     </ul>
   </div>
 </div>
@@ -38,12 +39,14 @@ import HardwareList from '~/components/HardwareList.astro';
 
 ## Støttede enheter
 
+For ExpressLRS Backpacks lister appen opp Backpack-målene som er publisert i Backpack-versjonen du laster ned; se [Flashing a Backpack](/user_guide#flashing-a-backpack).
+
 <HardwareList />
 
 ---
 
 ## Testede binærfiler
-Den interne fastvare-assembleren er funksjonelt verifisert mot de offisielle ExpressLRS-kompilatorutgangene for følgende mål:
+Den interne firmware-assembleren har blitt funksjonelt verifisert mot de offisielle ExpressLRS-kompilatorutdataene for følgende mål:
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ Den interne fastvare-assembleren er funksjonelt verifisert mot de offisielle Exp
   <div class="break-inside-avoid px-2 py-1">• Squid Stick dongle V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}

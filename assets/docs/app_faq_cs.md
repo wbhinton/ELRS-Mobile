@@ -1,69 +1,95 @@
-# Návod
+# Walkthrough
 
-## Fáze 1: Ukládání firmware do mezipaměti
-1. **Připojte se k internetu:** Ujistěte se, že je váš telefon připojen k internetu (např. domácí Wi-Fi nebo mobilní síť).
-2. **Otevřete Správce firmware:** V aplikaci přejděte do Správce firmware.
-3. **Stáhněte vydání:** Klepněte na ikonu stahování vedle požadovaného vydání ExpressLRS. Tím se bezpečně uloží potřebné cíle firmware a definice hardwaru do mezipaměti vašeho telefonu pro 100% offline použití.
+## Phase 1: Caching Firmware
+1. **Connect to the Internet:** Ensure your phone is connected to the internet (e.g. home wifi or mobile network).
+2. **Open Firmware Manager:** Navigate to the Firmware Manager in the app.
+3. **Download Release:** Tap the download icon next to your desired ExpressLRS release. This securely caches the required firmware targets and hardware definitions on your phone for 100% offline use.
+4. **Backpack Firmware:** To flash a Backpack, open the **Backpack** tab in the Firmware Manager and download a Backpack release the same way.
 
-## Fáze 2: Připojení k vašemu zařízení
-1. **Zapněte zařízení:** Zapněte váš ExpressLRS Receiver (RX) nebo Transmitter (TX).
-2. **Počkejte na Hotspot:** Počkejte, až zařízení přejde do Wi-Fi Hotspot Mode (indikováno rychlým blikáním LED).
-3. **Připojte se k Hotspotu:** Připojte Wi-Fi vašeho telefonu k síti `ExpressLRS RX` nebo `ExpressLRS TX` pomocí hesla `expresslrs`.
-* **Poznámka:** ELRS Mobile nativně řeší vynucené směrování a zajišťuje, že se váš telefon tiše nepřepne zpět na 5G/LTE.
+## Phase 2: Connecting to Your Device
+1. **Power on Device:** Power on your ExpressLRS Receiver (RX) or Transmitter (TX).
+2. **Wait for Hotspot:** Wait for the device to enter Wi-Fi Hotspot Mode (indicated by a rapid blinking LED).
+3. **Connect to Hotspot:** Connect your phone's Wi-Fi to the `ExpressLRS RX` or `ExpressLRS TX` network using the password `expresslrs`.
+* **Note:** ELRS Mobile natively handles forced routing, ensuring your phone doesn't silently switch back to 5G/LTE.
 
-## Fáze 3: Nahrávání firmware
-1. **Přejděte na Flash Device:** Z hlavního Dashboardu vyberte **Flash Device**.
-2. **Výběr cíle:** Pomocí kaskádových rozbalovacích nabídek vyberte dodavatele a konkrétní hardwarový cíl.
-3. **Výběr verze:** Vyberte dostupnou verzi firmware z vašeho offline úložiště.
-4. **Konfigurace a profily:** Vyberte nebo vytvořte **Flashing Profile** (např. „My Quads“, „Race Spec“) pro načtení vašich vlastních přihlašovacích údajů. Aplikace uchovává Wi-Fi SSID, Wi-Fi Password, Binding Phrase, Regulatory Domain a Auto-On intervals v těchto pojmenovaných profilech, takže je nemusíte znovu zadávat při přepínání mezi různými nastaveními.
-5. **Sestavení a nahrání:** Klepněte na **FLASH**. Systém patchuje binární soubor s vašimi místními údaji a nahraje jej.
-* **Klíčové:** Vždy počkejte na potvrzení úspěšného dokončení a na to, až se LED dioda zařízení znovu rozbliká, než jej odpojíte!
+## Phase 3: Flashing Firmware
+1. **Navigate to Flash Device:** From the main Dashboard, select **Flash Device**.
+2. **Target Selection:** Use the cascading dropdowns to select the vendor and specific hardware target.
+3. **Version Selection:** Choose an available firmware version from your offline repository.
+4. **Configuration & Profiles:** Choose or create a **Flashing Profile** (e.g., "My Quads", "Race Spec") to load your custom credentials. The application persists the Wi-Fi SSID, Wi-Fi Password, Binding Phrase, Regulatory Domain, and Auto-On intervals in these named profiles so you don't have to re-enter them when switching between different setups.
+5. **Build & Flash:** Tap **FLASH**. The system patches the binary with your local credentials and uploads it.
+* **Crucial:** Always wait for the success confirmation and for the device LED to resume blinking before unplugging!
+
+## Flashing a Backpack
+1. **Download Backpack Firmware:** While online, download a Backpack release (1.5.0 or newer) from the **Backpack** tab of the Firmware Manager.
+2. **Start the Backpack's Wi-Fi:** Each Backpack type starts its hotspot differently. On the Flash screen, switch to **Backpack**, pick your **Backpack Type**, and tap **How do I connect to my Backpack?** for the steps.
+3. **Join the Backpack's Hotspot:** Connect your phone to the Backpack's own network (for example `ExpressLRS TX Backpack`) with the password `expresslrs`. The app finds the Backpack and switches the Flash screen to Backpack mode.
+4. **Select Target and Version:** Choose the vendor and product of your Backpack, and a downloaded Backpack version.
+5. **Flash:** Tap **FLASH**. Your binding phrase, Wi-Fi network and password, and Wi-Fi auto-on interval from the active profile are built into the Backpack firmware, as the ExpressLRS Web Flasher does.
 
 ---
 
-# Často kladené otázky
+# FAQ
 
-## Potřebuji připojení k internetu nebo mobilní službu k nahrání firmware?
-Ne. ELRS Mobile nabízí **100% Offline Flashing**. Dokud jste dříve stáhli verzi firmware pomocí Firmware Manageru, když jste byli na domácí Wi-Fi, aplikace může dynamicky sestavit a nahrát firmware zcela offline.
+## Do I need an internet connection or cellular service to flash firmware?
+No. ELRS Mobile features **100% Offline Flashing**. As long as you have previously downloaded the firmware version via the Firmware Manager while on home Wi-Fi, the app can dynamically assemble and flash the firmware completely offline.
 
-## Co jsou Flashing Profiles a jak je používat?
-Flashing Profiles vám umožňují ukládat a přepínat mezi více konfiguracemi nahrávání (např. „My Quads“, „Stock / Factory Reset“, „Race Spec“). Každý profil bezpečně ukládá vlastní binding phrase, Wi-Fi SSID, Wi-Fi password, regulatory domains a Wi-Fi auto-on interval.
+## Can I flash my ExpressLRS Backpack with ELRS Mobile?
+Yes. ELRS Mobile flashes all four Backpack types over Wi-Fi: **TX Backpacks** (built into many radios and TX modules), **VRx Backpacks** (goggles and video receivers, such as HDZero Goggles), **Timer Backpacks** (RotorHazard race timers) and **AAT Backpacks** (antenna trackers). Backpack releases from 1.5.0 onward are supported, and like receiver firmware they can be downloaded at home and flashed offline at the field.
 
-Jak je používat:
-1. Klepněte na ikonu **+** (Přidat) vedle rozbalovacího menu „Flashing Profile“ v kartě **Configuration Options**.
-2. Pojmenujte svůj nový profil a přizpůsobte nastavení. Úpravy se automaticky ukládají okamžitě.
-3. Vyberte libovolný profil z rozbalovacího menu pro automatickou výměnu všech parametrů.
-4. Chcete-li profil smazat, vyberte jej a klepněte na ikonu koše/smazání (musíte mít alespoň dva profily, abyste jeden mohli smazat).
+## How do I put my Backpack into Wi-Fi mode?
+Every Backpack joins its own hotspot with the password `expresslrs`:
+* **TX Backpack:** In the ExpressLRS Lua script on your radio, open **WiFi Connectivity** and choose **Enable Backpack WiFi**. Join `ExpressLRS TX Backpack`.
+* **VRx Backpack:** With the goggles or video receiver on and bound to your TX, open **WiFi Connectivity** in the Lua script and choose **Enable VRx WiFi**. Join `ExpressLRS VRx Backpack`.
+* **Timer Backpack:** In RotorHazard, open the ExpressLRS Backpack plugin settings and choose **Start Backpack WiFi**. Join `ExpressLRS Timer Backpack`.
+* **AAT Backpack:** Press the button on the AAT Backpack once, until its screen shows "Wifi mode". Join `ExpressLRS AAT Backpack`.
 
-## Dostávám chybu „Not enough space“ při nahrávání mého ESP8285 receiveru.
-Čipy ESP8285 (jako ty, které se nacházejí na mnoha AIO boards) mají celkovou fyzickou paměť pouze 1MB. Přímá aktualizace na hlavní vydání (například z 3.x na 4.x) přes Wi-Fi může vyčerpat prostor pro duální oddíly, protože příchozí soubor je příliš velký na to, aby se rozbalil vedle aktuálně běžícího firmware.
+**Note:** For a TX Backpack, don't join `ExpressLRS TX`. That network belongs to the transmitter itself, and it can't update the Backpack.
 
-**Jak to opravit:** Nejprve nahrajte svůj receiver na přechodnou verzi (jako je **3.6.3**). Jakmile bude spuštěn úspornější firmware 3.6.3, budete mít dostatek místa na oddílu pro úspěšné nahrání na požadovaný 4.0 target. Alternativně povolte **Expert Mode** v Nastavení, uložte sestavený binary lokálně a nahrajte jej ručně pomocí kabelového Betaflight Passthrough connection.
+## The app says my device is not a Backpack (or not a receiver/transmitter).
+A Backpack is a separate Wi-Fi chip with its own firmware. Backpack firmware would leave a receiver or transmitter unusable, and receiver/transmitter firmware would do the same to a Backpack, so the app refuses to send either one to the wrong device. It also checks that the firmware is for the connected Backpack type. Make sure your phone is joined to the right hotspot, and that the **RX/TX | Backpack** switch and the Backpack Type match the device you're flashing.
 
-## Kde najdu ExpressLRS Lua script pro mé rádio?
-ELRS Mobile obsahuje univerzální, verzi nezávislý Lua script přímo v sobě! Jak ho získat:
-1. Přejděte do **Settings** a zapněte **Expert Mode**.
-2. Klepněte na **Export ELRS Lua Script**.
-3. Tím se `elrs.lua` uloží přímo do lokálního úložiště vašeho telefonu. Zapněte své rádio a připojte jej k telefonu přes USB, ujistěte se, že na rádiu vyberete režim "USB Storage" a přeneste soubor do složky `SCRIPTS/TOOLS` pomocí správce souborů vašeho telefonu.
+## My Backpack reports a target name the app doesn't recognise.
+Many Backpacks still on their factory firmware report a target name of their own, so this is common on the first flash. The app asks you to confirm instead of blocking the flash. Check that the vendor and product you selected are your actual hardware, then continue.
 
-**Poznámka:** Před použitím nového scriptu musíte smazat všechny předchozí verze elrs.lua scriptu (např. elrs_v2.lua, elrs_v3.lua atd.) z SD card vašeho rádia.
+## What are Flashing Profiles and how do I use them?
+Flashing Profiles allow you to save and switch between multiple flashing configurations (e.g., "My Quads", "Stock / Factory Reset", "Race Spec"). Each profile securely stores its own binding phrase, Wi-Fi SSID, Wi-Fi password, regulatory domains, and Wi-Fi auto-on interval.
 
-## Co když se nahrávání nezdaří a mé zařízení přestane reagovat?
-Pokud vaše zařízení nereaguje po neúspěšném nahrání, můžete jej snadno obnovit:
-1. Podržte BOOT button na zařízení, zatímco jej připojujete přes USB, abyste vstoupili do bootloader mode.
-2. Použijte počítač a ELRS Web Flasher k opětovnému nahrání zařízení přes kabelové USB/UART connection.
-3. U Wi-Fi-capable devices můžete také podržet BOOT
+To use them:
+1. Tap the **+** (Add) icon next to the "Flashing Profile" dropdown in the **Configuration Options** card.
+2. Name your new profile and customize the settings. Edits are auto-saved instantly.
+3. Select any profile from the dropdown to automatically swap all parameters.
+4. To delete a profile, select it and tap the trash/delete icon (must have at least two profiles to delete one).
 
-**Poznámka:** Na Resources Tab je odkaz na video, které ukazuje, jak to provést.
+## I get a "Not enough space" error when flashing my ESP8285 receiver.
+ESP8285 chips (like those found on many AIO boards) only have 1MB of total physical storage. Updating directly to a major release (like from 3.x to 4.x) over Wi-Fi can run out of dual-partition space because the incoming file is too large to unpack alongside the currently running firmware. 
 
-## Mohu uložit soubor firmware do telefonu, aniž bych jej nahrál?
-Ano. Přejděte do **Settings** a povolením **Expert Mode** odemknete možnost uložit sestavený firmware binary přímo do lokálního úložiště vašeho mobilního zařízení namísto okamžitého nahrávání Over-The-Air (OTA).
+**How to fix:** First, flash your receiver to an intermediate version (like **3.6.3**). Once it is running the leaner 3.6.3 firmware, you will have enough partition space to successfully flash to your desired 4.0 target. Alternatively, enable **Expert Mode** in Settings, save the built binary locally, and flash it manually via a wired Betaflight Passthrough connection.
 
-To je obzvláště užitečné, pokud chcete zařízení nahrát ručně pomocí vyhrazeného hardwarového programátoru (jako je STLink nebo FTDI adapter).
+## Where do I find the ExpressLRS Lua script for my radio?
+ELRS Mobile comes with the universal, version-agnostic Lua script built right in! To get it:
+1. Go to **Settings** and toggle on **Expert Mode**.
+2. Tap **Export ELRS Lua Script**.
+3. This saves `elrs.lua` directly to your phone's local storage. Turn on your radio and plug it into your phone via USB, be sure to select "USB Storage" mode on your radio and transfer the file into your `SCRIPTS/TOOLS` folder using your phone's file manager. 
 
-## Dostávám chybu „Target Mismatch“. Co mám dělat?
-Chyba Target Mismatch nastane, když se hardwarový cíl, který jste vybrali v aplikaci, neshoduje s cílem firmware aktuálně běžícího na zařízení.
+**Note:** You need to delete any previous versions of the elrs.lua script (eg. elrs_v2.lua, elrs_v3.lua, etc) from your radio's SD card before using the new script.
 
-Aby se předešlo náhodnému poškození, aplikace vás upozorní, pokud je detekována neshoda. Pokud jste si však jisti, že je vybraný cíl správný (například pokud převádíte zařízení na jinou variantu firmware nebo opravujete předchozí nesprávné nahrání), můžete klepnout na **FORCE FLASH** v dialogovém okně neshody, abyste přepsali kontrolu a pokračovali v nahrání.
+## What if a flash fails and my device becomes unresponsive?
+If your device is unresponsive after a failed flash, you can easily recover it:
+1. Hold the BOOT button on the device while plugging it in via USB to enter bootloader mode.
+2. Use a computer and the ELRS Web Flasher to re-flash the device over a wired USB/UART connection.
+3. For Wi-Fi-capable devices, you can also hold the BOOT 
 
-<!-- source_hash: 4de4fb02852e8f160449fd60465b7888 -->
+**Note:** There is a video link on the Resources Tab that shows how to do this.
+
+## Can I save the firmware file to my phone without flashing it?
+Yes. By going into **Settings** and enabling **Expert Mode**, you unlock the ability to save the assembled firmware binary directly to your mobile device's local storage instead of immediately flashing it Over-The-Air (OTA).
+
+This is especially useful if you want to flash the device manually using a dedicated hardware programmer (like an STLink or FTDI adapter).
+
+## I am getting a "Target Mismatch" error. What should I do?
+A target mismatch error occurs when the hardware target you selected in the app does not match the target of the firmware currently running on the device.
+
+To prevent accidental damage, the app will warn you if a mismatch is detected. However, if you are sure that the selected target is correct (for example, if you are converting a device to a different firmware variant or correcting a previous incorrect flash), you can tap **FORCE FLASH** in the mismatch dialog to override the check and proceed with the flash.
+
+<!-- source_hash: b979e04d58b9307fc2389f7a85824aee -->

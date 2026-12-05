@@ -18,18 +18,19 @@ import HardwareList from '~/components/HardwareList.astro';
     <ul class="space-y-2 text-sm text-text-muted list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> Všechny cíle ESP8285, ESP32, ESP32-C3 a ESP32-S3</li>
       <li class="flex gap-2"><span>•</span> Přijímače a vysílače s podporou Wi-Fi</li>
-      <li class="flex gap-2"><span>•</span> Verze ELRS 3.3.x a 4.x</li>
+      <li class="flex gap-2"><span>•</span> ELRS ve verzích 3.3.x a 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpacks (TX, VRx, Timer, AAT), firmware Backpack verze 1.5.0 a novější</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
     <div class="flex items-center gap-2 mb-3 text-white/70">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>
-      <h3 class="text-lg font-bold m-0 italic">Nepodporováno (ve vývoji)</h3>
+      <h3 class="text-lg font-bold m-0 italic">Nepodporováno (pracuje se na tom)</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
-      <li class="flex gap-2"><span>•</span> Cíle STM32 vyžadující sériové flashování pomocí STLink</li>
-      <li class="flex gap-2"><span>•</span> Metody flashování Betaflight Passthrough</li>
-      <li class="flex gap-2"><span>•</span> Přímé USB/sériové připojení na iOS</li>
+      <li class="flex gap-2"><span>•</span> Cíle STM32 vyžadující sériové flashování přes STLink</li>
+      <li class="flex gap-2"><span>•</span> Metody flashování přes Betaflight Passthrough</li>
+      <li class="flex gap-2"><span>•</span> Přímá připojení USB/sériová připojení na iOS</li>
     </ul>
   </div>
 </div>
@@ -38,12 +39,14 @@ import HardwareList from '~/components/HardwareList.astro';
 
 ## Podporovaná zařízení
 
+V případě ExpressLRS Backpacks aplikace vypisuje cíle Backpack zveřejněné v sestavení Backpack, které si stáhnete; viz [Flashování Backpacku](/user_guide#flashing-a-backpack).
+
 <HardwareList />
 
 ---
 
 ## Testované binární soubory
-Interní sestavovač firmwaru byl funkčně ověřen proti oficiálním výstupům kompilátoru ExpressLRS pro následující cíle:
+Interní sestavovač firmwaru byl funkčně ověřen oproti oficiálním výstupům kompilátoru ExpressLRS pro následující cíle:
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ Interní sestavovač firmwaru byl funkčně ověřen proti oficiálním výstup�
   <div class="break-inside-avoid px-2 py-1">• Squid Stick dongle V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}
