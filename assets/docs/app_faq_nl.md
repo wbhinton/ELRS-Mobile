@@ -1,69 +1,95 @@
-# Wandelgids
+# Walkthrough
 
-## Fase 1: Firmware Cachen
-1. **Verbind met het internet:** Zorg ervoor dat uw telefoon is verbonden met het internet (bijv. thuis-Wi-Fi of mobiel netwerk).
+## Phase 1: Caching Firmware
+1. **Connect to the Internet:** Zorg ervoor dat je telefoon is verbonden met internet (bijv. thuiswifi of mobiel netwerk).
 2. **Open Firmware Manager:** Navigeer naar de Firmware Manager in de app.
-3. **Download Release:** Tik op het downloadpictogram naast de gewenste ExpressLRS release. Dit cachet veilig de benodigde firmware-targets en hardwaredefinities op uw telefoon voor 100% offline gebruik.
+3. **Download Release:** Tik op het downloadpictogram naast je gewenste ExpressLRS-release. Dit slaat de vereiste firmwaretargets en hardwaredefinities veilig op je telefoon op voor 100% offline gebruik.
+4. **Backpack Firmware:** Om een Backpack te flashen, open je het tabblad **Backpack** in de Firmware Manager en download je op dezelfde manier een Backpack-release.
 
-## Fase 2: Verbinding maken met uw apparaat
-1. **Schakel apparaat in:** Schakel uw ExpressLRS Receiver (RX) of Transmitter (TX) in.
-2. **Wacht op Hotspot:** Wacht tot het apparaat in Wi-Fi Hotspot Mode gaat (aangegeven door een snel knipperende LED).
-3. **Verbind met Hotspot:** Verbind de Wi-Fi van uw telefoon met het `ExpressLRS RX` of `ExpressLRS TX` netwerk met behulp van het wachtwoord `expresslrs`.
-* **Opmerking:** ELRS Mobile handelt gedwongen routing van nature af, zodat uw telefoon niet stilletjes terugschakelt naar 5G/LTE.
+## Phase 2: Connecting to Your Device
+1. **Power on Device:** Schakel je ExpressLRS Receiver (RX) of Transmitter (TX) in.
+2. **Wait for Hotspot:** Wacht tot het apparaat de Wi-Fi Hotspot-modus opstart (aangegeven door een snel knipperende led).
+3. **Connect to Hotspot:** Verbind de wifi van je telefoon met het netwerk `ExpressLRS RX` of `ExpressLRS TX` met het wachtwoord `expresslrs`.
+* **Note:** ELRS Mobile handelt geforceerde routering automatisch af, zodat je telefoon niet stilletjes terugschakelt naar 5G/LTE.
 
-## Fase 3: Firmware Flashen
-1. **Navigeer naar Flash Apparaat:** Selecteer vanaf het hoofddashboard **Flash Apparaat**.
-2. **Target Selectie:** Gebruik de trapsgewijze dropdowns om de leverancier en de specifieke hardware-target te selecteren.
-3. **Versie Selectie:** Kies een beschikbare firmwareversie uit uw offline repository.
-4. **Configuratie & Profielen:** Kies of creëer een **Flashing Profile** (bijv. "My Quads", "Race Spec") om uw aangepaste inloggegevens te laden. De applicatie bewaart de Wi-Fi SSID, Wi-Fi Password, Binding Phrase, Regulatory Domain en Auto-On intervallen in deze benoemde profielen, zodat u ze niet opnieuw hoeft in te voeren bij het wisselen tussen verschillende setups.
-5. **Build & Flash:** Tik op **FLASH**. Het systeem patcht het binaire bestand met uw lokale inloggegevens en uploadt het.
-* **Cruciaal:** Wacht altijd op de succesbevestiging en totdat de LED van het apparaat weer knippert voordat u de stekker eruit trekt!
+## Phase 3: Flashing Firmware
+1. **Navigate to Flash Device:** Selecteer **Flash Device** vanuit het hoofd-dashboard.
+2. **Target Selection:** Gebruik de onder elkaar hangende vervolgkeuzemenu's om de leverancier en het specifieke hardwaretarget te selecteren.
+3. **Version Selection:** Kies een beschikbare firmwareversie uit je offline repository.
+4. **Configuration & Profiles:** Kies of maak een **Flashing Profile** (bijv. "My Quads", "Race Spec") om je aangepaste inloggegevens te laden. De applicatie onthoudt het Wi-Fi SSID, Wi-Fi-wachtwoord, Binding Phrase, Regulatory Domain en Auto-On-intervallen in deze benoemde profielen, zodat je ze niet opnieuw hoeft in te voeren wanneer je wisselt tussen verschillende setups.
+5. **Build & Flash:** Tik op **FLASH**. Het systeem past de binary aan met je lokale inloggegevens en uploadt deze.
+* **Crucial:** Wacht altijd op de succesbevestiging en totdat de led van het apparaat weer begint te knipperen voordat je de stekker loskoppelt!
+
+## Flashing a Backpack
+1. **Download Backpack Firmware:** Download, terwijl je online bent, een Backpack-release (1.5.0 of nieuwer) via het tabblad **Backpack** van de Firmware Manager.
+2. **Start the Backpack's Wi-Fi:** Elk type Backpack start zijn hotspot op een andere manier. Schakel op het Flash-scherm over naar **Backpack**, kies je **Backpack Type** en tik op **How do I connect to my Backpack?** voor de stappen.
+3. **Join the Backpack's Hotspot:** Verbind je telefoon met het eigen netwerk van de Backpack (bijvoorbeeld `ExpressLRS TX Backpack`) met het wachtwoord `expresslrs`. De app zoekt de Backpack en schakelt het Flash-scherm over naar de Backpack-modus.
+4. **Select Target and Version:** Kies de leverancier en het product van je Backpack, en een gedownloade Backpack-versie.
+5. **Flash:** Tik op **FLASH**. Je binding phrase, wifi-netwerk en -wachtwoord en de wifi auto-on-interval uit het actieve profiel worden ingebouwd in de Backpack-firmware, net zoals de ExpressLRS Web Flasher dat doet.
 
 ---
 
-# Veelgestelde Vragen
+# FAQ
 
-## Heb ik een internetverbinding of mobiele service nodig om firmware te flashen?
-Nee. ELRS Mobile beschikt over **100% Offline Flashing**. Zolang u de firmwareversie eerder hebt gedownload via de Firmware Manager terwijl u op thuis-Wi-Fi was, kan de app de firmware dynamisch samenstellen en volledig offline flashen.
+## Do I need an internet connection or cellular service to flash firmware?
+Nee. ELRS Mobile beschikt over **100% Offline Flashing**. Zolang je de firmwareversie eerder hebt gedownload via de Firmware Manager terwijl je verbonden was met thuiswifi, kan de app de firmware volledig offline samenstellen en flashen.
 
-## Wat zijn Flashing Profiles en hoe gebruik ik ze?
-Flashing Profiles stellen u in staat om meerdere flash-configuraties op te slaan en ertussen te wisselen (bijv. "My Quads", "Stock / Factory Reset", "Race Spec"). Elk profiel bewaart veilig zijn eigen binding phrase, Wi-Fi SSID, Wi-Fi password, regulatory domains en Wi-Fi auto-on interval.
+## Can I flash my ExpressLRS Backpack with ELRS Mobile?
+Ja. ELRS Mobile flasht alle vier de Backpack-typen via wifi: **TX Backpacks** (ingebouwd in veel zenders en TX-modules), **VRx Backpacks** (brillen en video-ontvangers, zoals HDZero Goggles), **Timer Backpacks** (RotorHazard race timers) en **AAT Backpacks** (antennetrackers). Backpack-releases vanaf 1.5.0 worden ondersteund, en net als receiver-firmware kunnen deze thuis worden gedownload en offline op het veld worden geflasht.
+
+## How do I put my Backpack into Wi-Fi mode?
+Elke Backpack opent zijn eigen hotspot met het wachtwoord `expresslrs`:
+* **TX Backpack:** Open in het ExpressLRS Lua-script op je zender **WiFi Connectivity** en kies **Enable Backpack WiFi**. Maak verbinding met `ExpressLRS TX Backpack`.
+* **VRx Backpack:** Terwijl de bril of video-ontvanger aan staat en is gebonden met je TX, open je **WiFi Connectivity** in het Lua-script en kies je **Enable VRx WiFi**. Maak verbinding met `ExpressLRS VRx Backpack`.
+* **Timer Backpack:** Open in RotorHazard de instellingen van de ExpressLRS Backpack-plugin en kies **Start Backpack WiFi**. Maak verbinding met `ExpressLRS Timer Backpack`.
+* **AAT Backpack:** Druk eenmaal op de knop op de AAT Backpack tot het scherm "Wifi mode" toont. Maak verbinding met `ExpressLRS AAT Backpack`.
+
+**Note:** Maak voor een TX Backpack geen verbinding met `ExpressLRS TX`. Dat netwerk behoort toe aan de zender zelf en kan de Backpack niet bijwerken.
+
+## The app says my device is not a Backpack (or not a receiver/transmitter).
+Een Backpack is een afzonderlijke wifi-chip met eigen firmware. Backpack-firmware zou een receiver of transmitter onbruikbaar maken, en receiver/transmitter-firmware zou hetzelfde doen met een Backpack, dus de app weigert om het verkeerde bestand naar het verkeerde apparaat te sturen. De app controleert ook of de firmware bestemd is voor het verbonden Backpack-type. Zorg ervoor dat je telefoon is verbonden met de juiste hotspot en dat de schakelaar **RX/TX | Backpack** en het Backpack Type overeenkomen met het apparaat dat je flasht.
+
+## My Backpack reports a target name the app doesn't recognise.
+Veel Backpacks die nog op hun fabrieksfirmware draaien, rapporteren een eigen targetnaam, dus dit komt veel voor bij de eerste flash. De app vraagt je om dit te bevestigen in plaats de flash te blokkeren. Controleer of de geselecteerde leverancier en het product je daadwerkelijke hardware zijn en ga daarna verder.
+
+## What are Flashing Profiles and how do I use them?
+Met Flashing Profiles kun je meerdere flashconfiguraties opslaan en ertussen schakelen (bijv. "My Quads", "Stock / Factory Reset", "Race Spec"). Elk profiel slaat veilig zijn eigen binding phrase, Wi-Fi SSID, Wi-Fi-wachtwoord, regulatory domains en Wi-Fi auto-on-interval op.
 
 Om ze te gebruiken:
-1. Tik op het **+** (Toevoegen) pictogram naast de "Flashing Profile" dropdown in de kaart **Configuration Options**.
-2. Geef uw nieuwe profiel een naam en pas de instellingen aan. Wijzigingen worden direct automatisch opgeslagen.
-3. Selecteer een profiel uit de dropdown om alle parameters automatisch te wisselen.
-4. Om een profiel te verwijderen, selecteer het en tik op het prullenbak-/verwijderpictogram (u moet ten minste twee profielen hebben om er één te kunnen verwijderen).
+1. Tik op het **+** (Toevoegen) pictogram naast het vervolgkeuzemenu "Flashing Profile" in de kaart **Configuration Options**.
+2. Geef je nieuwe profiel een naam en pas de instellingen aan. Wijzigingen worden direct automatisch opgeslagen.
+3. Selecteer een willekeurig profiel uit het vervolgkeuzemenu om alle parameters automatisch te wisselen.
+4. Om een profiel te verwijderen, selecteer je het en tik je op het prullenbak-/verwijderpictogram (je moet ten minste twee profielen hebben om er een te kunnen verwijderen).
 
-## Ik krijg een "Not enough space" foutmelding bij het flashen van mijn ESP8285 ontvanger.
-ESP8285 chips (zoals die te vinden zijn op veel AIO-boards) hebben slechts 1MB totale fysieke opslag. Rechtstreeks updaten naar een belangrijke release (zoals van 3.x naar 4.x) via Wi-Fi kan leiden tot een tekort aan dual-partition ruimte omdat het inkomende bestand te groot is om naast de momenteel draaiende firmware uit te pakken.
+## I get a "Not enough space" error when flashing my ESP8285 receiver.
+ESP8285-chips (zoals te vinden op veel AIO-boards) hebben slechts 1 MB aan totale fysieke opslag. Rechtstreeks bijwerken naar een major release (zoals van 3.x naar 4.x) via wifi kan ervoor zorgen dat de dual-partition-ruimte vol raakt, omdat het binnenkomende bestand te groot is om te unpakken naast de momenteel actieve firmware. 
 
-**Hoe op te lossen:** Flash eerst uw ontvanger naar een tussenversie (zoals **3.6.3**). Zodra deze de slankere 3.6.3 firmware draait, heeft u voldoende partitieruimte om succesvol naar uw gewenste 4.0 target te flashen. Als alternatief, schakel **Expert Mode** in Instellingen in, sla het gebouwde binaire bestand lokaal op, en flash het handmatig via een bekabelde Betaflight Passthrough verbinding.
+**How to fix:** Flasht je receiver eerst naar een tussenliggende versie (zoals **3.6.3**). Zodra deze op de slankere 3.6.3-firmware draait, heb je voldoende partitieruimte om succesvol te flashen naar je gewenste 4.0-target. Schakel alternatief **Expert Mode** in bij Instellingen, sla de samengestelde binary lokaal op en flasht deze handmatig via een bekabelde Betaflight Passthrough-verbinding.
 
-## Waar vind ik het ExpressLRS Lua script voor mijn zender?
-ELRS Mobile wordt geleverd met het universele, versie-onafhankelijke Lua script ingebouwd! Om het te verkrijgen:
-1. Ga naar **Instellingen** en schakel **Expert Mode** in.
+## Where do I find the ExpressLRS Lua script for my radio?
+ELRS Mobile heeft het universele, versie-onafhankelijke Lua-script direct ingebouwd! Om het te verkrijgen:
+1. Ga naar **Settings** en schakel **Expert Mode** in.
 2. Tik op **Export ELRS Lua Script**.
-3. Dit slaat `elrs.lua` rechtstreeks op in de lokale opslag van uw telefoon. Schakel uw zender in en sluit deze via USB aan op uw telefoon, zorg ervoor dat u de "USB Storage" modus op uw zender selecteert en breng het bestand over naar uw `SCRIPTS/TOOLS` map met behulp van de bestandsbeheerder van uw telefoon.
+3. Hiermee wordt `elrs.lua` direct opgeslagen in de lokale opslag van je telefoon. Schakel je zender in en sluit hem aan op je telefoon via USB. Zorg ervoor dat je de modus "USB Storage" selecteert op je zender en breng het bestand over naar je `SCRIPTS/TOOLS`-map met behulp van de bestandsbeheerder van je telefoon. 
 
-**Opmerking:** U moet alle eerdere versies van het elrs.lua script (bijv. elrs_v2.lua, elrs_v3.lua, enz.) van de SD-kaart van uw zender verwijderen voordat u het nieuwe script gebruikt.
+**Note:** Je moet eventuele eerdere versies van het elrs.lua-script (bijv. elrs_v2.lua, elrs_v3.lua, enz.) van de SD-kaart van je zender verwijderen voordat je het nieuwe script gebruikt.
 
-## Wat als een flash mislukt en mijn apparaat niet meer reageert?
-Als uw apparaat niet meer reageert na een mislukte flash, kunt u het eenvoudig herstellen:
-1. Houd de BOOT-knop op het apparaat ingedrukt terwijl u het via USB aansluit om de bootloader-modus te activeren.
-2. Gebruik een computer en de ELRS Web Flasher om het apparaat opnieuw te flashen via een bekabelde USB/UART verbinding.
-3. Voor Wi-Fi-geschikte apparaten kunt u ook de BOOT
+## What if a flash fails and my device becomes unresponsive?
+Als je apparaat niet meer reageert na een mislukte flash, kun je het eenvoudig herstellen:
+1. Houd de BOOT-knop op het apparaat ingedrukt terwijl je de USB-kabel aansluit om naar de bootloader-modus te gaan.
+2. Gebruik een computer en de ExpressLRS Web Flasher om het apparaat opnieuw te flashen via een bekabelde USB/UART-verbinding.
+3. Voor apparaten met wifi-functionaliteit kun je ook de BOOT-knop ingedrukt houden...
 
-**Opmerking:** Er is een videolink op het tabblad Resources die laat zien hoe u dit doet.
+**Note:** Er staat een videolink op het tabblad Resources die laat zien hoe je dit doet.
 
-## Kan ik het firmwarebestand op mijn telefoon opslaan zonder het te flashen?
-Ja. Door naar **Instellingen** te gaan en **Expert Mode** in te schakelen, ontgrendelt u de mogelijkheid om het geassembleerde firmware-binaire bestand rechtstreeks op de lokale opslag van uw mobiele apparaat op te slaan in plaats van het onmiddellijk Over-The-Air (OTA) te flashen.
+## Can I save the firmware file to my phone without flashing it?
+Ja. Door naar **Settings** te gaan en **Expert Mode** in te schakelen, ontgrendel je de mogelijkheid om de samengestelde firmware-binary direct op te slagen in de lokale opslag van je mobiele apparaat in plaats van deze direct Over-The-Air (OTA) te flashen.
 
-Dit is vooral handig als u het apparaat handmatig wilt flashen met behulp van een speciale hardwareprogrammeur (zoals een STLink of FTDI adapter).
+Dit is met name handig als je het apparaat handmatig wilt flashen met een dedicated hardwareprogrammeur (zoals een STLink- of FTDI-adapter).
 
-## Ik krijg een "Target Mismatch" foutmelding. Wat moet ik doen?
-Een target mismatch fout treedt op wanneer de hardware-target die u in de app hebt geselecteerd niet overeenkomt met de target van de firmware die momenteel op het apparaat draait.
+## I am getting a "Target Mismatch" error. What should I do?
+Een target mismatch-fout treedt op wanneer het hardwaretarget dat je in de app hebt geselecteerd niet overeenkomt met het target van de firmware die momenteel op het apparaat draait.
 
-Om accidentele schade te voorkomen, waarschuwt de app u als een mismatch wordt gedetecteerd. Als u er echter zeker van bent dat de geselecteerde target correct is (bijvoorbeeld als u een apparaat converteert naar een andere firmwarevariant of een eerdere onjuiste flash corrigeert), kunt u op **FORCE FLASH** tikken in het mismatch-dialoogvenster om de controle te omzeilen en door te gaan met de flash.
+Om accidentele schade te voorkomen, waarschuwt de app je als er een mismatch wordt gedetecteerd. Als je echter zeker weet dat het geselecteerde target correct is (bijvoorbeeld als je een apparaat omzet naar een andere firmwarevariant of een eerdere incorrecte flash corrigeert), kun je tikken op **FORCE FLASH** in het mismatch-dialoogvenster om de controle te negeren en door te gaan met de flash.
 
-<!-- source_hash: 4de4fb02852e8f160449fd60465b7888 -->
+<!-- source_hash: b979e04d58b9307fc2389f7a85824aee -->

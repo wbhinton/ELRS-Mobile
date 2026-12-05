@@ -1,5 +1,5 @@
 ---
-title: "Підтримуване обладнання"
+title: "Підтримуване апаратне забезпечення"
 slug: uk/supported_hardware
 sidebar:
   order: 4
@@ -18,7 +18,8 @@ import HardwareList from '~/components/HardwareList.astro';
     <ul class="space-y-2 text-sm text-text-muted list-none pl-0 m-0">
       <li class="flex gap-2"><span>•</span> Усі цілі ESP8285, ESP32, ESP32-C3 та ESP32-S3</li>
       <li class="flex gap-2"><span>•</span> Приймачі та передавачі з підтримкою Wi-Fi</li>
-      <li class="flex gap-2"><span>•</span> Версії ELRS 3.3.x та 4.x</li>
+      <li class="flex gap-2"><span>•</span> ELRS версій 3.3.x та 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpacks (TX, VRx, Timer, AAT), прошивка Backpack 1.5.0 та новіші</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
@@ -27,9 +28,9 @@ import HardwareList from '~/components/HardwareList.astro';
       <h3 class="text-lg font-bold m-0 italic">Не підтримується (в розробці)</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
-      <li class="flex gap-2"><span>•</span> Цілі STM32, що вимагають послідовного прошивання через STLink</li>
-      <li class="flex gap-2"><span>•</span> Методи прошивання Betaflight Passthrough</li>
-      <li class="flex gap-2"><span>•</span> Прямі USB/послідовні з'єднання на iOS</li>
+      <li class="flex gap-2"><span>•</span> Цілі STM32, що вимагають прошивки через послідовний порт STLink</li>
+      <li class="flex gap-2"><span>•</span> Методи прошивки через Betaflight Passthrough</li>
+      <li class="flex gap-2"><span>•</span> Прямі USB/Serial підключення на iOS</li>
     </ul>
   </div>
 </div>
@@ -38,12 +39,14 @@ import HardwareList from '~/components/HardwareList.astro';
 
 ## Підтримувані пристрої
 
+Для ExpressLRS Backpacks застосунок показує цілі Backpack, опубліковані у завантаженому вами випуску Backpack; див. [Прошивка Backpack](/user_guide#flashing-a-backpack).
+
 <HardwareList />
 
 ---
 
-## Протестовані бінарні файли
-Внутрішній асемблер прошивки було функціонально перевірено на відповідність вихідним даним офіційного компілятора ExpressLRS для таких цілей:
+## Протестовані двійкові файли
+Внутрішній компілятор прошивок пройшов функціональну перевірку на офіційних вихідних даних компілятора ExpressLRS для наступних цілей:
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ import HardwareList from '~/components/HardwareList.astro';
   <div class="break-inside-avoid px-2 py-1">• Squid Stick dongle V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}

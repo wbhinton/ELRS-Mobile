@@ -5,6 +5,7 @@ Fails (exit 1) on problems a model or the translation scripts can introduce:
   - `{placeholder}` sets that differ from English in ui.json
   - HTML tags inside ui.json strings
   - link targets in translated docs that differ from the English source
+  - same-page #anchor links that match no heading on the page
   - MDX docs missing the component import or tag
   - Starlight aside (:::note etc.) sequences that differ from English
 
@@ -17,6 +18,7 @@ Usage: python3 website/scripts/check_translations.py
 import hashlib
 import json
 import re
+import unicodedata
 import sys
 from pathlib import Path
 
@@ -30,6 +32,23 @@ PLACEHOLDER = re.compile(r"\{\w+\}")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 ASIDE = re.compile(r"^:::(\w+)", re.M)
 STAMP = re.compile(r"source_hash: ([0-9a-f]{32})")
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.M)
+
+
+def slugify(heading):
+    """Heading ID as Starlight (github-slugger) makes it: accents and scripts kept."""
+    kept = "".join(c for c in heading.lower() if c.isalnum() or c in "-_ " or unicodedata.category(c).startswith("M"))
+    return kept.replace(" ", "-")
+
+
+def external_links(text):
+    """Link targets that must match English: same-page #anchors follow the translated headings."""
+    return sorted({t for t in LINK.findall(text) if not t.startswith("#")})
+
+
+def broken_anchors(text):
+    slugs = {slugify(h) for h in HEADING.findall(text)}
+    return sorted({t for t in LINK.findall(text) if t.startswith("#") and t[1:] not in slugs})
 
 errors, warnings = [], []
 
@@ -66,15 +85,17 @@ def check_docs():
         if not slug or slug.group(1).strip() not in slugs:
             continue
         source_hash = hashlib.md5(source.read_bytes()).hexdigest()
-        links, asides = sorted(set(LINK.findall(text))), ASIDE.findall(text)
+        links, asides = external_links(text), ASIDE.findall(text)
         for copy in sorted(DOCS.glob(f"*/guides/{source.name}")):
             where = copy.relative_to(ROOT)
             body = copy.read_text()
             if "�" in body:
                 errors.append(f"{where}: replacement character (corrupted UTF-8)")
-            if sorted(set(LINK.findall(body))) != links:
-                diff = set(LINK.findall(body)) ^ set(links)
+            if external_links(body) != links:
+                diff = set(external_links(body)) ^ set(links)
                 errors.append(f"{where}: link targets differ from English: {sorted(diff)}")
+            if broken_anchors(body):
+                errors.append(f"{where}: links to missing headings: {broken_anchors(body)}")
             if ASIDE.findall(body) != asides:
                 errors.append(f"{where}: callouts differ from English")
             if source.suffix == ".mdx":

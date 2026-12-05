@@ -61,39 +61,39 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get noDeviceFoundHint =>
-      'Join your device\'s WiFi hotspot, or the same WiFi as it.';
+      'Připojte se k WiFi hotspotu vašeho zařízení nebo ke stejné WiFi síti.';
 
   @override
-  String get wifiSettingsLabel => 'WiFi Settings';
+  String get wifiSettingsLabel => 'Nastavení WiFi';
 
   @override
-  String get enterIpAddressLabel => 'Enter IP Address';
+  String get enterIpAddressLabel => 'Zadat IP adresu';
 
   @override
-  String get connectHelpLink => 'How to connect';
+  String get connectHelpLink => 'Jak se připojit';
 
   @override
-  String get connectHelpTitle => 'Connect to Your Device';
+  String get connectHelpTitle => 'Připojení k zařízení';
 
   @override
   String get connectHelpStep1 =>
-      'Put the device in WiFi mode. A receiver starts WiFi by itself about 60 seconds after power-up if no transmitter connects to it. For a transmitter, open the ExpressLRS Lua script on the radio, then choose WiFi Connectivity, then Enable WiFi.';
+      'Přepněte zařízení do režimu WiFi. Přijímač spustí WiFi sám přibližně 60 sekund po zapnutí, pokud se k němu nepřipojí žádný vysílač. U vysílače otevřete skript ExpressLRS Lua na vysílačce, vyberte možnost WiFi Connectivity a poté Enable WiFi.';
 
   @override
   String get connectHelpStep2 =>
-      'If the device was flashed with your home WiFi details, it joins your home WiFi. Keep your phone on the same network and the app finds the device by itself.';
+      'Pokud bylo zařízení naprogramováno údaji o vaší domácí WiFi, připojí se k ní. Ponechte telefon na stejné síti a aplikace zařízení sama vyhledá.';
 
   @override
   String get connectHelpStep3 =>
-      'Otherwise, join the device\'s own WiFi hotspot: \"ExpressLRS RX\" for a receiver or \"ExpressLRS TX\" for a transmitter, with the password \"expresslrs\".';
+      'V opačném případě se připojte k vlastnímu WiFi hotspotu zařízení: „ExpressLRS RX“ pro přijímač nebo „ExpressLRS TX“ pro vysílač, s heslem „expresslrs“.';
 
   @override
   String get connectHelpStep4 =>
-      'Still not found? Enter the device\'s IP address. On the device\'s own hotspot it is 10.0.0.1.';
+      'Stále zařízení nenacházíte? Zadejte jeho IP adresu. Na vlastním hotspotu zařízení je to 10.0.0.1.';
 
   @override
   String get wifiSettingsUnavailable =>
-      'Couldn\'t open WiFi settings. Open them from your phone\'s settings to join the device\'s hotspot.';
+      'Nepodařilo se otevřít nastavení WiFi. Otevřete je v nastavení telefonu a připojte se k hotspotu zařízení.';
 
   @override
   String get manualConnectionLabel => 'Ruční připojení';
@@ -370,10 +370,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get regulatoryDomainLabel => 'Regulační doména';
 
   @override
-  String get regulatoryDomainSubGhzLabel => 'Regulatory Domain (900/433MHz)';
+  String get regulatoryDomainSubGhzLabel => 'Regulační doména (900/433 MHz)';
 
   @override
-  String get regulatoryDomain2400Label => 'Regulatory Domain (2.4GHz)';
+  String get regulatoryDomain2400Label => 'Regulační doména (2,4 GHz)';
 
   @override
   String get regDomainIsm => 'ISM (2.4GHz)';
@@ -427,124 +427,124 @@ class AppLocalizationsCs extends AppLocalizations {
   String get flashModeBackpack => 'Backpack';
 
   @override
-  String get deviceKindRxTx => 'receiver or transmitter';
+  String get deviceKindRxTx => 'přijímač nebo vysílač';
 
   @override
-  String get deviceKindBackpack => 'Backpack';
+  String get deviceKindBackpack => 'Základní modul';
 
   @override
-  String get deviceKindTxBackpack => 'TX Backpack';
+  String get deviceKindTxBackpack => 'Vysílačový modul (TX Backpack)';
 
   @override
-  String get deviceKindVrxBackpack => 'VRx Backpack';
+  String get deviceKindVrxBackpack => 'Modul video přijímače (VRx Backpack)';
 
   @override
-  String get deviceKindTimerBackpack => 'Timer Backpack';
+  String get deviceKindTimerBackpack => 'Časovačový modul (Timer Backpack)';
 
   @override
-  String get deviceKindAatBackpack => 'AAT Backpack';
+  String get deviceKindAatBackpack => 'Modul anténního trackeru (AAT Backpack)';
 
   @override
   String get flashErrorBackpackFirmwareOnRxTx =>
-      'The connected device is a receiver or transmitter, not a Backpack. Backpack firmware is only for the separate Backpack WiFi chip and would leave this device unusable. Join the Backpack\'s own hotspot, or switch to receiver/transmitter firmware.';
+      'Připojené zařízení je přijímač nebo vysílač, nikoli přídavný modul Backpack. Firmware Backpacku je určen pouze pro samostatný WiFi čip modulu a toto zařízení by po něm zůstalo nefunkční. Připojte se k hotspotu samotného modulu Backpack, nebo přepněte na firmware pro přijímač či vysílač.';
 
   @override
   String flashErrorRxTxFirmwareOnBackpack(String kind) {
-    return 'The connected device is a $kind, not a receiver or transmitter. A Backpack is a separate WiFi chip with its own firmware, and receiver/transmitter firmware would leave it unusable. Switch to Backpack firmware, or join your receiver\'s or transmitter\'s own hotspot.';
+    return 'Připojené zařízení je $kind, nikoli přijímač nebo vysílač. Modul Backpack je samostatný WiFi čip s vlastním firmwarem a firmware pro přijímač či vysílač by jej zanechal nefunkční. Přepněte na firmware pro Backpack, nebo se připojte k hotspotu vašeho přijímače či vysílače.';
   }
 
   @override
   String flashErrorWrongBackpackType(String found, String expected) {
-    return 'The connected device is a $found, but this firmware is for a $expected. Each Backpack type runs only its own firmware. Select the firmware that matches the connected device.';
+    return 'Připojené zařízení je $found, ale tento firmware je určen pro $expected. Každý typ modulu Backpack používá pouze svůj vlastní firmware. Vyberte firmware, který odpovídá připojenému zařízení.';
   }
 
   @override
-  String get backpackTypeLabel => 'Backpack Type';
+  String get backpackTypeLabel => 'Typ modulu Backpack';
 
   @override
-  String get backpackConnectHelpLink => 'How do I connect to my Backpack?';
+  String get backpackConnectHelpLink => 'Jak se připojit k modulu Backpack?';
 
   @override
   String backpackConnectTitle(String kind) {
-    return 'Connect to your $kind';
+    return 'Připojte se k zařízení $kind';
   }
 
   @override
   String get backpackConnectStepTx1 =>
-      'Turn on your radio with the TX module installed.';
+      'Zapněte vysílač s nainstalovaným TX modulem.';
 
   @override
   String get backpackConnectStepTx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable Backpack WiFi.';
+      'V Lua skriptu ExpressLRS na vysílači otevřete položku WiFi Connectivity a poté vyberte možnost Enable Backpack WiFi.';
 
   @override
   String get backpackConnectStepTx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS TX Backpack\" with the password \"expresslrs\". Do not join \"ExpressLRS TX\": it cannot update the Backpack.';
+      'Ve vašem telefonu se připojte k Wi-Fi síti „ExpressLRS TX Backpack“ s heslem „expresslrs“. Nepřipojujte se k síti „ExpressLRS TX“: tou nelze Backpack aktualizovat.';
 
   @override
   String get backpackConnectStepTx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Vraťte se do této aplikace. Backpack se vyhledá automaticky.';
 
   @override
   String get backpackConnectStepVrx1 =>
-      'Turn on your goggles or video receiver, and your radio with the TX module installed. The Backpack must be bound to that TX.';
+      'Zapněte své brýle nebo video přijímač a vysílač s nainstalovaným TX modulem. Backpack musí být spárován s tímto vysílačem.';
 
   @override
   String get backpackConnectStepVrx2 =>
-      'In the ExpressLRS Lua script on the radio, open WiFi Connectivity, then choose Enable VRx WiFi.';
+      'V Lua skriptu ExpressLRS na vysílači otevřete položku WiFi Connectivity a poté vyberte možnost Enable VRx WiFi.';
 
   @override
   String get backpackConnectStepVrx3 =>
-      'On your phone, join the WiFi network \"ExpressLRS VRx Backpack\" with the password \"expresslrs\".';
+      'Ve vašem telefonu se připojte k Wi-Fi síti „ExpressLRS VRx Backpack“ s heslem „expresslrs“.';
 
   @override
   String get backpackConnectStepVrx4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Vraťte se do této aplikace. Backpack se vyhledá automaticky.';
 
   @override
   String get backpackConnectStepTimer1 =>
-      'Make sure your race timer with the Timer Backpack is powered on.';
+      'Ujistěte se, že je časomíra s Timer Backpack zapnutá.';
 
   @override
   String get backpackConnectStepTimer2 =>
-      'In RotorHazard, open the ExpressLRS Backpack plugin settings and choose Start Backpack WiFi.';
+      'V aplikaci RotorHazard otevřete nastavení pluginu ExpressLRS Backpack a vyberte možnost Start Backpack WiFi.';
 
   @override
   String get backpackConnectStepTimer3 =>
-      'On your phone, join the WiFi network \"ExpressLRS Timer Backpack\" with the password \"expresslrs\".';
+      'Ve vašem telefonu se připojte k Wi-Fi síti „ExpressLRS Timer Backpack“ s heslem „expresslrs“.';
 
   @override
   String get backpackConnectStepTimer4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Vraťte se do této aplikace. Backpack se vyhledá automaticky.';
 
   @override
-  String get backpackConnectStepAat1 => 'Power on your antenna tracker.';
+  String get backpackConnectStepAat1 => 'Zapněte svůj anténní tracker.';
 
   @override
   String get backpackConnectStepAat2 =>
-      'Press the button on the AAT Backpack once. Its screen shows \"Wifi mode\".';
+      'Stiskněte jednou tlačítko na AAT Backpack. Na jeho obrazovce se zobrazí „Wifi mode“.';
 
   @override
   String get backpackConnectStepAat3 =>
-      'On your phone, join the WiFi network \"ExpressLRS AAT Backpack\" with the password \"expresslrs\".';
+      'V telefonu se připojte k Wi-Fi síti „ExpressLRS AAT Backpack“ s heslem „expresslrs“.';
 
   @override
   String get backpackConnectStepAat4 =>
-      'Come back to this app. The Backpack is found automatically.';
+      'Vraťte se do této aplikace. Backpack se vyhledá automaticky.';
 
   @override
   String get backpackFlashErrorUnconfirmed =>
-      'The Backpack disconnected before confirming the flash, so it may not have completed. Reconnect to the Backpack\'s WiFi hotspot and check its firmware version on the dashboard. If it hasn\'t changed, flash again.';
+      'Backpack se odpojil před potvrzením aktualizace, takže nemusela být dokončena. Znovu se připojte k Wi-Fi hotspotu Backpacku a zkontrolujte verzi jeho firmwaru na přehledu. Pokud se nezměnila, aktualizaci opakujte.';
 
   @override
-  String get targetUnverifiedTitle => 'Target Not Verified';
+  String get targetUnverifiedTitle => 'Cíl nebyl ověřen';
 
   @override
   String get targetUnverifiedMessage =>
-      'The Backpack did not report which firmware it runs, so the selected target cannot be checked. Only continue if you are sure it is the right target.';
+      'Backpack neohlásil, jaký firmware používá, takže vybraný cíl nelze zkontrolovat. Pokračujte pouze v případě, že jste si jisti, že jde o správný cíl.';
 
   @override
-  String get flashAnywayLabel => 'Flash Anyway';
+  String get flashAnywayLabel => 'Přesto přepsat';
 
   @override
   String get flashErrorOfflineFlash =>
@@ -566,23 +566,23 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get flashErrorDeviceAddressMissing =>
-      'Lost the connection to the device, so the firmware was not sent. Wait until the device shows as connected again, then retry. If it doesn\'t reconnect, rejoin the device\'s WiFi hotspot or check that it is on your WiFi network.';
+      'Ztratilo se připojení k zařízení, takže firmware nebyl odeslán. Počkejte, až se zařízení opět zobrazí jako připojené, a zkuste to znovu. Pokud se nepřipojí, připojte se znovu k Wi-Fi hotspotu zařízení nebo zkontrolujte, zda je ve vaší Wi-Fi síti.';
 
   @override
   String get flashErrorInvalidImage =>
-      'The firmware file failed a safety check and was not sent to the device. Delete this version in the Firmware Manager, download it again, and retry.';
+      'Soubor firmwaru neprošel bezpečnostní kontrolou a nebyl odeslán do zařízení. Smažte tuto verzi ve Správci firmwaru, stáhněte ji znovu a zkuste to opakovat.';
 
   @override
   String get flashErrorWrongMagicByte =>
-      'The device rejected this firmware because it isn\'t built for the device\'s chip. Nothing was written, and the device still works. Check that the selected target matches your hardware exactly, then try again.';
+      'Zařízení tento firmware odmítlo, protože není sestaveno pro čip tohoto zařízení. Nic nebylo zapsáno a zařízení stále funguje. Zkontrolujte, zda zvolený cíl přesně odpovídá vašemu hardwaru, a zkuste to znovu.';
 
   @override
   String get flashErrorNotEnoughSpace =>
-      'The firmware is larger than the space available on the device, so the device refused it. Nothing was written. Check that the selected target matches your hardware. If it does, flash this device with the ExpressLRS Configurator over USB or EdgeTX passthrough instead.';
+      'Firmware je větší než dostupná paměť v zařízení, takže jej zařízení odmítlo. Nic nebylo zapsáno. Zkontrolujte, zda zvolený cíl odpovídá vašemu hardware. Pokud ano, naplňte toto zařízení firmwarem pomocí ExpressLRS Configuratoru přes USB nebo průchozí režim (passthrough) EdgeTX.';
 
   @override
   String get flashErrorUploadInterrupted =>
-      'The connection dropped during the upload, so nothing was installed and the device still has its old firmware. The device stays stuck partway through the update until it restarts: unplug its power or the battery, plug it back in, reconnect to it, then flash again.';
+      'Během nahrávání došlo k přerušení připojení, takže nic nebylo nainstalováno a zařízení má stále původní firmware. Zařízení zůstane zaseknuté uprostřed aktualizace, dokud se neresetuje: odpojte napájení nebo baterii, znovu je zapojte, připojte se k němu a zkuste flashování opakovat.';
 
   @override
   String get validationSsidTooLong => 'SSID musí mít 32 znaků nebo méně';
@@ -601,24 +601,24 @@ class AppLocalizationsCs extends AppLocalizations {
     String deviceProduct,
     String selectedProduct,
   ) {
-    return 'The device reports that it is a $deviceProduct, but you selected $selectedProduct.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+    return 'Zařízení hlásí, že se jedná o $deviceProduct, ale vy jste vybrali $selectedProduct.\n\nTo může být v pořádku: zařízení s výrobním nebo starším firmwarem někdy hlásí dřívější název pro stejný hardware a některé produkty byly přejmenovány.\n\nPokud jste si jisti, že zvolený cíl odpovídá vašemu hardware, tlačítko Vynutit flash (Force Flash) jej přesto nainstaluje. Pokud se jedná o nesprávný cíl, zařízení nemusí správně fungovat, dokud nebude znovu flashováno se správným cílem, což může vyžadovat USB nebo průchozí připojení (passthrough).';
   }
 
   @override
   String get targetMismatchUnnamedMessage =>
-      'The firmware target you selected is different from the one the device reports.\n\nThis can be fine: a device on factory or older firmware sometimes reports an earlier name for the same hardware, and some products have been renamed.\n\nIf you\'re sure the selected target is your hardware, Force Flash installs it anyway. If it\'s the wrong target, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+      'Zvolený cíl firmware se liší od toho, který hlásí zařízení.\n\nTo může být v pořádku: zařízení s výrobním nebo starším firmwarem někdy hlásí dřívější název pro stejný hardware a některé produkty byly přejmenovány.\n\nPokud jste si jisti, že zvolený cíl odpovídá vašemu hardware, tlačítko Vynutit flash (Force Flash) jej přesto nainstaluje. Pokud se jedná o nesprávný cíl, zařízení nemusí správně fungovat, dokud nebude znovu flashováno se správným cílem, což může vyžadovat USB nebo průchozí připojení (passthrough).';
 
   @override
   String backpackTargetMismatchMessage(
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'The Backpack is running the $deviceTarget firmware target, but you selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return 'Backpack používá cíl firmware $deviceTarget, ale vy jste vybrali $selectedProduct. Flashování nesprávného cíle může způsobit, že Backpack bude nepoužitelný. Jste si jisti, že chcete vynutit flashování?';
   }
 
   @override
   String backpackTargetMismatchUnknownDeviceMessage(String selectedProduct) {
-    return 'The Backpack refused this firmware because it does not match the hardware it is running. You selected $selectedProduct. Flashing the wrong target can leave the Backpack unusable. Are you sure you want to force flash?';
+    return 'Modul Backpack odmítl tento firmwar, protože neodpovídá hardwaru, na kterém běží. Vybrali jste $selectedProduct. Nahraní nesprávného typu může Backpack znefunkčnit. Jste si jisti, že chcete vynutit přepsání?';
   }
 
   @override
@@ -626,23 +626,23 @@ class AppLocalizationsCs extends AppLocalizations {
     String deviceTarget,
     String selectedProduct,
   ) {
-    return 'This Backpack reports the firmware target $deviceTarget, which the app doesn\'t recognise. Backpacks still on their factory firmware often report a name of their own, so this is common on the first flash. Make sure $selectedProduct is your hardware before flashing.';
+    return 'Tento Backpack hlásí cíl firmwaru $deviceTarget, který aplikace nepozná. Backpacky se záchytným továrním firmwarem často hlásí vlastní název, takže je to při prvním flashování běžné. Před flashováním se ujistěte, že $selectedProduct odpovídá vašemu hardwaru.';
   }
 
   @override
   String get forceFlashLabel => 'VYNUTIT NAHRÁNÍ';
 
   @override
-  String get useConnectedDeviceLabel => 'Use Connected Device';
+  String get useConnectedDeviceLabel => 'Použít připojené zařízení';
 
   @override
   String connectedDeviceTargetHint(String targetName) {
-    return 'Connected device: $targetName';
+    return 'Připojené zařízení: $targetName';
   }
 
   @override
   String targetAutoUpdatedSnackbar(String targetName) {
-    return 'Target set to $targetName for the connected device';
+    return 'Cíl nastaven na $targetName pro připojené zařízení';
   }
 
   @override
@@ -784,9 +784,10 @@ class AppLocalizationsCs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count verzí',
-      few: '$count verze',
-      one: '1 verze',
+      other: '$count verzí pro každou z RX/TX a Backpack firmwarů',
+      many: '1 verze pro každou z RX/TX a Backpack firmwarů',
+      few: '$count verze pro každou z RX/TX a Backpack firmwarů',
+      one: '1 verze pro každou z RX/TX a Backpack firmwarů',
     );
     return '$_temp0';
   }

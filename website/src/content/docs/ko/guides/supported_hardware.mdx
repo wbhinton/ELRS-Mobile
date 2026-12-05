@@ -16,34 +16,37 @@ import HardwareList from '~/components/HardwareList.astro';
       <h3 class="text-lg font-bold m-0 italic">지원됨</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted list-none pl-0 m-0">
-      <li class="flex gap-2"><span>•</span> 모든 ESP8285, ESP32, ESP32-C3, 및 ESP32-S3 대상</li>
+      <li class="flex gap-2"><span>•</span> 모든 ESP8285, ESP32, ESP32-C3 및 ESP32-S3 타겟</li>
       <li class="flex gap-2"><span>•</span> Wi-Fi 지원 수신기 및 송신기</li>
       <li class="flex gap-2"><span>•</span> ELRS 버전 3.3.x 및 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpack (TX, VRx, Timer, AAT), Backpack 펌웨어 1.5.0 이상</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
     <div class="flex items-center gap-2 mb-3 text-white/70">
       <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm37.66,130.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>
-      <h3 class="text-lg font-bold m-0 italic">지원되지 않음 (작업 중)</h3>
+      <h3 class="text-lg font-bold m-0 italic">지원되지 않음 (개발 중)</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
-      <li class="flex gap-2"><span>•</span> 직렬 STLink 플래싱이 필요한 STM32 대상</li>
-      <li class="flex gap-2"><span>•</span> Betaflight Passthrough 플래싱 방식</li>
-      <li class="flex gap-2"><span>•</span> iOS의 직접 USB/직렬 연결</li>
+      <li class="flex gap-2"><span>•</span> 시리얼 STLink 플래싱이 필요한 STM32 타겟</li>
+      <li class="flex gap-2"><span>•</span> Betaflight 패스스루 플래싱 방식</li>
+      <li class="flex gap-2"><span>•</span> iOS에서의 직접 USB/Serial 연결</li>
     </ul>
   </div>
 </div>
 
 ---
 
-## 지원되는 장치
+## 지원되는 기기
+
+ExpressLRS Backpack의 경우, 앱은 다운로드한 Backpack 릴리스에 게시된 Backpack 타겟을 나열합니다. [Backpack 플래싱하기](/user_guide#flashing-a-backpack)를 참조하세요.
 
 <HardwareList />
 
 ---
 
 ## 테스트된 바이너리
-내부 펌웨어 어셈블러는 다음 대상에 대해 공식 ExpressLRS 컴파일러 출력과 기능적으로 검증되었습니다:
+내부 펌웨어 어셈블러는 다음 타겟에 대한 공식 ExpressLRS 컴파일러 출력과 비교하여 기능적으로 검증되었습니다:
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ import HardwareList from '~/components/HardwareList.astro';
   <div class="break-inside-avoid px-2 py-1">• Squid Stick 동글 V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}

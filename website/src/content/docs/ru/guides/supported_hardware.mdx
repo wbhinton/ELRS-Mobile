@@ -1,5 +1,5 @@
 ---
-title: "Поддерживаемое оборудование"
+title: "Поддерживаемое аппаратное обеспечение"
 slug: ru/supported_hardware
 sidebar:
   order: 4
@@ -16,9 +16,10 @@ import HardwareList from '~/components/HardwareList.astro';
       <h3 class="text-lg font-bold m-0 italic">Поддерживается</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted list-none pl-0 m-0">
-      <li class="flex gap-2"><span>•</span> Все целевые устройства ESP8285, ESP32, ESP32-C3 и ESP32-S3</li>
+      <li class="flex gap-2"><span>•</span> Все цели на базе ESP8285, ESP32, ESP32-C3 и ESP32-S3</li>
       <li class="flex gap-2"><span>•</span> Приемники и передатчики с поддержкой Wi-Fi</li>
-      <li class="flex gap-2"><span>•</span> Версии ELRS 3.3.x и 4.x</li>
+      <li class="flex gap-2"><span>•</span> ELRS версий 3.3.x и 4.x</li>
+      <li class="flex gap-2"><span>•</span> ExpressLRS Backpack (TX, VRx, Timer, AAT), прошивка Backpack версии 1.5.0 и новее</li>
     </ul>
   </div>
   <div class="p-5 rounded-2xl bg-surface/30 border border-white/5 backdrop-blur-sm">
@@ -27,9 +28,9 @@ import HardwareList from '~/components/HardwareList.astro';
       <h3 class="text-lg font-bold m-0 italic">Не поддерживается (в разработке)</h3>
     </div>
     <ul class="space-y-2 text-sm text-text-muted/60 list-none pl-0 m-0">
-      <li class="flex gap-2"><span>•</span> Целевые устройства STM32, требующие прошивки через последовательный STLink</li>
-      <li class="flex gap-2"><span>•</span> Методы прошивки Betaflight Passthrough</li>
-      <li class="flex gap-2"><span>•</span> Прямые USB/последовательные соединения на iOS</li>
+      <li class="flex gap-2"><span>•</span> Цели на STM32, требующие прошивки через последовательный STLink</li>
+      <li class="flex gap-2"><span>•</span> Методы прошивки через Betaflight Passthrough</li>
+      <li class="flex gap-2"><span>•</span> Прямые USB-/последовательные подключения на iOS</li>
     </ul>
   </div>
 </div>
@@ -38,12 +39,14 @@ import HardwareList from '~/components/HardwareList.astro';
 
 ## Поддерживаемые устройства
 
+Для ExpressLRS Backpacks приложение отображает те цели Backpack, которые опубликованы в скачиваемом вами релизе Backpack; см. раздел [Прошивка Backpack](/user_guide#flashing-a-backpack).
+
 <HardwareList />
 
 ---
 
 ## Протестированные бинарные файлы
-Внутренний ассемблер прошивки был функционально проверен на соответствие выходным данным официального компилятора ExpressLRS для следующих целевых устройств:
+Внутренний компоновщик прошивок прошел функциональную проверку на соответствие официальным результатам компилятора ExpressLRS для следующих целей:
 
 <div class="columns-1 sm:columns-2 md:columns-3 gap-4 space-y-2 my-6 text-sm text-text-muted/80">
   <div class="break-inside-avoid px-2 py-1">• BETAFPV 2.4GHz Micro TX</div>
@@ -63,4 +66,4 @@ import HardwareList from '~/components/HardwareList.astro';
   <div class="break-inside-avoid px-2 py-1">• Squid Stick dongle V2</div>
 </div>
 
-{/* source_hash: 0b05b6852251da28bdaddad04fc4d6e5 */}
+{/* source_hash: 5ab47f421b64793439b9152cabeef032 */}
