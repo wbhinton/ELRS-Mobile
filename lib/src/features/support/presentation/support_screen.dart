@@ -294,6 +294,41 @@ class _ResourcesTab extends StatelessWidget {
   }
 }
 
+/// Markdown styles taken from the app's theme.
+///
+/// flutter_markdown builds its default styles from the SDK material `Theme`,
+/// which this app no longer provides (it themes through material_ui), so the
+/// defaults are light-theme colours: dark text on the dark support cards.
+/// Every style whose colour comes from the theme is set here.
+MarkdownStyleSheet supportMarkdownStyleSheet(ThemeData theme) {
+  final text = theme.textTheme;
+  final colors = theme.colorScheme;
+  final body = text.bodyMedium?.copyWith(color: colors.onSurface);
+  return MarkdownStyleSheet(
+    p: body,
+    listBullet: body,
+    blockquote: body,
+    tableBody: body,
+    a: TextStyle(color: colors.primary, decoration: TextDecoration.underline),
+    code: body?.copyWith(
+      fontFamily: 'monospace',
+      fontSize: (body.fontSize ?? 14) * 0.85,
+      backgroundColor: colors.surfaceContainerHighest,
+    ),
+    h1: text.headlineSmall?.copyWith(color: colors.onSurface),
+    h2: text.titleLarge?.copyWith(color: colors.onSurface),
+    h3: text.titleMedium?.copyWith(color: colors.onSurface),
+    blockquoteDecoration: BoxDecoration(
+      color: colors.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(2.0),
+    ),
+    codeblockDecoration: BoxDecoration(
+      color: colors.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(2.0),
+    ),
+  );
+}
+
 class _SupportContentList extends StatelessWidget {
   final List<Map<String, String>> sections;
   final int? initialOpen;
@@ -333,6 +368,7 @@ class _SupportContentList extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 16.0),
                 child: MarkdownBody(
                   data: item['body']!,
+                  styleSheet: supportMarkdownStyleSheet(Theme.of(context)),
                   onTapLink: (text, href, title) {
                     if (href != null) _launchUrl(href);
                   },
