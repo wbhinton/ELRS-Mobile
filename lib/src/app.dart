@@ -51,6 +51,15 @@ class _AppContent extends HookConsumerWidget {
       return null;
     }, [lifecycleState]);
 
+    // Settings fail to load when iOS launches the app in the background while
+    // the phone is locked; load them again once the user brings it forward.
+    useEffect(() {
+      if (lifecycleState == AppLifecycleState.resumed) {
+        ref.read(settingsControllerProvider.notifier).retryLoadIfFailed();
+      }
+      return null;
+    }, [lifecycleState]);
+
     // Application Startup
     useEffect(() {
       Future.microtask(() async {

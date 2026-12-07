@@ -51,7 +51,7 @@ final class BackpackFlashControllerProvider
 }
 
 String _$backpackFlashControllerHash() =>
-    r'ff0e4ac58d74ebebc4feb7203266ec6429822ae0';
+    r'5894637cce26c6bb7f76d90100ac07d89bfbe9a4';
 
 /// Flashes a Backpack from a cached release. Bind phrase, Wi-Fi and interval
 /// are read from the active profile when the flash runs, never from this

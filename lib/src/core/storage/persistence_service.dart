@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +29,16 @@ class PersistenceService {
   static const _keyAppUpdateSkippedVersionCode =
       'app_update_skipped_version_code';
   static const _keySecureDataLost = 'secure_storage_data_lost';
+  static const _keyKeychainFirstUnlockDone = 'keychain_first_unlock_v1_done';
+
+  /// Every key kept in secure storage.
+  static const _secureKeys = [
+    _keyProfiles,
+    _keyActiveProfileId,
+    _keyBindPhrase,
+    _keyWifiSsid,
+    _keyWifiPassword,
+  ];
 
   /// Records whether flutter_secure_storage v11 found data it can no longer
   /// decrypt: an install that went straight from a v9 build (before 1.0.44)
@@ -102,6 +113,22 @@ class PersistenceService {
       await saveProfiles([defaultProfile]);
       await setActiveProfileId('default');
     }
+  }
+
+  /// Moves iOS Keychain items to [secureStorageIOSOptions]' accessibility.
+  ///
+  /// Items written before the switch to `first_unlock` are still
+  /// `WhenUnlocked`, so they stay unreadable while the phone is locked until
+  /// written again: the plugin moves an item to the requested level when it
+  /// rewrites it. Runs once, on iOS only.
+  Future<void> migrateKeychainAccessibility() async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) return;
+    if (_prefs.getBool(_keyKeychainFirstUnlockDone) ?? false) return;
+    for (final key in _secureKeys) {
+      final value = await _secure.read(key: key);
+      if (value != null) await _secure.write(key: key, value: value);
+    }
+    await _prefs.setBool(_keyKeychainFirstUnlockDone, true);
   }
 
   Future<void> saveProfiles(List<FlashingProfile> profiles) async {
@@ -187,14 +214,34 @@ class PersistenceService {
   }
 }
 
+/// iOS can launch the app in the background before the user unlocks the
+/// phone (prewarming). With the default `WhenUnlocked` accessibility, reading
+/// the Keychain then fails with errSecInteractionNotAllowed (-25308).
+/// `first_unlock` items stay readable once the phone has been unlocked since
+/// boot, and, unlike the `_this_device` variant, still move to a new phone
+/// through encrypted backups.
+const secureStorageIOSOptions = IOSOptions(
+  accessibility: KeychainAccessibility.first_unlock,
+);
+
+// No automatic retry: Riverpod's backoff would hold every `.future` read
+// pending for about 40 seconds while the Keychain is locked. A failure
+// surfaces at once instead, and SettingsController rebuilds this provider
+// when the app is resumed.
+Duration? _noRetry(int retryCount, Object error) => null;
+
 // Kept alive: every caller reads it without listening, and startup checks
 // and migrations must run once per launch, before any other storage access.
-@Riverpod(keepAlive: true)
+@Riverpod(keepAlive: true, retry: _noRetry)
 Future<PersistenceService> persistenceService(Ref ref) async {
   final prefs = await SharedPreferences.getInstance();
-  const secure = FlutterSecureStorage(aOptions: AndroidOptions());
+  const secure = FlutterSecureStorage(
+    aOptions: AndroidOptions(),
+    iOptions: secureStorageIOSOptions,
+  );
   final service = PersistenceService(prefs, secure);
   await service.checkSecureStorageUpgrade();
   await service.migrateIfNeeded();
+  await service.migrateKeychainAccessibility();
   return service;
 }
