@@ -1,4 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:logging/logging.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -43,7 +45,42 @@ class SettingsController extends _$SettingsController {
     return const SettingsState();
   }
 
-  Future<void> loadSettings() async {
+  static final _log = Logger('SettingsController');
+
+  Future<void>? _loading;
+  bool _loadFailed = false;
+
+  /// Loads settings, once at a time.
+  ///
+  /// A failure leaves the defaults in place and drops the persistence
+  /// service, so [retryLoadIfFailed] can rebuild it. On iOS this happens when
+  /// the app is launched in the background while the phone is locked and the
+  /// Keychain cannot be read.
+  Future<void> loadSettings() =>
+      _loading ??= _loadOrRecover().whenComplete(() => _loading = null);
+
+  /// Loads settings again if the last attempt failed. Called when the app
+  /// comes to the foreground, by which time the phone is unlocked.
+  Future<void> retryLoadIfFailed() async {
+    if (_loadFailed) await loadSettings();
+  }
+
+  Future<void> _loadOrRecover() async {
+    final isRetry = _loadFailed;
+    try {
+      await _load();
+      _loadFailed = false;
+    } catch (e, st) {
+      _loadFailed = true;
+      ref.invalidate(persistenceServiceProvider);
+      _log.warning('Settings failed to load; retrying on resume', e, st);
+      // A first failure is expected while the phone is locked; one on resume
+      // is not.
+      if (isRetry) await Sentry.captureException(e, stackTrace: st);
+    }
+  }
+
+  Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     final info = await PackageInfo.fromPlatform();
     final persistence = await ref.read(persistenceServiceProvider.future);

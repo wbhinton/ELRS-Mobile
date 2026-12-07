@@ -26,7 +26,7 @@ final class PersistenceServiceProvider
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: _noRetry,
         name: r'persistenceServiceProvider',
         isAutoDispose: false,
         dependencies: null,
@@ -49,4 +49,4 @@ final class PersistenceServiceProvider
 }
 
 String _$persistenceServiceHash() =>
-    r'5939c2aabe26b2739ab2ba14ee585b45c71488f0';
+    r'229ce30b613a6bba8fe42f24f4098c1c46704738';
