@@ -53,30 +53,27 @@ void main() {
 
   bool exists(String name) => File(p.join(cacheDir.path, name)).existsSync();
 
-  test(
-    'lowering the limit trims each kind on its own and refreshes the Backpack tab',
-    () async {
-      writeRxTx('3.3.0', 50);
-      writeRxTx('3.4.0', 40);
-      write('backpack_v1.5.0.zip', 30);
-      write('backpack_v1.5.8.zip', 20);
-      write('backpack_v1.5.9.zip', 10);
+  test('lowering the limit trims each kind on its own and refreshes the Backpack tab', () async {
+    writeRxTx('3.3.0', 50);
+    writeRxTx('3.4.0', 40);
+    write('backpack_v1.5.0.zip', 30);
+    write('backpack_v1.5.8.zip', 20);
+    write('backpack_v1.5.9.zip', 10);
 
-      await container
-          .read(settingsControllerProvider.notifier)
-          .setMaxCachedVersions(2);
+    await container
+        .read(settingsControllerProvider.notifier)
+        .setMaxCachedVersions(2);
 
-      expect(exists('backpack_v1.5.0.zip'), isFalse);
-      expect(exists('backpack_v1.5.8.zip'), isTrue);
-      expect(exists('backpack_v1.5.9.zip'), isTrue);
-      expect(exists('expresslrs_v3.3.0.zip'), isTrue);
-      expect(exists('expresslrs_v3.4.0.zip'), isTrue);
-      expect(
-        container.read(backpackReleasesControllerProvider).cachedVersions,
-        ['1.5.9', '1.5.8'],
-      );
-    },
-  );
+    expect(exists('backpack_v1.5.0.zip'), isFalse);
+    expect(exists('backpack_v1.5.8.zip'), isTrue);
+    expect(exists('backpack_v1.5.9.zip'), isTrue);
+    expect(exists('expresslrs_v3.3.0.zip'), isTrue);
+    expect(exists('expresslrs_v3.4.0.zip'), isTrue);
+    expect(container.read(backpackReleasesControllerProvider).cachedVersions, [
+      '1.5.9',
+      '1.5.8',
+    ]);
+  });
 
   test(
     'lowering the limit never evicts Backpack files to make room for RX/TX',

@@ -1,5 +1,5 @@
 // Copyright (C) 2026  Weston Hinton [wbhinton@gmail.com]
-// 
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -11,8 +11,10 @@
 // GNU General Public License for more details.
 
 import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import 'connection_repository.dart';
 
 part 'device_dio.g.dart';
@@ -24,7 +26,10 @@ class SequentialRequestInterceptor extends Interceptor {
   Future<void>? _pendingRequest;
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     final previousRequest = _pendingRequest;
     final completer = Completer<void>();
     _pendingRequest = completer.future;
@@ -77,11 +82,9 @@ Dio localDio(Ref ref) {
       // Increased from 10s to 30s to allow ESP hardware more time to accept OTA connections
       connectTimeout: const Duration(seconds: 30),
       // Generous 2-minute timeouts to ensure the physical binary upload completes on slow field Wi-Fi
-      receiveTimeout: const Duration(seconds: 120), 
+      receiveTimeout: const Duration(seconds: 120),
       sendTimeout: const Duration(seconds: 120),
-      headers: {
-        'User-Agent': 'ELRSMobile/1.0',
-      },
+      headers: {'User-Agent': 'ELRSMobile/1.0'},
     ),
   );
 
@@ -97,9 +100,7 @@ Dio internetDio(Ref ref) {
     BaseOptions(
       connectTimeout: const Duration(seconds: 60),
       receiveTimeout: const Duration(seconds: 60),
-      headers: {
-        'User-Agent': 'ELRSMobile/1.0',
-      },
+      headers: {'User-Agent': 'ELRSMobile/1.0'},
     ),
   );
 

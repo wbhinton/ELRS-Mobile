@@ -11,10 +11,12 @@
 // GNU General Public License for more details.
 
 import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:archive/archive.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../../core/networking/device_dio.dart';
 import 'release_index_repository.dart';
 

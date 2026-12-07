@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import '../presentation/settings_controller.dart';
 
 /// Shows the disclaimer dialog. Pass [onAccepted] to be notified when the
@@ -44,13 +45,9 @@ class _DisclaimerDialog extends ConsumerWidget {
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            Text(
-              l10n.disclaimerLiability,
-            ),
+            Text(l10n.disclaimerLiability),
             const SizedBox(height: 12),
-            Text(
-              l10n.disclaimerAgreement,
-            ),
+            Text(l10n.disclaimerAgreement),
             const SizedBox(height: 12),
             Text(
               l10n.disclaimerVerification,

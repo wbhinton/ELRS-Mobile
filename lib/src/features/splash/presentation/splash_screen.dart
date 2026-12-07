@@ -1,9 +1,11 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
 import '../../../core/app_info.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -144,7 +146,10 @@ class _SplashScreenState extends State<SplashScreen>
                           Text(
                             l10n.splashDisclaimer,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.grey, fontSize: 10),
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 10,
+                            ),
                           ),
                         ],
                       ),

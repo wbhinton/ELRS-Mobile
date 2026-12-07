@@ -12,13 +12,14 @@
 
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:logging/logging.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:binary/binary.dart';
 
 class FirmwareAssembler {
   static final _log = Logger('FirmwareAssembler');
-  
+
   /// Updates the firmware options map with the validated regulatory domain.
   static void updateDomainOption(
     Map<String, dynamic> options,

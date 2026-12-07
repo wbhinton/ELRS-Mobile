@@ -352,9 +352,9 @@ void main() {
       BackpackFlashState state,
     ) async {
       final container = await _pump(tester, backpack: _backpack);
-      final fake =
-          container.read(backpackFlashControllerProvider.notifier)
-              as _FakeBackpackFlash;
+      final fake = container.read(
+        backpackFlashControllerProvider.notifier,
+      ) as _FakeBackpackFlash;
       fake.emit(state);
       await tester.pumpAndSettle();
       return fake;

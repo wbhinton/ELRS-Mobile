@@ -1,5 +1,6 @@
 import 'package:binary/binary.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../utils/frequency_validator.dart';
 import 'elrs_mappings.dart';
 
@@ -105,15 +106,33 @@ extension RuntimeConfigX on RuntimeConfig {
     final name = effectiveProductName.toLowerCase();
     final tgt = effectiveTarget.toLowerCase();
     final mod = (settings.moduleType ?? '').toLowerCase();
-    
-    if (name.contains('2400') || name.contains('2.4') || name.contains('2g4') || name.contains('2,4') ||
-        tgt.contains('2400') || tgt.contains('2.4') || tgt.contains('2g4') || tgt.contains('2,4') ||
-        mod.contains('2400') || mod.contains('2.4') || mod.contains('2g4') || mod.contains('2,4')) {
+
+    if (name.contains('2400') ||
+        name.contains('2.4') ||
+        name.contains('2g4') ||
+        name.contains('2,4') ||
+        tgt.contains('2400') ||
+        tgt.contains('2.4') ||
+        tgt.contains('2g4') ||
+        tgt.contains('2,4') ||
+        mod.contains('2400') ||
+        mod.contains('2.4') ||
+        mod.contains('2g4') ||
+        mod.contains('2,4')) {
       return 2400;
     }
-    if (name.contains('900') || name.contains('915') || name.contains('868') || name.contains('433') ||
-        tgt.contains('900') || tgt.contains('915') || tgt.contains('868') || tgt.contains('433') ||
-        mod.contains('900') || mod.contains('915') || mod.contains('868') || mod.contains('433')) {
+    if (name.contains('900') ||
+        name.contains('915') ||
+        name.contains('868') ||
+        name.contains('433') ||
+        tgt.contains('900') ||
+        tgt.contains('915') ||
+        tgt.contains('868') ||
+        tgt.contains('433') ||
+        mod.contains('900') ||
+        mod.contains('915') ||
+        mod.contains('868') ||
+        mod.contains('433')) {
       return 900;
     }
 
@@ -124,7 +143,7 @@ extension RuntimeConfigX on RuntimeConfig {
   }
 
   String get regulatoryDomainLabel {
-    // 1. V4 Explicit Band String Formatting 
+    // 1. V4 Explicit Band String Formatting
     if (settings.hasLowBand == true && settings.hasHighBand == true) {
       return '${settings.regDomainLow ?? ''}/${settings.regDomainHigh ?? ''}';
     }
@@ -150,17 +169,26 @@ extension RuntimeConfigX on RuntimeConfig {
   }
 
   String get effectiveProductName {
-    final hwProduct = config.hardware != null ? config.hardware!['product_name'] as String? : null;
-    
+    final hwProduct = config.hardware != null
+        ? config.hardware!['product_name'] as String?
+        : null;
+
     // Validate out empty strings which routinely bypass traditional ?? null coalescing
     final hp = hwProduct?.trim().isNotEmpty == true ? hwProduct!.trim() : null;
-    final sp = settings.productName?.trim().isNotEmpty == true ? settings.productName!.trim() : null;
-    final p = productName?.trim().isNotEmpty == true ? productName!.trim() : null;
-    final st = settings.target?.trim().isNotEmpty == true ? settings.target!.trim() : null;
+    final sp = settings.productName?.trim().isNotEmpty == true
+        ? settings.productName!.trim()
+        : null;
+    final p = productName?.trim().isNotEmpty == true
+        ? productName!.trim()
+        : null;
+    final st = settings.target?.trim().isNotEmpty == true
+        ? settings.target!.trim()
+        : null;
     final t = target?.trim().isNotEmpty == true ? target!.trim() : null;
-    
+
     return hp ?? sp ?? p ?? st ?? t ?? 'ELRS Device';
   }
+
   String get effectiveVersion {
     final v = settings.version?.trim();
     if (v != null && v.isNotEmpty) return v;

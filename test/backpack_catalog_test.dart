@@ -91,9 +91,8 @@ void main() {
     });
 
     test('1.5.0 excludes stm8285 entries', () {
-      final all = selectableTargetsByVendor(
-        _fixture('1.5.0'),
-      ).values.expand((p) => p);
+      final all = selectableTargetsByVendor(_fixture('1.5.0')).values
+          .expand((p) => p);
       expect(all.where((t) => t.platform == 'stm8285'), isEmpty);
       expect(all, isNotEmpty);
     });
@@ -164,9 +163,8 @@ void main() {
     });
 
     test('does not trust a firmware shared across chip families', () {
-      final stm = _fixture(
-        '1.5.0',
-      ).where((t) => t.firmware == 'STM_TX_Backpack');
+      final stm = _fixture('1.5.0')
+          .where((t) => t.firmware == 'STM_TX_Backpack');
       expect(resolveBackpackChip('STM_TX_Backpack', catalog: stm), isNull);
     });
   });

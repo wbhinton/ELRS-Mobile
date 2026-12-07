@@ -94,7 +94,8 @@ class _GPLText extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return Text(
-            AppLocalizations.of(context)!.licenseLoadFailed('${snapshot.error}'),
+            AppLocalizations.of(context)!
+                .licenseLoadFailed('${snapshot.error}'),
           );
         }
         if (!snapshot.hasData) {
@@ -107,7 +108,8 @@ class _GPLText extends StatelessWidget {
             color: Theme.of(context).colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(8.0),
             border: Border.all(
-              color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.3),
+              color: Theme.of(context).colorScheme.outline
+                  .withValues(alpha: 0.3),
             ),
           ),
           child: SingleChildScrollView(

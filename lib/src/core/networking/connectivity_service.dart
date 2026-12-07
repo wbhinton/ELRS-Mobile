@@ -13,6 +13,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import 'native_network_service.dart';
 
 part 'connectivity_service.g.dart';
@@ -46,17 +47,17 @@ class ConnectivityService extends _$ConnectivityService {
       _log.info('Binding attempt ${i + 1}...');
       try {
         final native = ref.read(nativeNetworkServiceProvider);
-        
+
         await native.bindProcessToWiFi().timeout(const Duration(seconds: 8));
         _isBound = true;
-        
+
         await native.acquireMulticastLock();
         _lockAcquired = true;
-        
+
         return true;
       } catch (e) {
         _log.warning('Binding attempt ${i + 1} failed: $e');
-        
+
         // Clean up native state and callbacks immediately to prevent parallel OS socket binding conflicts
         try {
           final native = ref.read(nativeNetworkServiceProvider);
@@ -86,7 +87,7 @@ class ConnectivityService extends _$ConnectivityService {
   }
 
   /// Executes an action with the process guaranteed to be unbound from any
-  /// local-only interfaces. This ensures the request can use the system's 
+  /// local-only interfaces. This ensures the request can use the system's
   /// best available internet route (e.g. cellular fallback).
   Future<T> withInternetAccess<T>(Future<T> Function() action) async {
     if (_isBound) {
@@ -112,9 +113,7 @@ class ConnectivityService extends _$ConnectivityService {
     try {
       final results = await Connectivity().checkConnectivity();
       _log.info('Check results: $results (length: ${results.length})');
-      _log.info(
-        'Contains wifi: ${results.contains(ConnectivityResult.wifi)}',
-      );
+      _log.info('Contains wifi: ${results.contains(ConnectivityResult.wifi)}');
       _log.info(
         'Contains cellular: ${results.contains(ConnectivityResult.mobile)}',
       );
@@ -123,28 +122,33 @@ class ConnectivityService extends _$ConnectivityService {
       // This handles the case where WiFi has no internet but we're still connected
       if (results.contains(ConnectivityResult.wifi)) {
         _log.info('WiFi detected, assessing internet capability...');
-        
+
         final native = ref.read(nativeNetworkServiceProvider);
         if (!_lockAcquired) {
           await native.acquireMulticastLock();
           _lockAcquired = true;
         }
 
-        // Smart Auto-Bind: 
+        // Smart Auto-Bind:
         // Only bind automatically if the WiFi LACKS internet (not validated).
-        // This makes AP Mode "Just Work" (like an app reboot) while keeping 
+        // This makes AP Mode "Just Work" (like an app reboot) while keeping
         // Home WiFi open for internet (Artifactory/GitHub).
         final isInternetAvailable = await native.isWiFiValidated();
         if (!isInternetAvailable && !_isBound) {
-          _log.info('WiFi lacks internet (AP Mode), triggering automatic bind...');
+          _log.info(
+            'WiFi lacks internet (AP Mode), triggering automatic bind...',
+          );
           await bindToWiFi();
         } else if (isInternetAvailable && _isBound) {
-          _log.info('WiFi has internet (Home Mode), ensuring process is unbound...');
+          _log.info(
+            'WiFi has internet (Home Mode), ensuring process is unbound...',
+          );
           await unbind();
         }
-      } else if (results.isEmpty || !results.contains(ConnectivityResult.wifi)) {
-        // ONLY unbind if we truly lost WiFi. 
-        // This prevents ConnectivityResult.mobile from unbinding a WiFi AP (10.0.0.1) 
+      } else if (results.isEmpty ||
+          !results.contains(ConnectivityResult.wifi)) {
+        // ONLY unbind if we truly lost WiFi.
+        // This prevents ConnectivityResult.mobile from unbinding a WiFi AP (10.0.0.1)
         // that lacks internet access during subtle OS network assessments.
         _log.info('WiFi connection lost or none detected, unbinding...');
         if (_isBound || _lockAcquired) {

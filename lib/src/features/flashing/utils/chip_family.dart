@@ -21,9 +21,7 @@ final _chipPattern = RegExp(r'ESP32([A-Z]\d)?|ESP82(85|66)|STM32');
 /// carries no chip, e.g. legacy per-product target names.
 String? chipFamilyOf(String? name) {
   if (name == null) return null;
-  final match = _chipPattern.firstMatch(
-    name.toUpperCase().replaceAll('-', ''),
-  );
+  final match = _chipPattern.firstMatch(name.toUpperCase().replaceAll('-', ''));
   if (match == null) return null;
 
   final chip = match.group(0)!;

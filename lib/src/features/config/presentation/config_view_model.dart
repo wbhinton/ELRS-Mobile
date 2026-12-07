@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../../core/networking/connection_repository.dart';
 import '../../../core/networking/device_dio.dart';
 import '../../../core/networking/connectivity_service.dart';
@@ -236,7 +238,9 @@ class ConfigViewModel extends _$ConfigViewModel {
       // must not re-identify it and replace a known Backpack with an
       // unidentified one.
       if (_hasLiveDevice) {
-        _log.info('Ignoring fallback hit at $ip: a device is already connected.');
+        _log.info(
+          'Ignoring fallback hit at $ip: a device is already connected.',
+        );
         return;
       }
       await _onDeviceFound(ip);

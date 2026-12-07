@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import '../../../core/presentation/responsive_layout.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../settings/presentation/disclaimer_dialog.dart';
@@ -45,8 +47,9 @@ class DashboardScreen extends HookConsumerWidget {
       if (isLoaded && disclaimerAccepted) {
         Future(() async {
           try {
-            final persistence =
-                await ref.read(persistenceServiceProvider.future);
+            final persistence = await ref.read(
+              persistenceServiceProvider.future,
+            );
             if (persistence.secureDataLostOnUpgrade && context.mounted) {
               await _showSecureDataLostDialog(context);
               await persistence.clearSecureDataLostNotice();
@@ -91,9 +94,8 @@ class DashboardScreen extends HookConsumerWidget {
                         'icons/elrs_mobile_foreground.svg',
                         width: isTablet ? 500 : 350,
                         // ignore: deprecated_member_use
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.primary.withValues(alpha: 0.5),
+                        color: Theme.of(context).colorScheme.primary
+                            .withValues(alpha: 0.5),
                       ),
                     ),
                   ),

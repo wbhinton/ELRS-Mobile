@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../../core/storage/persistence_service.dart';
 import '../data/app_update_repository.dart';
 import '../domain/app_release.dart';
@@ -42,11 +43,12 @@ class AppUpdateService {
     required this._packageInfo,
     bool? enabled,
     DateTime Function()? now,
-  })  : _enabled = enabled ??
-            (kIsDirectDistribution &&
-                !kIsWeb &&
-                defaultTargetPlatform == TargetPlatform.android),
-        _now = now ?? DateTime.now;
+  }) : _enabled =
+           enabled ??
+           (kIsDirectDistribution &&
+               !kIsWeb &&
+               defaultTargetPlatform == TargetPlatform.android),
+       _now = now ?? DateTime.now;
 
   final AppUpdateRepository _repository;
   final PersistenceService _persistence;

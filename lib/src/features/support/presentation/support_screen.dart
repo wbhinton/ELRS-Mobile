@@ -5,6 +5,7 @@ import 'package:material_hooks/material_hooks.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../settings/presentation/disclaimer_dialog.dart';
 
 class SupportScreen extends HookConsumerWidget {
@@ -22,20 +23,18 @@ class SupportScreen extends HookConsumerWidget {
       try {
         return await DefaultAssetBundle.of(context).loadString(localizedPath);
       } catch (_) {
-        return await DefaultAssetBundle.of(context).loadString('assets/docs/app_faq.md');
+        return await DefaultAssetBundle.of(context)
+            .loadString('assets/docs/app_faq.md');
       }
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.helpSupportLabel),
-      ),
+      appBar: AppBar(title: Text(l10n.helpSupportLabel)),
       body: SafeArea(
         child: FutureBuilder<String>(
-          future: useMemoized(
-            loadFaqContent,
-            [Localizations.localeOf(context).languageCode],
-          ),
+          future: useMemoized(loadFaqContent, [
+            Localizations.localeOf(context).languageCode,
+          ]),
           builder: (context, snapshot) {
             if (snapshot.hasError) {
               return Center(
@@ -67,13 +66,8 @@ class SupportScreen extends HookConsumerWidget {
             final faqItems = parseSections(faqRaw);
 
             final tabViews = [
-              _SupportContentList(
-                sections: walkthroughSteps,
-                initialOpen: 0,
-              ),
-              _SupportContentList(
-                sections: faqItems,
-              ),
+              _SupportContentList(sections: walkthroughSteps, initialOpen: 0),
+              _SupportContentList(sections: faqItems),
               _ResourcesTab(ref: ref),
             ];
 
@@ -154,9 +148,9 @@ class _ResourcesTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final titleStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-          fontWeight: FontWeight.bold,
-        );
+      color: Theme.of(context).colorScheme.primary,
+      fontWeight: FontWeight.bold,
+    );
 
     return SingleChildScrollView(
       child: Padding(
@@ -185,9 +179,12 @@ class _ResourcesTab extends StatelessWidget {
                   ),
                   ListTile(
                     title: Text(l10n.resourceGithubRepo),
-                    subtitle: const Text('https://github.com/wbhinton/ELRS-Mobile'),
+                    subtitle: const Text(
+                      'https://github.com/wbhinton/ELRS-Mobile',
+                    ),
                     leading: const Icon(Icons.code),
-                    onTap: () => _launchUrl('https://github.com/wbhinton/ELRS-Mobile'),
+                    onTap: () =>
+                        _launchUrl('https://github.com/wbhinton/ELRS-Mobile'),
                   ),
                 ],
               ),
@@ -232,7 +229,8 @@ class _ResourcesTab extends StatelessWidget {
                     const SizedBox(height: 16),
                     Text(
                       l10n.resourceBardwellGuideRecommended,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(fontStyle: FontStyle.italic),
                     ),
                     const SizedBox(height: 12),
                     Wrap(
@@ -242,12 +240,16 @@ class _ResourcesTab extends StatelessWidget {
                         OutlinedButton.icon(
                           icon: const Icon(Icons.open_in_new, size: 16),
                           label: Text(l10n.resourceWebFlasherButton),
-                          onPressed: () => _launchUrl('https://expresslrs.github.io/web-flasher/'),
+                          onPressed: () => _launchUrl(
+                            'https://expresslrs.github.io/web-flasher/',
+                          ),
                         ),
                         OutlinedButton.icon(
                           icon: const Icon(Icons.play_circle_outline, size: 16),
                           label: Text(l10n.resourceRecoveryVideoButton),
-                          onPressed: () => _launchUrl('https://www.youtube.com/watch?v=TzAaYg47TSU'),
+                          onPressed: () => _launchUrl(
+                            'https://www.youtube.com/watch?v=TzAaYg47TSU',
+                          ),
                         ),
                       ],
                     ),
@@ -280,7 +282,11 @@ class _ResourcesTab extends StatelessWidget {
                       child: TextButton.icon(
                         icon: const Icon(Icons.open_in_new, size: 16),
                         label: Text(l10n.resourceViewFullDisclaimerButton),
-                        onPressed: () => showDisclaimerDialog(context, ref, barrierDismissible: true),
+                        onPressed: () => showDisclaimerDialog(
+                          context,
+                          ref,
+                          barrierDismissible: true,
+                        ),
                       ),
                     ),
                   ],
@@ -333,17 +339,14 @@ class _SupportContentList extends StatelessWidget {
   final List<Map<String, String>> sections;
   final int? initialOpen;
 
-  const _SupportContentList({
-    required this.sections,
-    this.initialOpen,
-  });
+  const _SupportContentList({required this.sections, this.initialOpen});
 
   @override
   Widget build(BuildContext context) {
     final titleStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-          fontWeight: FontWeight.bold,
-        );
+      color: Theme.of(context).colorScheme.primary,
+      fontWeight: FontWeight.bold,
+    );
 
     return SingleChildScrollView(
       child: Padding(
@@ -358,12 +361,7 @@ class _SupportContentList extends StatelessWidget {
               value: index,
               canTapOnHeader: true,
               headerBuilder: (BuildContext context, bool isExpanded) {
-                return ListTile(
-                  title: Text(
-                    item['title']!,
-                    style: titleStyle,
-                  ),
-                );
+                return ListTile(title: Text(item['title']!, style: titleStyle));
               },
               body: Padding(
                 padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 16.0),

@@ -1,8 +1,10 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:logging/logging.dart';
+
 import '../domain/target_definition.dart';
 import '../../../core/storage/firmware_cache_service.dart';
 
@@ -27,8 +29,10 @@ class TargetsRepository {
 
       return await compute(_parseTargets, jsonString);
     } on DioException catch (e) {
-      _log.warning('Network fetch failed ($e). Attempting to load from cache...');
-      
+      _log.warning(
+        'Network fetch failed ($e). Attempting to load from cache...',
+      );
+
       // Tier 2: Cache Load
       final cachedJson = await _cacheService.getCachedTargetJson('latest');
       if (cachedJson != null && cachedJson.isNotEmpty) {
@@ -37,14 +41,18 @@ class TargetsRepository {
       }
 
       // Tier 3: Asset Fallback
-      _log.warning('No cached targets available. Falling back to bundled assets...');
+      _log.warning(
+        'No cached targets available. Falling back to bundled assets...',
+      );
       try {
         final bundleJson = await rootBundle.loadString('assets/targets.json');
         _log.info('Successfully loaded targets from bundled assets.');
         return await compute(_parseTargets, bundleJson);
       } catch (assetError) {
         _log.severe('Failed to load bundled targets: $assetError');
-        throw Exception('Failed to fetch targets from network, cache, and bundle.');
+        throw Exception(
+          'Failed to fetch targets from network, cache, and bundle.',
+        );
       }
     } catch (e) {
       _log.severe('Unexpected error during target fetching: $e');
@@ -69,7 +77,7 @@ class TargetsRepository {
             categoryData.forEach((deviceKey, deviceData) {
               if (deviceData is Map<String, dynamic>) {
                 final data = Map<String, dynamic>.from(deviceData);
-                
+
                 data['vendor'] = vendorName;
                 data['name'] ??= deviceData['product_name'] ?? deviceKey;
 
@@ -77,9 +85,13 @@ class TargetsRepository {
                 if (parts.length == 2) {
                   data['device_type'] = parts[0].toUpperCase();
                   final freq = parts[1];
-                  data['frequency_type'] = freq == '2400' ? '2.4GHz' : 
-                                           freq == '900' ? '900MHz' : 
-                                           freq == 'dual' ? 'Dual Band' : freq;
+                  data['frequency_type'] = freq == '2400'
+                      ? '2.4GHz'
+                      : freq == '900'
+                      ? '900MHz'
+                      : freq == 'dual'
+                      ? 'Dual Band'
+                      : freq;
                 }
 
                 try {
@@ -90,7 +102,7 @@ class TargetsRepository {
                   if (data['config'] == null) {
                     data['config'] = <String, dynamic>{};
                   }
-                  
+
                   final configMap = data['config'] as Map<String, dynamic>;
 
                   if (data.containsKey('product_name')) {
@@ -117,7 +129,9 @@ class TargetsRepository {
                   data['category'] = categoryKey;
                   targets.add(TargetDefinition.fromJson(data));
                 } catch (e) {
-                  _log.warning('Error parsing target $deviceKey in $vendorKey: $e');
+                  _log.warning(
+                    'Error parsing target $deviceKey in $vendorKey: $e',
+                  );
                 }
               }
             });

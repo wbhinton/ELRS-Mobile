@@ -1,7 +1,9 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../domain/app_release.dart';
 
 part 'app_update_repository.g.dart';
@@ -45,9 +47,7 @@ AppUpdateRepository appUpdateRepository(Ref ref) {
       // anything up on poor field connections.
       connectTimeout: const Duration(seconds: 5),
       receiveTimeout: const Duration(seconds: 5),
-      headers: {
-        'User-Agent': 'ELRSMobile/1.0',
-      },
+      headers: {'User-Agent': 'ELRSMobile/1.0'},
     ),
   );
   return AppUpdateRepository(dio);

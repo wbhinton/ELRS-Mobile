@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../../core/presentation/responsive_layout.dart';
 import 'settings_controller.dart';
 import '../../app_update/application/app_update_service.dart';
@@ -37,7 +38,8 @@ class SettingsScreen extends HookConsumerWidget {
           IconButton(
             icon: const Icon(Icons.language),
             tooltip: l10n.languageOverrideLabel,
-            onPressed: () => _showLanguageSelectionDialog(context, state, controller),
+            onPressed: () =>
+                _showLanguageSelectionDialog(context, state, controller),
           ),
         ],
       ),
@@ -82,7 +84,14 @@ class SettingsScreen extends HookConsumerWidget {
               return ListView(
                 padding: const EdgeInsets.all(16.0),
                 children: [
-                  _buildProfilesCategory(context, state, controller, ref, showBindPhrase, showWifiPassword),
+                  _buildProfilesCategory(
+                    context,
+                    state,
+                    controller,
+                    ref,
+                    showBindPhrase,
+                    showWifiPassword,
+                  ),
                   const SizedBox(height: 16),
                   _buildStorageCategory(context, state, controller),
                   const SizedBox(height: 16),
@@ -96,31 +105,46 @@ class SettingsScreen extends HookConsumerWidget {
             switch (selected) {
               case SettingsCategory.profiles:
                 return ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32.0,
+                    vertical: 8.0,
+                  ),
                   children: [
-                    _buildProfilesCategory(context, state, controller, ref, showBindPhrase, showWifiPassword),
+                    _buildProfilesCategory(
+                      context,
+                      state,
+                      controller,
+                      ref,
+                      showBindPhrase,
+                      showWifiPassword,
+                    ),
                   ],
                 );
               case SettingsCategory.storage:
                 return ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 8.0),
-                  children: [
-                    _buildStorageCategory(context, state, controller),
-                  ],
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32.0,
+                    vertical: 8.0,
+                  ),
+                  children: [_buildStorageCategory(context, state, controller)],
                 );
               case SettingsCategory.advanced:
                 return ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32.0,
+                    vertical: 8.0,
+                  ),
                   children: [
                     _buildAdvancedCategory(context, state, controller, ref),
                   ],
                 );
               case SettingsCategory.about:
                 return ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 8.0),
-                  children: [
-                    _buildAboutCategory(context, ref, state),
-                  ],
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32.0,
+                    vertical: 8.0,
+                  ),
+                  children: [_buildAboutCategory(context, ref, state)],
                 );
             }
           },
@@ -232,8 +256,14 @@ class SettingsScreen extends HookConsumerWidget {
               final isEnabled = value.text.trim().isNotEmpty;
               return ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  textStyle: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 onPressed: isEnabled
                     ? () async {
@@ -341,8 +371,6 @@ class SettingsScreen extends HookConsumerWidget {
     }
   }
 
-
-
   /// Regulatory domain codes, indexed by the stored domain value. Standard
   /// identifiers, identical in every language; the translated descriptive
   /// label is shown as the subtitle.
@@ -375,7 +403,6 @@ class SettingsScreen extends HookConsumerWidget {
         6 => l10n.regDomainUs433,
         _ => l10n.regDomainUnknown,
       };
-
 
   Widget _buildEditDialogTile(
     BuildContext context,
@@ -475,8 +502,12 @@ class SettingsScreen extends HookConsumerWidget {
                         onPressed: () {
                           hasBeenEdited = false;
                           onSaved(textController.text);
-                          final updatedState = ref.read(settingsControllerProvider);
-                          final updatedError = errorSelector?.call(updatedState);
+                          final updatedState = ref.read(
+                            settingsControllerProvider,
+                          );
+                          final updatedError = errorSelector?.call(
+                            updatedState,
+                          );
                           if (updatedError == null) {
                             Navigator.pop(context);
                           }
@@ -563,11 +594,16 @@ class SettingsScreen extends HookConsumerWidget {
                 title: Text(
                   title,
                   style: TextStyle(
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                 ),
                 trailing: isSelected
-                    ? Icon(Icons.check, color: Theme.of(context).colorScheme.primary)
+                    ? Icon(
+                        Icons.check,
+                        color: Theme.of(context).colorScheme.primary,
+                      )
                     : null,
                 onTap: () {
                   controller.setAppLocale(localeCode);
@@ -608,7 +644,10 @@ class SettingsScreen extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.settingsCategoryProfilesNetwork, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  l10n.settingsCategoryProfilesNetwork,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 16),
                 Row(
                   children: [
@@ -645,8 +684,14 @@ class SettingsScreen extends HookConsumerWidget {
                       onPressed: profiles.length <= 1
                           ? null
                           : () {
-                              final activeProfile = profiles.firstWhere((p) => p.id == activeId);
-                              _showDeleteProfileDialog(context, ref, activeProfile);
+                              final activeProfile = profiles.firstWhere(
+                                (p) => p.id == activeId,
+                              );
+                              _showDeleteProfileDialog(
+                                context,
+                                ref,
+                                activeProfile,
+                              );
                             },
                     ),
                   ],
@@ -702,11 +747,16 @@ class SettingsScreen extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.settingsSectionRegulatoryDefaults, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  l10n.settingsSectionRegulatoryDefaults,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 ListTile(
                   title: Text(l10n.default24GHzDomainLabel),
-                  subtitle: Text(_getDomainLabel2400(l10n, state.defaultDomain2400)),
+                  subtitle: Text(
+                    _getDomainLabel2400(l10n, state.defaultDomain2400),
+                  ),
                   trailing: DropdownButton<int>(
                     value: state.defaultDomain2400,
                     onChanged: (val) {
@@ -720,7 +770,9 @@ class SettingsScreen extends HookConsumerWidget {
                 ),
                 ListTile(
                   title: Text(l10n.defaultSubGHzDomainLabel),
-                  subtitle: Text(_getDomainLabel900(l10n, state.defaultDomain900)),
+                  subtitle: Text(
+                    _getDomainLabel900(l10n, state.defaultDomain900),
+                  ),
                   trailing: DropdownButton<int>(
                     value: state.defaultDomain900,
                     onChanged: (val) {
@@ -755,11 +807,16 @@ class SettingsScreen extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.settingsCategoryAppStorage, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  l10n.settingsCategoryAppStorage,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 ListTile(
                   title: Text(l10n.maxCachedVersionsLabel),
-                  subtitle: Text(l10n.maxCachedVersionsCount(state.maxCachedVersions)),
+                  subtitle: Text(
+                    l10n.maxCachedVersionsCount(state.maxCachedVersions),
+                  ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -816,13 +873,18 @@ class SettingsScreen extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.settingsSectionPreferences, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  l10n.settingsSectionPreferences,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 ListTile(
                   title: Text(l10n.languageOverrideLabel),
-                  subtitle: Text(state.appLocale == null
-                      ? l10n.languageOverrideSystemDefault
-                      : _getLocaleName(state.appLocale!)),
+                  subtitle: Text(
+                    state.appLocale == null
+                        ? l10n.languageOverrideSystemDefault
+                        : _getLocaleName(state.appLocale!),
+                  ),
                   trailing: DropdownButton<String?>(
                     value: state.appLocale,
                     onChanged: (val) {
@@ -871,7 +933,10 @@ class SettingsScreen extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.settingsSectionPowerTools, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  l10n.settingsSectionPowerTools,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 SwitchListTile(
                   title: Text(l10n.expertModeLabel),
@@ -899,7 +964,9 @@ class SettingsScreen extends HookConsumerWidget {
                       } catch (e) {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.luaScriptSaveFailed('$e'))),
+                            SnackBar(
+                              content: Text(l10n.luaScriptSaveFailed('$e')),
+                            ),
                           );
                         }
                       }
@@ -918,7 +985,10 @@ class SettingsScreen extends HookConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.settingsSectionDiagnostics, style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    l10n.settingsSectionDiagnostics,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   ListTile(
                     title: Text(l10n.submitDebugReportLabel),
@@ -951,7 +1021,10 @@ class SettingsScreen extends HookConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.settingsCategoryAboutLegal, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  l10n.settingsCategoryAboutLegal,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
                 ListTile(
                   title: Text(l10n.appVersionLabel),
@@ -1010,7 +1083,9 @@ class SettingsScreen extends HookConsumerWidget {
               onPressed: () {
                 final name = controller.text.trim();
                 if (name.isNotEmpty) {
-                  ref.read(settingsControllerProvider.notifier).createProfile(name);
+                  ref
+                      .read(settingsControllerProvider.notifier)
+                      .createProfile(name);
                   Navigator.pop(context);
                 }
               },
@@ -1045,7 +1120,9 @@ class SettingsScreen extends HookConsumerWidget {
                 foregroundColor: Theme.of(context).colorScheme.onError,
               ),
               onPressed: () {
-                ref.read(settingsControllerProvider.notifier).deleteProfile(activeProfile.id);
+                ref
+                    .read(settingsControllerProvider.notifier)
+                    .deleteProfile(activeProfile.id);
                 Navigator.pop(context);
               },
               child: Text(l10n.deleteLabel),
@@ -1079,9 +1156,9 @@ class CheckForUpdatesTile extends HookConsumerWidget {
           case UpdateAvailable():
             await showUpdateDialog(context, service, result);
           case NoUpdate():
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(l10n.updateUpToDateMessage)),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(l10n.updateUpToDateMessage)));
           case UpdateCheckFailed():
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(l10n.updateCheckFailedMessage)),

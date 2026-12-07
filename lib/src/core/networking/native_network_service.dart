@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
@@ -89,7 +90,8 @@ class NativeNetworkService {
 
   /// Checks if the current WiFi connection has internet access (Validated).
   Future<bool> isWiFiValidated() async {
-    if (kIsWeb || Platform.isIOS) return true; // iOS doesn't have a direct equivalent here
+    // iOS doesn't have a direct equivalent here.
+    if (kIsWeb || Platform.isIOS) return true;
     try {
       final bool validated = await _channel.invokeMethod('isWiFiValidated');
       return validated;
@@ -98,4 +100,3 @@ class NativeNetworkService {
     }
   }
 }
-

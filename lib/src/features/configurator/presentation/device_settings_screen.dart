@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
@@ -7,8 +8,11 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_selector/file_selector.dart';
+
 import '../../config/presentation/config_view_model.dart';
+
 import 'package:go_router/go_router.dart';
+
 import '../../../core/analytics/analytics_service.dart';
 import '../../../core/networking/connection_repository.dart';
 
@@ -36,7 +40,8 @@ class _DeviceSettingsScreenState extends ConsumerState<DeviceSettingsScreen> {
     // The connected device's address. probeIp is only a diagnostic: the
     // fallback poller overwrites it with each address it tries (ending on
     // 10.0.0.1), even after mDNS has found the device on home WiFi.
-    final ip = ref.read(targetIpProvider) ??
+    final ip =
+        ref.read(targetIpProvider) ??
         ref.read(configViewModelProvider.notifier).probeIp ??
         '10.0.0.1';
 
@@ -76,20 +81,20 @@ class _DeviceSettingsScreenState extends ConsumerState<DeviceSettingsScreen> {
 
     // Provide a bridge for the HTML <input type="file"> on Android
     if (_controller.platform is AndroidWebViewController) {
-      (_controller.platform as AndroidWebViewController).setOnShowFileSelector(
-        (FileSelectorParams params) async {
-          final typeGroup = XTypeGroup(
-            label: AppLocalizations.of(context)!.firmwareBinariesFileType,
-            extensions: ['bin', 'gz'],
-          );
-          final file = await openFile(acceptedTypeGroups: [typeGroup]);
-          
-          if (file != null) {
-            return [file.path];
-          }
-          return [];
-        },
-      );
+      (_controller.platform as AndroidWebViewController).setOnShowFileSelector((
+        FileSelectorParams params,
+      ) async {
+        final typeGroup = XTypeGroup(
+          label: AppLocalizations.of(context)!.firmwareBinariesFileType,
+          extensions: ['bin', 'gz'],
+        );
+        final file = await openFile(acceptedTypeGroups: [typeGroup]);
+
+        if (file != null) {
+          return [file.path];
+        }
+        return [];
+      });
     }
   }
 
@@ -110,11 +115,13 @@ class _DeviceSettingsScreenState extends ConsumerState<DeviceSettingsScreen> {
         // Still loading Android version info, so we wait before attaching the WebView.
         return const SizedBox.shrink();
       }
-      if (_androidSdkVersion! < 29) { // Android 10 is API 29
+      if (_androidSdkVersion! < 29) {
+        // Android 10 is API 29
         return WebViewWidget.fromPlatformCreationParams(
           params: AndroidWebViewWidgetCreationParams(
             controller: _controller.platform,
-            displayWithHybridComposition: false, // Fallback for older Android (MediaTek protection)
+            displayWithHybridComposition:
+                false, // Fallback for older Android (MediaTek protection)
           ),
         );
       }

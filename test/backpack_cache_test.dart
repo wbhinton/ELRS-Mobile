@@ -44,20 +44,17 @@ void main() {
 
   bool exists(String name) => File(p.join(cacheDir.path, name)).existsSync();
 
-  test(
-    'listing returns only committed backpack zips at or above 1.5.0, newest first, and deletes .part files',
-    () async {
-      write('backpack_v1.5.9.zip');
-      write('backpack_v1.5.0.zip');
-      write('backpack_v1.4.0.zip');
-      write('backpack_v1.6.0.zip.part');
-      write('expresslrs_v3.5.0.zip');
-      write('expresslrs_hardware_v3.5.0.zip');
+  test('listing returns only committed backpack zips at or above 1.5.0, newest first, and deletes .part files', () async {
+    write('backpack_v1.5.9.zip');
+    write('backpack_v1.5.0.zip');
+    write('backpack_v1.4.0.zip');
+    write('backpack_v1.6.0.zip.part');
+    write('expresslrs_v3.5.0.zip');
+    write('expresslrs_hardware_v3.5.0.zip');
 
-      expect(await service.getCachedBackpackVersions(), ['1.5.9', '1.5.0']);
-      expect(exists('backpack_v1.6.0.zip.part'), isFalse);
-    },
-  );
+    expect(await service.getCachedBackpackVersions(), ['1.5.9', '1.5.0']);
+    expect(exists('backpack_v1.6.0.zip.part'), isFalse);
+  });
 
   test('RX/TX listing ignores backpack files', () async {
     write('backpack_v1.5.9.zip');
@@ -138,43 +135,35 @@ void main() {
     expect(await service.getCachedBackpackVersions(), ['1.5.9']);
   });
 
-  test(
-    'commit rejects and removes corrupt zips and packages without a valid catalog',
-    () async {
-      final cases = {
-        'corrupt': [1, 2, 3, 4],
-        'missing catalog': _zip({'firmware/X/firmware.bin': 'x'}),
-        'catalog not an object': _zip({
-          'firmware/hardware/targets.json': '[1]',
-        }),
-        'catalog not json': _zip({'firmware/hardware/targets.json': 'nope'}),
-      };
-      for (final entry in cases.entries) {
-        final part = write('backpack_v1.5.9.zip.part', bytes: entry.value);
-        await expectLater(
-          service.commitBackpackDownload('1.5.9', part),
-          throwsA(isA<FormatException>()),
-          reason: entry.key,
-        );
-        expect(exists('backpack_v1.5.9.zip.part'), isFalse, reason: entry.key);
-        expect(exists('backpack_v1.5.9.zip'), isFalse, reason: entry.key);
-      }
-    },
-  );
+  test('commit rejects and removes corrupt zips and packages without a valid catalog', () async {
+    final cases = {
+      'corrupt': [1, 2, 3, 4],
+      'missing catalog': _zip({'firmware/X/firmware.bin': 'x'}),
+      'catalog not an object': _zip({'firmware/hardware/targets.json': '[1]'}),
+      'catalog not json': _zip({'firmware/hardware/targets.json': 'nope'}),
+    };
+    for (final entry in cases.entries) {
+      final part = write('backpack_v1.5.9.zip.part', bytes: entry.value);
+      await expectLater(
+        service.commitBackpackDownload('1.5.9', part),
+        throwsA(isA<FormatException>()),
+        reason: entry.key,
+      );
+      expect(exists('backpack_v1.5.9.zip.part'), isFalse, reason: entry.key);
+      expect(exists('backpack_v1.5.9.zip'), isFalse, reason: entry.key);
+    }
+  });
 
-  test(
-    'backpack size counts backpack files only while total size counts both; clearCache removes both',
-    () async {
-      write('backpack_v1.5.9.zip', bytes: List.filled(1024 * 1024, 0));
-      write('expresslrs_v3.5.0.zip', bytes: List.filled(2 * 1024 * 1024, 0));
+  test('backpack size counts backpack files only while total size counts both; clearCache removes both', () async {
+    write('backpack_v1.5.9.zip', bytes: List.filled(1024 * 1024, 0));
+    write('expresslrs_v3.5.0.zip', bytes: List.filled(2 * 1024 * 1024, 0));
 
-      expect(await service.getBackpackCacheSizeMb(), closeTo(1.0, 0.001));
-      expect(await service.getCacheSizeMb(), closeTo(3.0, 0.001));
+    expect(await service.getBackpackCacheSizeMb(), closeTo(1.0, 0.001));
+    expect(await service.getCacheSizeMb(), closeTo(3.0, 0.001));
 
-      await service.clearCache();
+    await service.clearCache();
 
-      expect(exists('backpack_v1.5.9.zip'), isFalse);
-      expect(exists('expresslrs_v3.5.0.zip'), isFalse);
-    },
-  );
+    expect(exists('backpack_v1.5.9.zip'), isFalse);
+    expect(exists('expresslrs_v3.5.0.zip'), isFalse);
+  });
 }

@@ -26,7 +26,9 @@ Iterable<File> _dartFiles(String dir) => Directory(dir)
     .listSync(recursive: true)
     .whereType<File>()
     .where((f) => f.path.endsWith('.dart'))
-    .where((f) => !f.path.endsWith('.g.dart') && !f.path.endsWith('.freezed.dart'))
+    .where(
+      (f) => !f.path.endsWith('.g.dart') && !f.path.endsWith('.freezed.dart'),
+    )
     .where((f) => !f.path.contains('/localization/'));
 
 void main() {
@@ -45,9 +47,11 @@ void main() {
         if (!_words.hasMatch(text) || text.startsWith('http')) continue;
 
         // Line of the literal itself, which may follow `Text(` on a new line.
-        final literalOffset = match.start + match.group(0)!.indexOf(match.group(1)!);
+        final literalOffset =
+            match.start + match.group(0)!.indexOf(match.group(1)!);
         final line = '\n'.allMatches(source.substring(0, literalOffset)).length;
-        final exempt = lines[line].contains(_ignoreMarker) ||
+        final exempt =
+            lines[line].contains(_ignoreMarker) ||
             (line > 0 && lines[line - 1].contains(_ignoreMarker));
         if (!exempt) {
           offenders.add('${file.path}:${line + 1}: ${match.group(2)}');
@@ -58,19 +62,22 @@ void main() {
     expect(
       offenders,
       isEmpty,
-      reason: 'Move these strings to lib/l10n/app_en.arb, or mark text that '
+      reason:
+          'Move these strings to lib/l10n/app_en.arb, or mark text that '
           'is deliberately the same in every language with '
           '// $_ignoreMarker',
     );
   });
 
   test('every ARB key is used by the app', () {
-    final template =
-        jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
-            as Map<String, dynamic>;
+    final template = jsonDecode(
+      File('lib/l10n/app_en.arb').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final keys = template.keys.where((k) => !k.startsWith('@'));
 
-    final source = _dartFiles('lib').map((f) => f.readAsStringSync()).join('\n');
+    final source = _dartFiles('lib')
+        .map((f) => f.readAsStringSync())
+        .join('\n');
     final unused = keys
         .where((key) => !RegExp('\\.$key\\b').hasMatch(source))
         .toList();
@@ -78,7 +85,8 @@ void main() {
     expect(
       unused,
       isEmpty,
-      reason: 'Unused keys are still translated into every locale. Delete '
+      reason:
+          'Unused keys are still translated into every locale. Delete '
           'them from app_en.arb; scripts/arb_stale_check.js prunes the '
           'locales on the next translation run.',
     );

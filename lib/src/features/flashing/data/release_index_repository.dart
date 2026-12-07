@@ -58,8 +58,8 @@ class ReleaseIndexRepository {
     required this._fetchLive,
     required this._store,
     Future<String> Function()? loadBundled,
-  })  : _loadBundled =
-            loadBundled ?? (() => rootBundle.loadString(bundledIndexAsset));
+  }) : _loadBundled =
+           loadBundled ?? (() => rootBundle.loadString(bundledIndexAsset));
 
   final Future<Object?> Function() _fetchLive;
   final ReleaseIndexStore _store;
@@ -82,7 +82,10 @@ class ReleaseIndexRepository {
     return {...fallback, ...live};
   }
 
-  static bool isHealthy(Map<String, String> live, Map<String, String> fallback) {
+  static bool isHealthy(
+    Map<String, String> live,
+    Map<String, String> fallback,
+  ) {
     if (live.isEmpty) return false;
     return live.length * 2 >= fallback.length;
   }
@@ -97,7 +100,9 @@ class ReleaseIndexRepository {
       if (tags is! Map) return {};
       return {
         for (final e in tags.entries)
-          if (e.key is String && e.value is String && (e.value as String).isNotEmpty)
+          if (e.key is String &&
+              e.value is String &&
+              (e.value as String).isNotEmpty)
             e.key as String: e.value as String,
       };
     } catch (_) {
@@ -129,8 +134,9 @@ ReleaseIndexRepository releaseIndexRepository(Ref ref) {
   final connectivity = ref.read(connectivityServiceProvider.notifier);
   return ReleaseIndexRepository(
     fetchLive: () async {
-      final response = await connectivity
-          .withInternetAccess(() => dio.get(artifactoryIndexUrl));
+      final response = await connectivity.withInternetAccess(
+        () => dio.get(artifactoryIndexUrl),
+      );
       return response.data;
     },
     store: SharedPrefsReleaseIndexStore(),
