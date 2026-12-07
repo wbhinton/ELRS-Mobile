@@ -29,10 +29,10 @@ class _FakeRepository extends AppUpdateRepository {
 }
 
 AppRelease _release(int code) => AppRelease(
-      version: '1.0.$code',
-      versionCode: code,
-      downloadUrl: Uri.parse('https://cdn.elrsmobile.com/ELRS-Mobile-latest.apk'),
-    );
+  version: '1.0.$code',
+  versionCode: code,
+  downloadUrl: Uri.parse('https://cdn.elrsmobile.com/ELRS-Mobile-latest.apk'),
+);
 
 const _validJson = '''
 {"version": "1.0.45", "version_code": 111, "sha256": "abc", "size": 1,
@@ -94,7 +94,10 @@ void main() {
     });
 
     test('parses latest.json', () async {
-      adapter.onGet(latestReleaseUrl, (server) => server.reply(200, jsonDecode(_validJson)));
+      adapter.onGet(
+        latestReleaseUrl,
+        (server) => server.reply(200, jsonDecode(_validJson)),
+      );
       final release = await AppUpdateRepository(dio).fetchLatestRelease();
       expect(release?.versionCode, 111);
     });
@@ -114,7 +117,10 @@ void main() {
     });
 
     test('returns null on a server error or malformed body', () async {
-      adapter.onGet(latestReleaseUrl, (server) => server.reply(404, 'Not found'));
+      adapter.onGet(
+        latestReleaseUrl,
+        (server) => server.reply(404, 'Not found'),
+      );
       expect(await AppUpdateRepository(dio).fetchLatestRelease(), isNull);
 
       adapter.onGet(
@@ -210,22 +216,24 @@ void main() {
       expect(await service().checkForUpdate(), isA<UpdateAvailable>());
     });
 
-    test('a skipped version is not offered again, but a later one is',
-        () async {
-      repository.release = _release(111);
-      await service().skipVersion(_release(111));
-      expect(await service().checkForUpdate(), isA<NoUpdate>());
+    test(
+      'a skipped version is not offered again, but a later one is',
+      () async {
+        repository.release = _release(111);
+        await service().skipVersion(_release(111));
+        expect(await service().checkForUpdate(), isA<NoUpdate>());
 
-      // A manual check still shows it.
-      expect(
-        await service().checkForUpdate(manual: true),
-        isA<UpdateAvailable>(),
-      );
+        // A manual check still shows it.
+        expect(
+          await service().checkForUpdate(manual: true),
+          isA<UpdateAvailable>(),
+        );
 
-      now = now.add(const Duration(days: 1));
-      repository.release = _release(112);
-      expect(await service().checkForUpdate(), isA<UpdateAvailable>());
-    });
+        now = now.add(const Duration(days: 1));
+        repository.release = _release(112);
+        expect(await service().checkForUpdate(), isA<UpdateAvailable>());
+      },
+    );
 
     test('an unparseable local build number never prompts', () async {
       repository.release = _release(111);
@@ -234,26 +242,28 @@ void main() {
   });
 
   group('appUpdateServiceProvider', () {
-    test('survives a one-off read while persistence is still loading',
-        () async {
-      SharedPreferences.setMockInitialValues({});
-      final persistence = PersistenceService(
-        await SharedPreferences.getInstance(),
-        _MockSecureStorage(),
-      );
-      final container = ProviderContainer(
-        overrides: [
-          persistenceServiceProvider.overrideWith((ref) async {
-            await Future<void>.delayed(const Duration(milliseconds: 50));
-            return persistence;
-          }),
-        ],
-      );
-      addTearDown(container.dispose);
+    test(
+      'survives a one-off read while persistence is still loading',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final persistence = PersistenceService(
+          await SharedPreferences.getInstance(),
+          _MockSecureStorage(),
+        );
+        final container = ProviderContainer(
+          overrides: [
+            persistenceServiceProvider.overrideWith((ref) async {
+              await Future<void>.delayed(const Duration(milliseconds: 50));
+              return persistence;
+            }),
+          ],
+        );
+        addTearDown(container.dispose);
 
-      // Both call sites read without listening, as here.
-      final service = await container.read(appUpdateServiceProvider.future);
-      expect(service, isA<AppUpdateService>());
-    });
+        // Both call sites read without listening, as here.
+        final service = await container.read(appUpdateServiceProvider.future);
+        expect(service, isA<AppUpdateService>());
+      },
+    );
   });
 }

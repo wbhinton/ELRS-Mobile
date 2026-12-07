@@ -237,12 +237,10 @@ void main() {
       addTearDown(() => docs.delete(recursive: true));
       final cacheDir = Directory(p.join(docs.path, 'firmware_cache'))
         ..createSync();
-      File(
-        p.join(cacheDir.path, 'expresslrs_v3.5.0.zip'),
-      ).writeAsBytesSync(List.filled(1024 * 1024, 1));
-      File(
-        p.join(cacheDir.path, 'backpack_v1.5.9.zip'),
-      ).writeAsBytesSync(List.filled(3 * 1024 * 1024, 1));
+      File(p.join(cacheDir.path, 'expresslrs_v3.5.0.zip'))
+          .writeAsBytesSync(List.filled(1024 * 1024, 1));
+      File(p.join(cacheDir.path, 'backpack_v1.5.9.zip'))
+          .writeAsBytesSync(List.filled(3 * 1024 * 1024, 1));
       final container = riverpod.ProviderContainer(
         overrides: [
           firmwareCacheServiceProvider.overrideWithValue(

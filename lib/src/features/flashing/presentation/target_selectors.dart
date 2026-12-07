@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../data/targets_provider.dart';
 import '../domain/target_definition.dart';
 import '../utils/device_target_match.dart';
@@ -13,7 +14,9 @@ part 'target_selectors.g.dart';
 @riverpod
 List<String> availableDeviceTypes(Ref ref) {
   final targetsValue = ref.watch(targetsProvider);
-  final expertMode = ref.watch(settingsControllerProvider.select((s) => s.expertMode));
+  final expertMode = ref.watch(
+    settingsControllerProvider.select((s) => s.expertMode),
+  );
 
   return targetsValue.when(
     data: (targets) {
@@ -36,14 +39,20 @@ List<String> availableVendors(Ref ref) {
   final selectedDeviceType = ref.watch(
     flashingControllerProvider.select((s) => s.selectedDeviceType),
   );
-  final expertMode = ref.watch(settingsControllerProvider.select((s) => s.expertMode));
+  final expertMode = ref.watch(
+    settingsControllerProvider.select((s) => s.expertMode),
+  );
 
   if (selectedDeviceType == null) return [];
 
   return targetsValue.when(
     data: (targets) {
       final vendors = targets
-          .where((t) => t.deviceType == selectedDeviceType && (expertMode || t.platform != 'stm32'))
+          .where(
+            (t) =>
+                t.deviceType == selectedDeviceType &&
+                (expertMode || t.platform != 'stm32'),
+          )
           .map((t) => t.vendor)
           .toSet()
           .toList();
@@ -64,7 +73,9 @@ List<String> availableFrequencies(Ref ref) {
   final selectedVendor = ref.watch(
     flashingControllerProvider.select((s) => s.selectedVendor),
   );
-  final expertMode = ref.watch(settingsControllerProvider.select((s) => s.expertMode));
+  final expertMode = ref.watch(
+    settingsControllerProvider.select((s) => s.expertMode),
+  );
 
   if (selectedDeviceType == null || selectedVendor == null) return [];
 
@@ -100,9 +111,13 @@ List<TargetDefinition> availableTargetsList(Ref ref) {
   final selectedFrequency = ref.watch(
     flashingControllerProvider.select((s) => s.selectedFrequency),
   );
-  final expertMode = ref.watch(settingsControllerProvider.select((s) => s.expertMode));
+  final expertMode = ref.watch(
+    settingsControllerProvider.select((s) => s.expertMode),
+  );
 
-  if (selectedDeviceType == null || selectedVendor == null || selectedFrequency == null) {
+  if (selectedDeviceType == null ||
+      selectedVendor == null ||
+      selectedFrequency == null) {
     return [];
   }
 

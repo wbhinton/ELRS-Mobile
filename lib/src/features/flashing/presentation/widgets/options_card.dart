@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import '../flashing_controller.dart';
 import '../../../../core/utils/validation_utils.dart';
 import 'version_selector.dart';
+
 import 'package:elrs_mobile/src/features/settings/presentation/settings_controller.dart';
 import 'package:elrs_mobile/src/features/flashing/domain/flashing_profile.dart';
+
 import '../../utils/regulatory_domain.dart';
 
 class OptionsCard extends ConsumerStatefulWidget {
@@ -28,7 +31,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
     _bindPhraseController = TextEditingController(text: state.bindPhrase);
     _wifiSsidController = TextEditingController(text: state.wifiSsid);
     _wifiPasswordController = TextEditingController(text: state.wifiPassword);
-    _wifiOnIntervalController = TextEditingController(text: state.wifiOnInterval.toString());
+    _wifiOnIntervalController = TextEditingController(
+      text: state.wifiOnInterval.toString(),
+    );
   }
 
   bool _obscureBindPhrase = true;
@@ -48,7 +53,10 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
     final l10n = AppLocalizations.of(context)!;
 
     // Listen to settings changes to detect when the active profile switches
-    ref.listen(settingsControllerProvider.select((s) => s.activeProfileId), (previous, next) {
+    ref.listen(settingsControllerProvider.select((s) => s.activeProfileId), (
+      previous,
+      next,
+    ) {
       if (previous != next) {
         final settings = ref.read(settingsControllerProvider);
         final activeProfile = settings.profiles.firstWhere(
@@ -58,7 +66,11 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
         _bindPhraseController.text = activeProfile.bindPhrase;
         _wifiSsidController.text = activeProfile.wifiSsid;
         _wifiPasswordController.text = activeProfile.wifiPassword;
-        _wifiOnIntervalController.text = (activeProfile.wifiOnInterval == 0 ? 60 : activeProfile.wifiOnInterval).toString();
+        _wifiOnIntervalController.text =
+            (activeProfile.wifiOnInterval == 0
+                    ? 60
+                    : activeProfile.wifiOnInterval)
+                .toString();
       }
     });
 
@@ -108,7 +120,8 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                 const SizedBox(height: 8),
                 Text(
                   l10n.optionsSubtitle,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: Colors.grey),
                 ),
               ],
             );
@@ -142,7 +155,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                             }).toList(),
                             onChanged: (id) {
                               if (id != null) {
-                                ref.read(settingsControllerProvider.notifier).setActiveProfile(id);
+                                ref
+                                    .read(settingsControllerProvider.notifier)
+                                    .setActiveProfile(id);
                               }
                             },
                           ),
@@ -157,7 +172,12 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                           IconButton(
                             icon: const Icon(Icons.delete_outline),
                             tooltip: l10n.deleteProfileTooltip,
-                            onPressed: () => _showDeleteProfileDialog(context, ref, activeId, profiles),
+                            onPressed: () => _showDeleteProfileDialog(
+                              context,
+                              ref,
+                              activeId,
+                              profiles,
+                            ),
                           ),
                       ],
                     );
@@ -269,7 +289,7 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                   obscureText: _obscureWifiPassword,
                 ),
                 const SizedBox(height: 16),
- 
+
                 // Wifi On Interval
                 TextFormField(
                   controller: _wifiOnIntervalController,
@@ -297,7 +317,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                 Builder(
                   builder: (context) {
                     final is2G4Only =
-                        target != null && target.is2400Mhz && !target.isDualBand;
+                        target != null &&
+                        target.is2400Mhz &&
+                        !target.isDualBand;
                     int currentDomainId = regulatoryDomain;
 
                     if (is2G4Only && currentDomainId > 1) {
@@ -306,20 +328,44 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
 
                     final List<DropdownMenuItem<int>> domainItems = is2G4Only
                         ? [
-                            DropdownMenuItem(value: 0, child: Text(l10n.regDomainIsm)),
+                            DropdownMenuItem(
+                              value: 0,
+                              child: Text(l10n.regDomainIsm),
+                            ),
                             DropdownMenuItem(
                               value: 1,
                               child: Text(l10n.regDomainEuLbt),
                             ),
                           ]
                         : [
-                            DropdownMenuItem(value: 0, child: Text(l10n.regDomainAu915)),
-                            DropdownMenuItem(value: 1, child: Text(l10n.regDomainFcc915)),
-                            DropdownMenuItem(value: 2, child: Text(l10n.regDomainEu868)),
-                            DropdownMenuItem(value: 3, child: Text(l10n.regDomainIn866)),
-                            DropdownMenuItem(value: 4, child: Text(l10n.regDomainAu433)),
-                            DropdownMenuItem(value: 5, child: Text(l10n.regDomainEu433)),
-                            DropdownMenuItem(value: 6, child: Text(l10n.regDomainUs433)),
+                            DropdownMenuItem(
+                              value: 0,
+                              child: Text(l10n.regDomainAu915),
+                            ),
+                            DropdownMenuItem(
+                              value: 1,
+                              child: Text(l10n.regDomainFcc915),
+                            ),
+                            DropdownMenuItem(
+                              value: 2,
+                              child: Text(l10n.regDomainEu868),
+                            ),
+                            DropdownMenuItem(
+                              value: 3,
+                              child: Text(l10n.regDomainIn866),
+                            ),
+                            DropdownMenuItem(
+                              value: 4,
+                              child: Text(l10n.regDomainAu433),
+                            ),
+                            DropdownMenuItem(
+                              value: 5,
+                              child: Text(l10n.regDomainEu433),
+                            ),
+                            DropdownMenuItem(
+                              value: 6,
+                              child: Text(l10n.regDomainUs433),
+                            ),
                           ];
 
                     final isDualBand = target?.isDualBand ?? false;
@@ -393,9 +439,7 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                   const SizedBox(width: 24),
                   Expanded(
                     flex: 2,
-                    child: SingleChildScrollView(
-                      child: formContent,
-                    ),
+                    child: SingleChildScrollView(child: formContent),
                   ),
                 ],
               );
@@ -439,7 +483,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
               onPressed: () {
                 final name = controller.text.trim();
                 if (name.isNotEmpty) {
-                  ref.read(settingsControllerProvider.notifier).createProfile(name);
+                  ref
+                      .read(settingsControllerProvider.notifier)
+                      .createProfile(name);
                   Navigator.pop(context);
                 }
               },
@@ -482,7 +528,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                 foregroundColor: Theme.of(context).colorScheme.onError,
               ),
               onPressed: () {
-                ref.read(settingsControllerProvider.notifier).deleteProfile(activeId);
+                ref
+                    .read(settingsControllerProvider.notifier)
+                    .deleteProfile(activeId);
                 Navigator.pop(context);
               },
               child: Text(l10n.deleteLabel),

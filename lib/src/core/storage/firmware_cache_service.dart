@@ -11,13 +11,17 @@
 // GNU General Public License for more details.
 
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
 import 'package:archive/archive.dart';
+
 import 'dart:convert';
+
 import 'package:logging/logging.dart';
+
 import '../../features/flashing/utils/hardware_config_merger.dart';
 import '../utils/version_utils.dart';
 
@@ -82,15 +86,19 @@ class FirmwareCacheService {
     if (!await dir.exists()) return [];
 
     final List<String> versions = [];
-    
+
     await for (final entity in dir.list()) {
       if (entity is File && entity.path.endsWith('.zip')) {
         final filename = p.basename(entity.path);
-        
+
         // Identify main firmware zips (e.g., expresslrs_v3.3.0.zip)
-        if (filename.startsWith('expresslrs_v') && !filename.contains('hardware')) {
-          final version = filename.substring('expresslrs_v'.length, filename.length - 4);
-          
+        if (filename.startsWith('expresslrs_v') &&
+            !filename.contains('hardware')) {
+          final version = filename.substring(
+            'expresslrs_v'.length,
+            filename.length - 4,
+          );
+
           // Verify the accompanying hardware zip also exists before yielding
           if (await hasCachedHardwareZip(version)) {
             versions.add(version);
@@ -98,7 +106,7 @@ class FirmwareCacheService {
         }
       }
     }
-    
+
     // Sort descending so newest versions appear at the top
     versions.sort((a, b) => b.compareTo(a));
     return versions;
@@ -168,7 +176,11 @@ class FirmwareCacheService {
           await hardwareFile.delete();
         }
       } catch (e, st) {
-        _log.warning('Failed to delete cached hardware zip file for $version', e, st);
+        _log.warning(
+          'Failed to delete cached hardware zip file for $version',
+          e,
+          st,
+        );
       }
     }
   }
@@ -249,16 +261,22 @@ class FirmwareCacheService {
     await for (final entity in dir.list()) {
       if (entity is! File) continue;
       final filename = p.basename(entity.path);
-      if (filename.startsWith(_backpackPrefix) && filename.endsWith('.zip.part')) {
+      if (filename.startsWith(_backpackPrefix) &&
+          filename.endsWith('.zip.part')) {
         try {
           await entity.delete();
         } catch (e, st) {
-          _log.warning('Failed to delete stale backpack download $filename', e, st);
+          _log.warning(
+            'Failed to delete stale backpack download $filename',
+            e,
+            st,
+          );
         }
         continue;
       }
       final version = _backpackVersionOf(filename);
-      if (version == null || compareVersions(version, kMinBackpackVersion) < 0) {
+      if (version == null ||
+          compareVersions(version, kMinBackpackVersion) < 0) {
         continue;
       }
       found.add(version);
@@ -274,7 +292,9 @@ class FirmwareCacheService {
       File(p.join(await _getCacheDir(), '$_backpackPrefix$version.zip.part'));
 
   Future<File?> getBackpackZipFile(String version) async {
-    final file = File(p.join(await _getCacheDir(), '$_backpackPrefix$version.zip'));
+    final file = File(
+      p.join(await _getCacheDir(), '$_backpackPrefix$version.zip'),
+    );
     return await file.exists() ? file : null;
   }
 
@@ -288,7 +308,11 @@ class FirmwareCacheService {
       try {
         if (await partFile.exists()) await partFile.delete();
       } catch (deleteError, st) {
-        _log.warning('Failed to delete rejected backpack download', deleteError, st);
+        _log.warning(
+          'Failed to delete rejected backpack download',
+          deleteError,
+          st,
+        );
       }
       rethrow;
     }
@@ -332,7 +356,8 @@ class FirmwareCacheService {
     final dir = Directory(await _getCacheDir());
     var totalBytes = 0;
     await for (final entity in dir.list()) {
-      if (entity is File && p.basename(entity.path).startsWith(_backpackPrefix)) {
+      if (entity is File &&
+          p.basename(entity.path).startsWith(_backpackPrefix)) {
         totalBytes += await entity.length();
       }
     }
@@ -346,7 +371,7 @@ class FirmwareCacheService {
     final filePath = p.join(dirPath, 'targets_$version.json');
     final file = File(filePath);
     await file.writeAsString(jsonString);
-    
+
     // Also save as 'latest' for fallback if version match fails
     final latestPath = p.join(dirPath, 'targets_latest.json');
     await File(latestPath).writeAsString(jsonString);
@@ -356,17 +381,17 @@ class FirmwareCacheService {
     final dirPath = await _getCacheDir();
     final filePath = p.join(dirPath, 'targets_$version.json');
     final file = File(filePath);
-    
+
     if (await file.exists()) {
       return await file.readAsString();
     }
-    
+
     final latestPath = p.join(dirPath, 'targets_latest.json');
     final latestFile = File(latestPath);
     if (await latestFile.exists()) {
       return await latestFile.readAsString();
     }
-    
+
     return null;
   }
 

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../application/app_update_service.dart';
 
 /// Offers a direct-download update. "Download" opens the APK link in the

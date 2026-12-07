@@ -12,6 +12,7 @@
 
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../../../core/storage/firmware_cache_service.dart';
 import 'release_index_repository.dart';
 

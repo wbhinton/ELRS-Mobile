@@ -1,5 +1,5 @@
 // Copyright (C) 2026  Weston Hinton [wbhinton@gmail.com]
-// 
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -11,8 +11,10 @@
 // GNU General Public License for more details.
 
 import 'dart:typed_data';
+
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
 import '../domain/patch_configuration.dart';
 import '../utils/stm32_firmware_patcher.dart';
 import '../../../core/utils/binding_phrase_utils.dart';
@@ -27,7 +29,11 @@ FirmwarePatcher firmwarePatcher(Ref ref) {
 class FirmwarePatcher {
   static final _log = Logger('FirmwarePatcher');
 
-  Future<Uint8List> patchFirmware(Uint8List original, PatchConfiguration config, {String? platform}) async {
+  Future<Uint8List> patchFirmware(
+    Uint8List original,
+    PatchConfiguration config, {
+    String? platform,
+  }) async {
     // ESP targets do not use magic bytes; they are patched via JSON assembly later in the pipeline
     if (platform != 'stm32') {
       return original;

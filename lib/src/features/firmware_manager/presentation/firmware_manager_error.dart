@@ -30,8 +30,7 @@ class FirmwareManagerError {
       l10n.firmwareErrorServerUnreachable,
     FirmwareManagerErrorKind.downloadInterrupted =>
       l10n.firmwareErrorDownloadInterrupted,
-    FirmwareManagerErrorKind.downloadFailed =>
-      l10n.firmwareErrorDownloadFailed,
+    FirmwareManagerErrorKind.downloadFailed => l10n.firmwareErrorDownloadFailed,
     FirmwareManagerErrorKind.deleteFailed => l10n.firmwareErrorDeleteFailed,
   };
 }

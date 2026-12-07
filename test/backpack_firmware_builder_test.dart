@@ -51,9 +51,9 @@ Uint8List _build(
 
 void main() {
   group('golden images match the Web Flasher', () {
-    final manifest =
-        jsonDecode(File('$_fixtureDir/golden_manifest.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final manifest = jsonDecode(
+      File('$_fixtureDir/golden_manifest.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final version = manifest['version'] as String;
     final cases = (manifest['cases'] as List).cast<Map<String, dynamic>>();
 
@@ -65,9 +65,8 @@ void main() {
       for (final firmware
           in cases.map((c) => c['firmware'] as String).toSet()) {
         final base = GZipDecoder().decodeBytes(
-          File(
-            '$_fixtureDir/$version/$firmware.firmware.bin.gz',
-          ).readAsBytesSync(),
+          File('$_fixtureDir/$version/$firmware.firmware.bin.gz')
+              .readAsBytesSync(),
         );
         final archive = Archive()
           ..addFile(

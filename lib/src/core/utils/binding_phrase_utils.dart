@@ -1,5 +1,5 @@
 // Copyright (C) 2026  Weston Hinton [wbhinton@gmail.com]
-// 
+//
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
@@ -11,11 +11,12 @@
 // GNU General Public License for more details.
 
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 
 class BindingPhraseUtils {
   /// Generates the unique user ID (UID) from a binding phrase.
-  /// 
+  ///
   /// Logic based on ELRS `src/js/phrase.js`:
   /// 1. Prefix with `-DMY_BINDING_PHRASE="`
   /// 2. MD5 hash the result
@@ -27,7 +28,7 @@ class BindingPhraseUtils {
     final input = '-DMY_BINDING_PHRASE="$phrase"';
     final bytes = utf8.encode(input);
     final digest = md5.convert(bytes);
-    
+
     // Extract the first 6 bytes
     return digest.bytes.sublist(0, 6);
   }

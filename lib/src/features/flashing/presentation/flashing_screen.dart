@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
+
 import 'widgets/target_selection_card.dart';
 import 'widgets/options_card.dart';
+
 import 'package:go_router/go_router.dart';
+
 import 'flashing_controller.dart';
 import 'flash_error_text.dart';
 import '../utils/device_target_match.dart';
@@ -30,19 +33,19 @@ class FlashingScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     useEffect(() {
       // Lock orientation to prevent autoDispose teardowns during flash
-      SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-      ]);
-      
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
       Future.microtask(() {
         ref.read(flashingControllerProvider.notifier).loadSavedOptions();
-        ref.read(flashingControllerProvider.notifier).autoSelectFromConnectedDevice();
+        ref
+            .read(flashingControllerProvider.notifier)
+            .autoSelectFromConnectedDevice();
         ref.read(flashModeControllerProvider.notifier).syncToConnectedDevice();
         ref
             .read(backpackFlashControllerProvider.notifier)
             .autoSelectFromConnectedBackpack();
       });
-      
+
       return () {
         // Restore standard rotation when leaving the screen
         SystemChrome.setPreferredOrientations(DeviceOrientation.values);
@@ -52,27 +55,24 @@ class FlashingScreen extends HookConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final mode = ref.watch(flashModeControllerProvider);
 
-    ref.listen<AsyncValue<RuntimeConfig?>>(
-      configViewModelProvider,
-      (previous, next) {
-        if (next.hasValue && next.value != null) {
-          ref
-              .read(flashingControllerProvider.notifier)
-              .autoSelectFromConnectedDevice();
-        }
-      },
-    );
+    ref.listen<AsyncValue<RuntimeConfig?>>(configViewModelProvider, (
+      previous,
+      next,
+    ) {
+      if (next.hasValue && next.value != null) {
+        ref
+            .read(flashingControllerProvider.notifier)
+            .autoSelectFromConnectedDevice();
+      }
+    });
 
-    ref.listen<BackpackIdentity?>(
-      connectedBackpackProvider,
-      (previous, next) {
-        if (next != null) {
-          ref
-              .read(backpackFlashControllerProvider.notifier)
-              .autoSelectFromConnectedBackpack();
-        }
-      },
-    );
+    ref.listen<BackpackIdentity?>(connectedBackpackProvider, (previous, next) {
+      if (next != null) {
+        ref
+            .read(backpackFlashControllerProvider.notifier)
+            .autoSelectFromConnectedBackpack();
+      }
+    });
 
     // Tell the pilot when a newly connected device replaced the target that
     // was auto-filled for the previous one, so the change isn't silent.
@@ -90,100 +90,95 @@ class FlashingScreen extends HookConsumerWidget {
     });
 
     // Listen for flashing state events
-    ref.listen<FlashingState>(
-      flashingControllerProvider,
-      (previous, next) {
-        if (next.status == FlashingStatus.mismatch &&
-            previous?.status != FlashingStatus.mismatch) {
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (dialogContext) => AlertDialog(
-              title: Text(
-                l10n.targetMismatchTitle,
-                style: const TextStyle(color: Colors.orange),
-              ),
-              content: SingleChildScrollView(
-                child: Text(
-                  targetMismatchText(
-                    l10n,
-                    deviceProduct: ref
-                        .read(configViewModelProvider)
-                        .value
-                        ?.effectiveProductName,
-                    selectedProduct: next.selectedTarget == null
-                        ? null
-                        : targetProductName(next.selectedTarget!),
-                  ),
-                ),
-              ),
-              actions: [
-                if (ref.read(connectedDeviceTargetProvider) != null)
-                  TextButton(
-                    onPressed: () {
-                      Navigator.pop(dialogContext);
-                      ref
-                          .read(flashingControllerProvider.notifier)
-                          .useConnectedDeviceTarget();
-                    },
-                    child: Text(l10n.useConnectedDeviceLabel.toUpperCase()),
-                  ),
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(dialogContext);
-                    ref.read(flashingControllerProvider.notifier).resetStatus();
-                  },
-                  child: Text(l10n.cancelLabel.toUpperCase()),
-                ),
-                TextButton(
-                  style: TextButton.styleFrom(foregroundColor: Colors.red),
-                  onPressed: () {
-                    Navigator.pop(dialogContext);
-                    ref.read(flashingControllerProvider.notifier).forceUpdate();
-                  },
-                  child: Text(l10n.forceFlashLabel.toUpperCase()),
-                ),
-              ],
+    ref.listen<FlashingState>(flashingControllerProvider, (previous, next) {
+      if (next.status == FlashingStatus.mismatch &&
+          previous?.status != FlashingStatus.mismatch) {
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(
+              l10n.targetMismatchTitle,
+              style: const TextStyle(color: Colors.orange),
             ),
-          );
-        } else if (next.status == FlashingStatus.error &&
-            next.error is NoBindPhrase &&
-            previous?.status != FlashingStatus.error) {
-          showDialog(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(l10n.noBindPhraseTitle),
-              content: Text(l10n.noBindPhraseMessage),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(l10n.cancelLabel.toUpperCase()),
+            content: SingleChildScrollView(
+              child: Text(
+                targetMismatchText(
+                  l10n,
+                  deviceProduct: ref
+                      .read(configViewModelProvider)
+                      .value
+                      ?.effectiveProductName,
+                  selectedProduct: next.selectedTarget == null
+                      ? null
+                      : targetProductName(next.selectedTarget!),
                 ),
-                ElevatedButton(
+              ),
+            ),
+            actions: [
+              if (ref.read(connectedDeviceTargetProvider) != null)
+                TextButton(
                   onPressed: () {
-                    Navigator.pop(context);
+                    Navigator.pop(dialogContext);
                     ref
                         .read(flashingControllerProvider.notifier)
-                        .flash(ignoreMissingBindPhrase: true);
+                        .useConnectedDeviceTarget();
                   },
-                  child: Text(l10n.proceedLabel.toUpperCase()),
+                  child: Text(l10n.useConnectedDeviceLabel.toUpperCase()),
                 ),
-              ],
-            ),
-          );
-        } else if (next.status == FlashingStatus.success &&
-            previous?.status != FlashingStatus.success) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.flashSuccessSnackbar)),
-          );
-        } else if (next.status == FlashingStatus.downloadSuccess &&
-            previous?.status != FlashingStatus.downloadSuccess) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.firmwareSavedSnackbar)),
-          );
-        }
-      },
-    );
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                  ref.read(flashingControllerProvider.notifier).resetStatus();
+                },
+                child: Text(l10n.cancelLabel.toUpperCase()),
+              ),
+              TextButton(
+                style: TextButton.styleFrom(foregroundColor: Colors.red),
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                  ref.read(flashingControllerProvider.notifier).forceUpdate();
+                },
+                child: Text(l10n.forceFlashLabel.toUpperCase()),
+              ),
+            ],
+          ),
+        );
+      } else if (next.status == FlashingStatus.error &&
+          next.error is NoBindPhrase &&
+          previous?.status != FlashingStatus.error) {
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(l10n.noBindPhraseTitle),
+            content: Text(l10n.noBindPhraseMessage),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(l10n.cancelLabel.toUpperCase()),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                  ref
+                      .read(flashingControllerProvider.notifier)
+                      .flash(ignoreMissingBindPhrase: true);
+                },
+                child: Text(l10n.proceedLabel.toUpperCase()),
+              ),
+            ],
+          ),
+        );
+      } else if (next.status == FlashingStatus.success &&
+          previous?.status != FlashingStatus.success) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.flashSuccessSnackbar)));
+      } else if (next.status == FlashingStatus.downloadSuccess &&
+          previous?.status != FlashingStatus.downloadSuccess) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.firmwareSavedSnackbar)));
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(
@@ -214,6 +209,7 @@ class FlashingScreen extends HookConsumerWidget {
     );
   }
 }
+
 /// Today's RX/TX form, unchanged except that a connected Backpack blocks FLASH
 /// and says why in the error slot.
 class _RxTxFlashForm extends ConsumerWidget {
@@ -425,7 +421,6 @@ class _RxTxFlashForm extends ConsumerWidget {
     );
   }
 }
-
 
 String _flashingStatusLabel(BuildContext context, FlashingStatus status) {
   final l10n = AppLocalizations.of(context)!;

@@ -418,13 +418,18 @@ class FlashingController extends _$FlashingController {
     );
     await ref
         .read(settingsControllerProvider.notifier)
-        .updateActiveProfile(activeProfile.copyWith(dualBandRegion2400: region));
+        .updateActiveProfile(
+          activeProfile.copyWith(dualBandRegion2400: region),
+        );
   }
 
   /// Sets the domains the connected device reports, so a flash keeps what
   /// the device already runs. Only for this selection: the profile's saved
   /// choices are left alone, and changing a dropdown saves as usual.
-  void _prefillDomainsFromDevice(RuntimeConfig device, TargetDefinition target) {
+  void _prefillDomainsFromDevice(
+    RuntimeConfig device,
+    TargetDefinition target,
+  ) {
     final reported = deviceDomainsFor(device.settings, target);
     if (reported.domain == null && reported.region2400 == null) return;
     state = state.copyWith(

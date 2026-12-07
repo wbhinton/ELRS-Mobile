@@ -1,9 +1,10 @@
 import 'dart:convert';
+
 import 'package:archive/archive.dart';
+
 import 'hardware_config_merger.dart';
 
 class TargetResolver {
-
   /// resolving the final hardware layout by extracting the base layout from
   /// the hardware zip and applying any overlays from the target config.
   ///

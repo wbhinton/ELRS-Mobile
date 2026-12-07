@@ -20,5 +20,6 @@ abstract class FlashingProfile with _$FlashingProfile {
     @Default(60) int wifiOnInterval,
   }) = _FlashingProfile;
 
-  factory FlashingProfile.fromJson(Map<String, dynamic> json) => _$FlashingProfileFromJson(json);
+  factory FlashingProfile.fromJson(Map<String, dynamic> json) =>
+      _$FlashingProfileFromJson(json);
 }

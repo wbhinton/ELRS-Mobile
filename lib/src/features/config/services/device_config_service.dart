@@ -12,6 +12,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:logging/logging.dart';
+
 import '../domain/device_identity.dart';
 import '../domain/runtime_config_model.dart';
 

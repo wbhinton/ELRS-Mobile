@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:dio/dio.dart';
+
 import '../../flashing/data/releases_repository.dart';
 import '../../settings/presentation/settings_controller.dart';
 import '../../../core/storage/firmware_cache_service.dart';
@@ -95,7 +96,8 @@ class FirmwareManagerController extends _$FirmwareManagerController {
 
     // Safeguard: Cache limit
     final cached = await cacheService.getCachedVersions();
-    if (cached.length >= settings.maxCachedVersions && !cached.contains(version)) {
+    if (cached.length >= settings.maxCachedVersions &&
+        !cached.contains(version)) {
       state = state.copyWith(
         error: const FirmwareManagerError(FirmwareManagerErrorKind.cacheFull),
       );
@@ -115,7 +117,8 @@ class FirmwareManagerController extends _$FirmwareManagerController {
       double hardwareProgress = 0.0;
 
       void updateProgress() {
-        final totalProgress = (firmwareProgress * 0.5) + (hardwareProgress * 0.5);
+        final totalProgress =
+            (firmwareProgress * 0.5) + (hardwareProgress * 0.5);
         state = state.copyWith(
           downloadProgress: {...state.downloadProgress, version: totalProgress},
         );
@@ -174,12 +177,11 @@ class FirmwareManagerController extends _$FirmwareManagerController {
       );
     } catch (e) {
       final errStr = e.toString();
-      
+
       // Sniff for nested network exceptions masked by repository wrappers
-      if (errStr.contains('DioException') || 
-          errStr.contains('Connection closed') || 
+      if (errStr.contains('DioException') ||
+          errStr.contains('Connection closed') ||
           errStr.contains('SocketException')) {
-        
         _log.warning('Network connection dropped mid-download', e);
         state = state.copyWith(
           isLoading: false,

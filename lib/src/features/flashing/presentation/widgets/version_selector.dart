@@ -3,6 +3,7 @@ import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../data/releases_repository.dart';
 import '../../../../core/storage/firmware_cache_service.dart';
 import '../flashing_controller.dart';
@@ -70,7 +71,8 @@ class VersionSelector extends HookConsumerWidget {
         // AND handle STM32 specific version caps (no v4+)
         final supportedVersions = cachedVersions.value.where((version) {
           final isStm32 = selectedTarget?.platform == 'stm32';
-          if (isStm32 && (version.startsWith('4.') || version.startsWith('v4.'))) {
+          if (isStm32 &&
+              (version.startsWith('4.') || version.startsWith('v4.'))) {
             return false;
           }
           return _isVersionSupported(version, selectedTarget?.minVersion);
@@ -138,11 +140,7 @@ class VersionSelector extends HookConsumerWidget {
                 children: [
                   Text(version),
                   const SizedBox(width: 8),
-                  const Icon(
-                    Icons.offline_pin,
-                    size: 16,
-                    color: Colors.green,
-                  ),
+                  const Icon(Icons.offline_pin, size: 16, color: Colors.green),
                   const SizedBox(width: 4),
                   Text(
                     l10n.cachedBadge,

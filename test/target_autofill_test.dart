@@ -75,9 +75,9 @@ void main() {
       // Keep the auto-dispose config provider alive for the whole test.
       container.listen(configViewModelProvider, (_, _) {});
       await container.read(configViewModelProvider.future);
-      device =
-          container.read(configViewModelProvider.notifier)
-              as _FakeConfigViewModel;
+      device = container.read(
+        configViewModelProvider.notifier,
+      ) as _FakeConfigViewModel;
     });
 
     test('fills in the target and its dropdowns from the device', () async {
@@ -90,30 +90,34 @@ void main() {
       expect(state().targetAutoSelected, isTrue);
     });
 
-    test('replaces an auto-filled target when a different RX connects',
-        () async {
-      device.connect('RadioMaster RP1 2.4GHz RX');
-      await controller().autoSelectFromConnectedDevice();
+    test(
+      'replaces an auto-filled target when a different RX connects',
+      () async {
+        device.connect('RadioMaster RP1 2.4GHz RX');
+        await controller().autoSelectFromConnectedDevice();
 
-      device.connect('BETAFPV SuperD 900MHz RX');
-      await controller().autoSelectFromConnectedDevice();
+        device.connect('BETAFPV SuperD 900MHz RX');
+        await controller().autoSelectFromConnectedDevice();
 
-      expect(state().selectedTarget, _br900);
-      expect(state().selectedVendor, 'BetaFPV');
-      expect(state().selectedFrequency, '900MHz');
-      expect(state().targetAutoSelected, isTrue);
-    });
+        expect(state().selectedTarget, _br900);
+        expect(state().selectedVendor, 'BetaFPV');
+        expect(state().selectedFrequency, '900MHz');
+        expect(state().targetAutoSelected, isTrue);
+      },
+    );
 
-    test('keeps the auto-filled target when the device is unrecognised',
-        () async {
-      device.connect('RadioMaster RP1 2.4GHz RX');
-      await controller().autoSelectFromConnectedDevice();
+    test(
+      'keeps the auto-filled target when the device is unrecognised',
+      () async {
+        device.connect('RadioMaster RP1 2.4GHz RX');
+        await controller().autoSelectFromConnectedDevice();
 
-      device.connect('ELRS Device');
-      await controller().autoSelectFromConnectedDevice();
+        device.connect('ELRS Device');
+        await controller().autoSelectFromConnectedDevice();
 
-      expect(state().selectedTarget, _rp1);
-    });
+        expect(state().selectedTarget, _rp1);
+      },
+    );
 
     test('never replaces a target the pilot picked by hand', () async {
       controller().selectTarget(_ep2);

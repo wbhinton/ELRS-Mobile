@@ -53,8 +53,9 @@ Future<void> _pumpTile(WidgetTester tester, AppUpdateService service) {
 }
 
 void main() {
-  testWidgets('runs a manual check and offers an available update',
-      (tester) async {
+  testWidgets('runs a manual check and offers an available update', (
+    tester,
+  ) async {
     final service = _FakeService(() async => _update);
     await _pumpTile(tester, service);
 
@@ -88,10 +89,7 @@ void main() {
   });
 
   testWidgets('an unexpected error shows the failure message', (tester) async {
-    await _pumpTile(
-      tester,
-      _FakeService(() async => throw StateError('boom')),
-    );
+    await _pumpTile(tester, _FakeService(() async => throw StateError('boom')));
 
     await tester.tap(find.text(_l10n.checkForUpdatesLabel));
     await tester.pumpAndSettle();
@@ -99,8 +97,7 @@ void main() {
     expect(find.text(_l10n.updateCheckFailedMessage), findsOneWidget);
   });
 
-  testWidgets('shows progress and ignores taps while checking',
-      (tester) async {
+  testWidgets('shows progress and ignores taps while checking', (tester) async {
     final pending = Completer<UpdateCheckResult>();
     final service = _FakeService(() => pending.future);
     await _pumpTile(tester, service);

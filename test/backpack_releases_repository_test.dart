@@ -111,9 +111,8 @@ void main() {
       final adapter = _StubAdapter((_) => _ok(List.filled(1000, 7)));
       final progress = <double>[];
 
-      final part = await repoWith(
-        adapter,
-      ).downloadRelease(release, onProgress: progress.add);
+      final part = await repoWith(adapter)
+          .downloadRelease(release, onProgress: progress.add);
 
       expect(part.path, endsWith('backpack_v1.5.9.zip.part'));
       expect(part.lengthSync(), 1000);
@@ -135,9 +134,8 @@ void main() {
         throwsA(isA<DioException>()),
       );
       expect(
-        File(
-          '${docs.path}/firmware_cache/backpack_v1.5.9.zip.part',
-        ).existsSync(),
+        File('${docs.path}/firmware_cache/backpack_v1.5.9.zip.part')
+            .existsSync(),
         isFalse,
       );
     });

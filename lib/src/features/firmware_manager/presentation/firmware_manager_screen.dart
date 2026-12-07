@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+
 import '../../backpack/presentation/backpack_releases_controller.dart';
 import '../../backpack/presentation/widgets/backpack_firmware_tab.dart';
 import 'firmware_manager_controller.dart';

@@ -2,7 +2,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 import 'dart:convert';
+
 import '../../features/flashing/domain/flashing_profile.dart';
 
 part 'persistence_service.g.dart';
@@ -23,7 +25,8 @@ class PersistenceService {
   static const _keyProfiles = 'flashing_profiles';
   static const _keyActiveProfileId = 'active_profile_id';
   static const _keyAppUpdateLastCheck = 'app_update_last_check';
-  static const _keyAppUpdateSkippedVersionCode = 'app_update_skipped_version_code';
+  static const _keyAppUpdateSkippedVersionCode =
+      'app_update_skipped_version_code';
   static const _keySecureDataLost = 'secure_storage_data_lost';
 
   /// Records whether flutter_secure_storage v11 found data it can no longer
@@ -47,7 +50,8 @@ class PersistenceService {
   }
 
   /// True until the user has been told their saved settings were lost.
-  bool get secureDataLostOnUpgrade => _prefs.getBool(_keySecureDataLost) ?? false;
+  bool get secureDataLostOnUpgrade =>
+      _prefs.getBool(_keySecureDataLost) ?? false;
 
   Future<void> clearSecureDataLostNotice() async {
     await _prefs.remove(_keySecureDataLost);
@@ -113,7 +117,9 @@ class PersistenceService {
     }
     try {
       final List<dynamic> jsonList = json.decode(jsonString);
-      return jsonList.map((j) => FlashingProfile.fromJson(j as Map<String, dynamic>)).toList();
+      return jsonList
+          .map((j) => FlashingProfile.fromJson(j as Map<String, dynamic>))
+          .toList();
     } catch (e) {
       return [];
     }
@@ -186,12 +192,9 @@ class PersistenceService {
 @Riverpod(keepAlive: true)
 Future<PersistenceService> persistenceService(Ref ref) async {
   final prefs = await SharedPreferences.getInstance();
-  const secure = FlutterSecureStorage(
-    aOptions: AndroidOptions(),
-  );
+  const secure = FlutterSecureStorage(aOptions: AndroidOptions());
   final service = PersistenceService(prefs, secure);
   await service.checkSecureStorageUpgrade();
   await service.migrateIfNeeded();
   return service;
 }
-

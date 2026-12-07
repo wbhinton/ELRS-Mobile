@@ -13,7 +13,9 @@ class IsFlashing extends _$IsFlashing {
   void setFlashing(bool value) {
     if (state != value) {
       state = value;
-      _log.info('${value ? 'Started' : 'Finished'} (Heartbeat silenced: $value)');
+      _log.info(
+        '${value ? 'Started' : 'Finished'} (Heartbeat silenced: $value)',
+      );
     }
   }
 }

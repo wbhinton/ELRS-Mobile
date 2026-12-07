@@ -212,24 +212,21 @@ void main() {
       },
     );
 
-    test(
-      're-downloading a cached version at the limit evicts only the oldest Backpack release',
-      () async {
-        write('backpack_v1.5.0.zip', ageMinutes: 30);
-        write('backpack_v1.5.8.zip', ageMinutes: 20);
-        write('backpack_v1.5.9.zip', ageMinutes: 10);
-        write('expresslrs_v3.5.0.zip', ageMinutes: 60);
-        final c = containerWith(limit: 2);
-        await controllerOf(c).load();
+    test('re-downloading a cached version at the limit evicts only the oldest Backpack release', () async {
+      write('backpack_v1.5.0.zip', ageMinutes: 30);
+      write('backpack_v1.5.8.zip', ageMinutes: 20);
+      write('backpack_v1.5.9.zip', ageMinutes: 10);
+      write('expresslrs_v3.5.0.zip', ageMinutes: 60);
+      final c = containerWith(limit: 2);
+      await controllerOf(c).load();
 
-        await controllerOf(c).download('1.5.9');
+      await controllerOf(c).download('1.5.9');
 
-        expect(stateOf(c).error, isNull);
-        expect(stateOf(c).cachedVersions, ['1.5.9', '1.5.8']);
-        expect(exists('backpack_v1.5.0.zip'), isFalse);
-        expect(exists('expresslrs_v3.5.0.zip'), isTrue);
-      },
-    );
+      expect(stateOf(c).error, isNull);
+      expect(stateOf(c).cachedVersions, ['1.5.9', '1.5.8']);
+      expect(exists('backpack_v1.5.0.zip'), isFalse);
+      expect(exists('expresslrs_v3.5.0.zip'), isTrue);
+    });
   });
 
   group('download outcomes', () {
@@ -250,31 +247,28 @@ void main() {
       },
     );
 
-    test(
-      'a drop mid-download is downloadInterrupted, leaves nothing, and a retry recovers',
-      () async {
-        final c = containerWith();
-        await controllerOf(c).load();
-        repo.failAfterProgress = 0.4;
+    test('a drop mid-download is downloadInterrupted, leaves nothing, and a retry recovers', () async {
+      final c = containerWith();
+      await controllerOf(c).load();
+      repo.failAfterProgress = 0.4;
 
-        await controllerOf(c).download('1.5.9');
+      await controllerOf(c).download('1.5.9');
 
-        expect(
-          stateOf(c).error?.kind,
-          FirmwareManagerErrorKind.downloadInterrupted,
-        );
-        expect(stateOf(c).cachedVersions, isEmpty);
-        expect(stateOf(c).downloadProgress, isEmpty);
-        expect(exists('backpack_v1.5.9.zip.part'), isFalse);
-        expect(exists('backpack_v1.5.9.zip'), isFalse);
+      expect(
+        stateOf(c).error?.kind,
+        FirmwareManagerErrorKind.downloadInterrupted,
+      );
+      expect(stateOf(c).cachedVersions, isEmpty);
+      expect(stateOf(c).downloadProgress, isEmpty);
+      expect(exists('backpack_v1.5.9.zip.part'), isFalse);
+      expect(exists('backpack_v1.5.9.zip'), isFalse);
 
-        repo.failAfterProgress = null;
-        await controllerOf(c).download('1.5.9');
+      repo.failAfterProgress = null;
+      await controllerOf(c).download('1.5.9');
 
-        expect(stateOf(c).error, isNull);
-        expect(stateOf(c).cachedVersions, ['1.5.9']);
-      },
-    );
+      expect(stateOf(c).error, isNull);
+      expect(stateOf(c).cachedVersions, ['1.5.9']);
+    });
 
     test(
       'a corrupt package is downloadFailed and never enters the cache',

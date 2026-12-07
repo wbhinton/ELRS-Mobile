@@ -15,7 +15,9 @@ class FrequencyValidator {
     final is2G4Capable = modelId.nthBit(7);
 
     if (is2G4Capable && freq < min2G4) {
-      throw Exception("Hardware Safety Violation: 2.4GHz model reporting sub-GHz frequency.");
+      throw Exception(
+        "Hardware Safety Violation: 2.4GHz model reporting sub-GHz frequency.",
+      );
     }
 
     return freq;

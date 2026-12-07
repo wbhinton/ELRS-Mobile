@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+
 import '../../../core/storage/persistence_service.dart';
 import '../../../core/utils/validation_utils.dart';
 import '../../../core/storage/firmware_cache_service.dart';
@@ -58,7 +59,8 @@ class SettingsController extends _$SettingsController {
 
     final activeProfile = profiles.firstWhere(
       (p) => p.id == effectiveActiveId,
-      orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+      orElse: () =>
+          const FlashingProfile(id: 'default', name: 'Default Profile'),
     );
 
     state = state.copyWith(
@@ -73,7 +75,9 @@ class SettingsController extends _$SettingsController {
       disclaimerAccepted: persistence.hasAcceptedDisclaimer(),
       shareAnalytics: prefs.getBool('shareAnalytics') ?? true,
       appLocale: prefs.getString('appLocale'),
-      wifiOnInterval: activeProfile.wifiOnInterval == 0 ? 60 : activeProfile.wifiOnInterval,
+      wifiOnInterval: activeProfile.wifiOnInterval == 0
+          ? 60
+          : activeProfile.wifiOnInterval,
       profiles: profiles,
       activeProfileId: effectiveActiveId,
       isLoaded: true,
@@ -100,7 +104,9 @@ class SettingsController extends _$SettingsController {
       globalBindPhrase: newProfile.bindPhrase,
       homeWifiSsid: newProfile.wifiSsid,
       homeWifiPassword: newProfile.wifiPassword,
-      wifiOnInterval: newProfile.wifiOnInterval == 0 ? 60 : newProfile.wifiOnInterval,
+      wifiOnInterval: newProfile.wifiOnInterval == 0
+          ? 60
+          : newProfile.wifiOnInterval,
     );
   }
 
@@ -128,7 +134,8 @@ class SettingsController extends _$SettingsController {
   ) {
     final active = state.profiles.firstWhere(
       (p) => p.id == state.activeProfileId,
-      orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+      orElse: () =>
+          const FlashingProfile(id: 'default', name: 'Default Profile'),
     );
     return updateActiveProfile(change(active));
   }
@@ -148,7 +155,8 @@ class SettingsController extends _$SettingsController {
 
     final activeProfile = updatedProfiles.firstWhere(
       (p) => p.id == nextActiveId,
-      orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+      orElse: () =>
+          const FlashingProfile(id: 'default', name: 'Default Profile'),
     );
 
     state = state.copyWith(
@@ -157,7 +165,9 @@ class SettingsController extends _$SettingsController {
       globalBindPhrase: activeProfile.bindPhrase,
       homeWifiSsid: activeProfile.wifiSsid,
       homeWifiPassword: activeProfile.wifiPassword,
-      wifiOnInterval: activeProfile.wifiOnInterval == 0 ? 60 : activeProfile.wifiOnInterval,
+      wifiOnInterval: activeProfile.wifiOnInterval == 0
+          ? 60
+          : activeProfile.wifiOnInterval,
     );
   }
 
@@ -167,7 +177,8 @@ class SettingsController extends _$SettingsController {
 
     final activeProfile = state.profiles.firstWhere(
       (p) => p.id == id,
-      orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+      orElse: () =>
+          const FlashingProfile(id: 'default', name: 'Default Profile'),
     );
 
     state = state.copyWith(
@@ -175,7 +186,9 @@ class SettingsController extends _$SettingsController {
       globalBindPhrase: activeProfile.bindPhrase,
       homeWifiSsid: activeProfile.wifiSsid,
       homeWifiPassword: activeProfile.wifiPassword,
-      wifiOnInterval: activeProfile.wifiOnInterval == 0 ? 60 : activeProfile.wifiOnInterval,
+      wifiOnInterval: activeProfile.wifiOnInterval == 0
+          ? 60
+          : activeProfile.wifiOnInterval,
     );
   }
 
@@ -197,7 +210,8 @@ class SettingsController extends _$SettingsController {
     if (error == null) {
       final activeProfile = state.profiles.firstWhere(
         (p) => p.id == state.activeProfileId,
-        orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+        orElse: () =>
+            const FlashingProfile(id: 'default', name: 'Default Profile'),
       );
       final updatedProfile = activeProfile.copyWith(bindPhrase: value);
       await updateActiveProfile(updatedProfile);
@@ -210,7 +224,8 @@ class SettingsController extends _$SettingsController {
     if (error == null) {
       final activeProfile = state.profiles.firstWhere(
         (p) => p.id == state.activeProfileId,
-        orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+        orElse: () =>
+            const FlashingProfile(id: 'default', name: 'Default Profile'),
       );
       final updatedProfile = activeProfile.copyWith(wifiSsid: value);
       await updateActiveProfile(updatedProfile);
@@ -223,7 +238,8 @@ class SettingsController extends _$SettingsController {
     if (error == null || value.isEmpty) {
       final activeProfile = state.profiles.firstWhere(
         (p) => p.id == state.activeProfileId,
-        orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+        orElse: () =>
+            const FlashingProfile(id: 'default', name: 'Default Profile'),
       );
       final updatedProfile = activeProfile.copyWith(wifiPassword: value);
       await updateActiveProfile(updatedProfile);
@@ -286,7 +302,8 @@ class SettingsController extends _$SettingsController {
     state = state.copyWith(wifiOnInterval: value);
     final activeProfile = state.profiles.firstWhere(
       (p) => p.id == state.activeProfileId,
-      orElse: () => const FlashingProfile(id: 'default', name: 'Default Profile'),
+      orElse: () =>
+          const FlashingProfile(id: 'default', name: 'Default Profile'),
     );
     final updatedProfile = activeProfile.copyWith(wifiOnInterval: value);
     await updateActiveProfile(updatedProfile);
