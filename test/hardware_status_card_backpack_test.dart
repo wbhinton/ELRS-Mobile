@@ -102,6 +102,7 @@ void main() {
       WidgetTester tester, {
       required ConfigViewModel Function() config,
       BackpackIdentity? backpack,
+      Locale? locale,
     }) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -111,7 +112,8 @@ void main() {
               () => _FakeBackpack(backpack),
             ),
           ],
-          child: const MaterialApp(
+          child: MaterialApp(
+            locale: locale,
             localizationsDelegates: appLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: HardwareStatusCard()),
@@ -159,5 +161,26 @@ void main() {
 
       expect(find.text(l10n.noDeviceFoundLabel), findsOneWidget);
     });
+
+    // Regression: the manual IP dialog's keypad used the SDK TextField, whose
+    // MaterialLocalizations lookup is null under the material_ui MaterialApp.
+    for (final locale in const [Locale('en'), Locale('de')]) {
+      testWidgets('opens the manual IP dialog (${locale.languageCode})', (
+        tester,
+      ) async {
+        await pump(tester, config: _NoRxTx.new, locale: locale);
+
+        await tester.tap(find.byIcon(Icons.settings));
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(find.byType(TextFormField), findsOneWidget);
+
+        await tester.tap(find.text('1'));
+        await tester.pump();
+        expect(find.widgetWithText(TextFormField, '1'), findsOneWidget);
+      });
+    }
   });
 }
