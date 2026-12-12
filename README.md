@@ -63,14 +63,14 @@ ELRS Mobile supports dynamic locale switching and manual language overrides in s
 **Screenshots**
 
 <p align="center">
-  <img src="store_front/android/en-US/phone_169/01.png" alt="Dashboard - Device Connected" width="32%"/>
-  <img src="store_front/android/en-US/phone_169/02.png" alt="Offline Firmware Manager" width="32%"/>
-  <img src="store_front/android/en-US/phone_169/03.png" alt="Target Selection" width="32%"/>
+  <img src="store_front/google_play/phone/gplay_phone_01_dashboard.png" alt="Automatic discovery" width="32%"/>
+  <img src="store_front/google_play/phone/gplay_phone_02_flash.png" alt="Offline flashing" width="32%"/>
+  <img src="store_front/google_play/phone/gplay_phone_03_firmware.png" alt="Firmware manager" width="32%"/>
 </p>
 <p align="center">
-  <img src="store_front/android/en-US/phone_169/04.png" alt="Flashing Progress" width="32%"/>
-  <img src="store_front/android/en-US/phone_169/05.png" alt="PWM Configuration" width="32%"/>
-  <img src="store_front/android/en-US/phone_169/06.png" alt="App Settings" width="32%"/>
+  <img src="store_front/google_play/phone/gplay_phone_04_profiles.png" alt="Flashing profiles" width="32%"/>
+  <img src="store_front/google_play/phone/gplay_phone_05_backpack.png" alt="Backpack flashing" width="32%"/>
+  <img src="store_front/google_play/phone/gplay_phone_06_device_config.png" alt="Device configuration" width="32%"/>
 </p>
 
 --------------------------------------------------------------------------------

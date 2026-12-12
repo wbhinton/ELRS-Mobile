@@ -10,11 +10,16 @@ phone frame on a dark background with a teal glow.
     python3 store_front/compose_store_images.py
 
 Writes:
-    store_front/android/en-US/phone_169/NN.png          2160x3840
-    store_front/apple/English (en-US)/iPhones  6.9/NN.png 1260x2736
-    store_front/android/en-US/tablet_169/NN.png         2160x3840
-    store_front/apple/English (en-US)/iPad  13/NN.png    2064x2752
-    store_front/android/Google Play Feature Graphic (1024x500px)/01.png
+    store_front/google_play/phone/gplay_phone_NN_<screen>.png       2160x3840
+    store_front/google_play/tablet/gplay_tablet_NN_<screen>.png     2160x3840
+    store_front/google_play/gplay_feature_graphic_1024x500.png
+    store_front/app_store/iphone_6.3/appstore_iphone63_NN_<screen>.png 1206x2622 (required slot)
+    store_front/app_store/iphone_6.9/appstore_iphone69_NN_<screen>.png 1260x2736
+    store_front/app_store/ipad_13/appstore_ipad13_NN_<screen>.png    2064x2752
+
+<screen> is the raw capture's name without its NN_ prefix (dashboard, flash,
+...). Every file name says which store and device it is for, so uploads to
+Play Console and App Store Connect can't be mixed up.
 
     store_front/ax12/ax12_*.png                         AX12 mockups
     website/src/assets/screens/*.png                    landing page images
@@ -27,11 +32,13 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "screenshots/v1.0.47/android"
 RAW_TABLET = ROOT / "screenshots/v1.0.47/tablet"
-OUT_PLAY = ROOT / "store_front/android/en-US/phone_169"
-OUT_IPHONE = ROOT / "store_front/apple/English (en-US)/iPhones  6.9"
-OUT_PLAY_TABLET = ROOT / "store_front/android/en-US/tablet_169"
-OUT_IPAD = ROOT / "store_front/apple/English (en-US)/iPad  13"
-OUT_FEATURE = ROOT / "store_front/android/Google Play Feature Graphic (1024x500px)"
+OUT_PLAY = ROOT / "store_front/google_play/phone"
+OUT_IPHONE = ROOT / "store_front/app_store/iphone_6.9"
+# App Store Connect requires the 6.3" (Dynamic Island, medium) set; 6.9" is optional.
+OUT_IPHONE_63 = ROOT / "store_front/app_store/iphone_6.3"
+OUT_PLAY_TABLET = ROOT / "store_front/google_play/tablet"
+OUT_IPAD = ROOT / "store_front/app_store/ipad_13"
+OUT_FEATURE = ROOT / "store_front/google_play"
 ICON = ROOT / "icons/elrs_mobile_playstore.png"
 # RadioMaster's product photo (front view, white background) and the app
 # screenshot taken on a real AX12 (1280x720, demo status bar).
@@ -315,24 +322,26 @@ def website_images():
 
 
 def main():
-    for directory in (OUT_PLAY, OUT_IPHONE, OUT_PLAY_TABLET, OUT_IPAD, OUT_FEATURE):
+    for directory in (OUT_PLAY, OUT_IPHONE, OUT_IPHONE_63, OUT_PLAY_TABLET, OUT_IPAD, OUT_FEATURE):
         directory.mkdir(parents=True, exist_ok=True)
     for i, (name, teal, white, subtitle) in enumerate(SCREENS, start=1):
         raw = RAW / f"{name}.png"
-        compose(raw, teal, white, subtitle, 2160, 3840, "android").save(OUT_PLAY / f"{i:02}.png", optimize=True)
-        compose(raw, teal, white, subtitle, 1260, 2736, "ios").save(OUT_IPHONE / f"{i:02}.png", optimize=True)
+        slug = f"{i:02}_{name.split('_', 1)[1]}"
+        compose(raw, teal, white, subtitle, 2160, 3840, "android").save(OUT_PLAY / f"gplay_phone_{slug}.png", optimize=True)
+        compose(raw, teal, white, subtitle, 1260, 2736, "ios").save(OUT_IPHONE / f"appstore_iphone69_{slug}.png", optimize=True)
+        compose(raw, teal, white, subtitle, 1206, 2622, "ios").save(OUT_IPHONE_63 / f"appstore_iphone63_{slug}.png", optimize=True)
         tab = RAW_TABLET / f"{name}.png"
         if i != PLAY_TABLET_AX12_SLOT:
-            compose(tab, teal, white, subtitle, 2160, 3840, "tablet").save(OUT_PLAY_TABLET / f"{i:02}.png", optimize=True)
-        compose(tab, teal, white, subtitle, 2064, 2752, "tablet").save(OUT_IPAD / f"{i:02}.png", optimize=True)
+            compose(tab, teal, white, subtitle, 2160, 3840, "tablet").save(OUT_PLAY_TABLET / f"gplay_tablet_{slug}.png", optimize=True)
+        compose(tab, teal, white, subtitle, 2064, 2752, "tablet").save(OUT_IPAD / f"appstore_ipad13_{slug}.png", optimize=True)
         print(f"{i:02} {teal} {white}")
-    feature_graphic().save(OUT_FEATURE / "01.png", optimize=True)
+    feature_graphic().save(OUT_FEATURE / "gplay_feature_graphic_1024x500.png", optimize=True)
     print("feature graphic")
     if AX12_PHOTO.exists():
         OUT_AX12.mkdir(parents=True, exist_ok=True)
         ax12 = ax12_store_image(2160, 3840, "Flash From", "Your Radio", "ELRS Mobile on the\nRadioMaster AX12")
         ax12.save(OUT_AX12 / "ax12_2160x3840.png", optimize=True)
-        ax12.save(OUT_PLAY_TABLET / f"{PLAY_TABLET_AX12_SLOT:02}.png", optimize=True)
+        ax12.save(OUT_PLAY_TABLET / f"gplay_tablet_{PLAY_TABLET_AX12_SLOT:02}_ax12.png", optimize=True)
         ax12_banner(1920, 1080).save(OUT_AX12 / "ax12_1920x1080.png", optimize=True)
         print("AX12 mockups")
     website_images()
