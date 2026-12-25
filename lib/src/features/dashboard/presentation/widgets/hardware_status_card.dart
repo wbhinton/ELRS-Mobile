@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ip_address_keypad/ip_address_keypad.dart';
 import 'package:elrs_mobile/src/localization/app_localizations.dart';
 
+import '../../../../core/utils/ipv4.dart';
 import '../../../config/domain/runtime_config_model.dart';
 import '../../../config/domain/device_identity.dart';
 import '../../../config/presentation/config_view_model.dart';
@@ -400,9 +401,8 @@ class _ManualIpDialogState extends ConsumerState<_ManualIpDialog> {
   }
 
   void _validate(String value) {
-    final regex = RegExp(r'^((25[1-5]|(2[1-4]|1\d|[1-9]|)\d)\.?\b){4}$');
     setState(() {
-      _isValid = regex.hasMatch(value);
+      _isValid = isValidIpv4(value);
     });
   }
 
