@@ -82,5 +82,13 @@ upload-keystore.jks
 .rp1/settings.toml
 # rp1:end:v0.7.1
 
+# AI-assistant and agent tool settings: keep local, never publish.
+# (Placed after the rp1-managed block so these rules win; the last match applies.)
+.rp1/
+.claude/
+.gemini/
+opencode.json
+AGENTS.md
+
 # Analytics export used to build website/src/data/verified.json; keep it local.
 verified_hardware.csv
