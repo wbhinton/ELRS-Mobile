@@ -727,7 +727,7 @@ class FlashingController extends _$FlashingController {
         final archive = ZipDecoder().decodeBytes(zipBytes);
 
         mergedHardwareLayout = TargetResolver.resolveLayout(
-          targetConfig,
+          state.selectedTarget!,
           archive,
         );
 
