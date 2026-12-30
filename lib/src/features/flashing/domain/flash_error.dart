@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import '../../config/domain/device_identity.dart';
+import '../utils/regulatory_domain.dart';
 
 /// What went wrong during a flash or firmware download.
 ///
@@ -64,6 +65,14 @@ final class ChipMismatch extends FlashError {
 
 /// Firmware files are missing from the cache and couldn't be fetched,
 /// usually because the phone is on the device's hotspot.
+/// The selected firmware version is too old to have the selected domain.
+final class DomainNotInVersion extends FlashError {
+  const DomainNotInVersion(this.domain);
+  final SubGhzDomain domain;
+  @override
+  String get code => 'domain_not_in_version';
+}
+
 final class OfflineMissingFiles extends FlashError {
   const OfflineMissingFiles({required this.duringFlash});
 

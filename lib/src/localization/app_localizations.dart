@@ -845,6 +845,24 @@ abstract class AppLocalizations {
   /// **'US (433MHz)'**
   String get regDomainUs433;
 
+  /// Regulatory domain option: the wider US 433MHz band, separate from 'US (433MHz)'.
+  ///
+  /// In en, this message translates to:
+  /// **'US Wide (433MHz)'**
+  String get regDomainUs433Wide;
+
+  /// Regulatory domain option for Thailand. Keep the region code and frequency as-is.
+  ///
+  /// In en, this message translates to:
+  /// **'TH (920MHz)'**
+  String get regDomainTh920;
+
+  /// Regulatory domain option for Brazil. Keep the region code and frequency as-is.
+  ///
+  /// In en, this message translates to:
+  /// **'BR (915MHz)'**
+  String get regDomainBr915;
+
   /// Progress label shown after a firmware binary was saved to the phone instead of flashed.
   ///
   /// In en, this message translates to:
@@ -868,6 +886,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cannot flash: no ELRS device connected.'**
   String get flashErrorNoDevice;
+
+  /// Shown when the selected firmware version is too old to have the selected regulatory domain, so it can't be flashed.
+  ///
+  /// In en, this message translates to:
+  /// **'{domain} needs ExpressLRS {version} or newer. Choose a newer firmware version or another regulatory domain.'**
+  String flashErrorDomainNeedsVersion(String domain, String version);
 
   /// Error shown when the selected firmware target uses a different microcontroller chip than the connected device, so it can never work. The placeholders are chip names such as ESP32 or ESP8285 and must not be translated.
   ///

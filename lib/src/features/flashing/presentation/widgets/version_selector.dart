@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../data/releases_repository.dart';
 import '../../../../core/storage/firmware_cache_service.dart';
 import '../flashing_controller.dart';
+import '../../utils/version_selection.dart';
 
 class VersionSelector extends HookConsumerWidget {
   const VersionSelector({super.key});
@@ -23,7 +24,6 @@ class VersionSelector extends HookConsumerWidget {
     );
     final controller = ref.read(flashingControllerProvider.notifier);
 
-    // Auto-select latest on data load if nothing selected
     final cachedVersions = useState<List<String>>([]);
 
     Future<void> refreshCache() async {
@@ -37,17 +37,32 @@ class VersionSelector extends HookConsumerWidget {
 
     useEffect(() {
       refreshCache();
-
-      if (releasesAsync.hasValue &&
-          selectedVersion == null &&
-          releasesAsync.value!.isNotEmpty) {
-        // Defer update to avoid build cycle
-        Future.microtask(
-          () => controller.selectVersion(releasesAsync.value!.first),
-        );
-      }
       return null;
     }, [releasesAsync.hasValue]);
+
+    final supportedVersions = supportedVersionsFor(
+      cachedVersions.value,
+      selectedTarget,
+    );
+
+    // The version last preselected here, as opposed to picked by the pilot.
+    final preselected = useRef<String?>(null);
+    useEffect(() {
+      final version = preselectVersion(
+        // With nothing downloaded yet, flashing fetches the version itself.
+        cachedVersions.value.isEmpty
+            ? supportedVersionsFor(releasesAsync.value ?? [], selectedTarget)
+            : supportedVersions,
+        selected: selectedVersion,
+        preselected: preselected.value,
+      );
+      if (version != selectedVersion) {
+        preselected.value = version;
+        // Defer update to avoid build cycle
+        Future.microtask(() => controller.selectVersion(version));
+      }
+      return null;
+    }, [releasesAsync.value, cachedVersions.value, selectedTarget]);
 
     if (cachedVersions.value.isEmpty && !releasesAsync.isLoading) {
       return OutlinedButton.icon(
@@ -66,22 +81,7 @@ class VersionSelector extends HookConsumerWidget {
     }
 
     return releasesAsync.when(
-      data: (allVersions) {
-        // Filter out versions that don't meet the target's min requirement
-        // AND handle STM32 specific version caps (no v4+)
-        final supportedVersions = cachedVersions.value.where((version) {
-          final isStm32 = selectedTarget?.platform == 'stm32';
-          if (isStm32 &&
-              (version.startsWith('4.') || version.startsWith('v4.'))) {
-            return false;
-          }
-          return _isVersionSupported(version, selectedTarget?.minVersion);
-        }).toList();
-
-        // Sort versions (usually alphabetical/lexicographical works for SemVer if they have same length components)
-        // ELRS versions are typically X.Y.Z
-        supportedVersions.sort((a, b) => b.compareTo(a));
-
+      data: (_) {
         if (supportedVersions.isEmpty) {
           return Container(
             padding: const EdgeInsets.all(16),
@@ -164,14 +164,4 @@ class VersionSelector extends HookConsumerWidget {
       ),
     );
   }
-}
-
-bool _isVersionSupported(String version, String? minVersion) {
-  if (minVersion == null || minVersion.isEmpty) return true;
-  // Strip 'v' prefixes if present
-  final v1 = version.startsWith('v') ? version.substring(1) : version;
-  final v2 = minVersion.startsWith('v') ? minVersion.substring(1) : minVersion;
-
-  // Simple lexicographical compare works for ELRS standard versioning (e.g. 3.4.0 >= 3.3.0)
-  return v1.compareTo(v2) >= 0;
 }

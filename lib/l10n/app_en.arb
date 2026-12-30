@@ -264,6 +264,18 @@
   "regDomainAu433": "AU (433MHz)",
   "regDomainEu433": "EU (433MHz)",
   "regDomainUs433": "US (433MHz)",
+  "regDomainUs433Wide": "US Wide (433MHz)",
+  "@regDomainUs433Wide": {
+    "description": "Regulatory domain option: the wider US 433MHz band, separate from 'US (433MHz)'."
+  },
+  "regDomainTh920": "TH (920MHz)",
+  "@regDomainTh920": {
+    "description": "Regulatory domain option for Thailand. Keep the region code and frequency as-is."
+  },
+  "regDomainBr915": "BR (915MHz)",
+  "@regDomainBr915": {
+    "description": "Regulatory domain option for Brazil. Keep the region code and frequency as-is."
+  },
   "flashingStatusSaved": "Firmware Saved",
   "@flashingStatusSaved": {
     "description": "Progress label shown after a firmware binary was saved to the phone instead of flashed."
@@ -279,6 +291,20 @@
   "flashErrorNoDevice": "Cannot flash: no ELRS device connected.",
   "@flashErrorNoDevice": {
     "description": "Error shown when the user taps Flash but the phone is not connected to an ExpressLRS receiver or transmitter over WiFi."
+  },
+  "flashErrorDomainNeedsVersion": "{domain} needs ExpressLRS {version} or newer. Choose a newer firmware version or another regulatory domain.",
+  "@flashErrorDomainNeedsVersion": {
+    "description": "Shown when the selected firmware version is too old to have the selected regulatory domain, so it can't be flashed.",
+    "placeholders": {
+      "domain": {
+        "type": "String",
+        "example": "BR (915MHz)"
+      },
+      "version": {
+        "type": "String",
+        "example": "4.2.0"
+      }
+    }
   },
   "flashErrorChipMismatch": "Incompatible chip: this firmware is built for {targetChip}, but the connected device is {deviceChip}. Select a target for the same chip.",
   "@flashErrorChipMismatch": {

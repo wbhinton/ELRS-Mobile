@@ -10,6 +10,7 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
+import '../../../core/utils/version_utils.dart';
 import '../../config/domain/runtime_config_model.dart';
 import '../domain/flashing_profile.dart';
 import '../domain/target_definition.dart';
@@ -29,21 +30,59 @@ import '../domain/target_definition.dart';
 const region2400Ism = 0;
 const region2400Lbt = 1;
 
-/// Sub-GHz domains in the firmware's table order; a domain's index is what
-/// the image stores. Later firmware adds more (US433W from 3.4.0), which the
-/// app doesn't offer yet.
-const subGhzDomainCodes = [
-  'AU915',
-  'FCC915',
-  'EU868',
-  'IN866',
-  'AU433',
-  'EU433',
-  'US433',
-];
+/// Sub-GHz domains in the firmware's table order (`domains[]` in `FHSS.cpp`):
+/// a domain's [index] is what the image stores. Append only.
+///
+/// Firmware before 4.2 doesn't check the index, so a domain it doesn't have
+/// reads past the end of its table: never flash one older than [minVersion].
+enum SubGhzDomain {
+  au915('AU915'),
+  fcc915('FCC915'),
+  eu868('EU868'),
+  in866('IN866'),
+  au433('AU433'),
+  eu433('EU433'),
+  us433('US433', minVersion: '3.4.0'),
+  us433w('US433W', minVersion: '3.4.0'),
+  th920('TH920', minVersion: '4.2.0'),
+  br915('BR915', minVersion: '4.2.0');
 
-const _eu868 = 2;
-const _eu433 = 5;
+  const SubGhzDomain(this.code, {this.minVersion});
+
+  /// The name the firmware reports.
+  final String code;
+
+  /// First firmware version with this domain, when later than the oldest
+  /// version the app flashes.
+  final String? minVersion;
+
+  /// Whether firmware [version] has this domain; true when none is chosen.
+  bool isInVersion(String? version) =>
+      minVersion == null ||
+      version == null ||
+      isVersionAtLeast(version, minVersion!);
+
+  /// The domain stored as [index], or null when there is none.
+  static SubGhzDomain? at(int index) =>
+      index >= 0 && index < values.length ? values[index] : null;
+
+  static SubGhzDomain? fromCode(String? code) {
+    final wanted = code?.trim().toUpperCase();
+    return values.where((d) => d.code == wanted).firstOrNull;
+  }
+}
+
+/// The sub-GHz domain that keeps [target] from being flashed with firmware
+/// [version] because that version doesn't have it, or null when it is fine.
+SubGhzDomain? domainMissingFrom(
+  String? version,
+  TargetDefinition target,
+  int regulatoryDomain,
+) {
+  if (target.is2400Mhz) return null;
+  final domain = SubGhzDomain.at(regulatoryDomain);
+  return domain == null || domain.isInVersion(version) ? null : domain;
+}
 
 /// Whether to flash the `LBT/` build of [target] rather than the `FCC/` one.
 ///
@@ -67,9 +106,10 @@ bool usesLbtBuild(
 /// otherwise. So a pilot's next dual-band flash builds what the last one did.
 int dualBandRegion2400For(FlashingProfile profile) =>
     profile.dualBandRegion2400 ??
-    (profile.defaultDomain900 == _eu868 || profile.defaultDomain900 == _eu433
-        ? region2400Lbt
-        : region2400Ism);
+    switch (SubGhzDomain.at(profile.defaultDomain900)) {
+      SubGhzDomain.eu868 || SubGhzDomain.eu433 => region2400Lbt,
+      _ => region2400Ism,
+    };
 
 /// The domains [device] reports, as dropdown values for [target]. Each is
 /// null when the device doesn't report it or reports one the app doesn't
@@ -84,7 +124,7 @@ int dualBandRegion2400For(FlashingProfile profile) =>
 ) {
   if (target.isDualBand) {
     return (
-      domain: _subGhzIndex(device.regDomainLow),
+      domain: SubGhzDomain.fromCode(device.regDomainLow)?.index,
       region2400: _region2400(device.regDomainHigh),
     );
   }
@@ -96,7 +136,8 @@ int dualBandRegion2400For(FlashingProfile profile) =>
   }
   if (target.is900Mhz) {
     return (
-      domain: _subGhzIndex(device.regDomainLow ?? device.regDomain),
+      domain: SubGhzDomain.fromCode(device.regDomainLow ?? device.regDomain)
+          ?.index,
       region2400: null,
     );
   }
@@ -108,9 +149,3 @@ int? _region2400(String? reported) => switch (reported?.trim().toUpperCase()) {
   'ISM2G4' => region2400Ism,
   _ => null,
 };
-
-int? _subGhzIndex(String? reported) {
-  if (reported == null) return null;
-  final index = subGhzDomainCodes.indexOf(reported.trim().toUpperCase());
-  return index < 0 ? null : index;
-}

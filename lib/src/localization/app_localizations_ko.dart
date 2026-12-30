@@ -390,6 +390,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get regDomainUs433 => 'US (433MHz)';
 
   @override
+  String get regDomainUs433Wide => 'US Wide (433MHz)';
+
+  @override
+  String get regDomainTh920 => 'TH (920MHz)';
+
+  @override
+  String get regDomainBr915 => 'BR (915MHz)';
+
+  @override
   String get flashingStatusSaved => '펌웨어 저장됨';
 
   @override
@@ -400,6 +409,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get flashErrorNoDevice => '플래시할 수 없음: ELRS 장치가 연결되지 않았습니다.';
+
+  @override
+  String flashErrorDomainNeedsVersion(String domain, String version) {
+    return '$domain needs ExpressLRS $version or newer. Choose a newer firmware version or another regulatory domain.';
+  }
 
   @override
   String flashErrorChipMismatch(String targetChip, String deviceChip) {

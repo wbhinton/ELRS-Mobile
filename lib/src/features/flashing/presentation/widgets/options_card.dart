@@ -10,6 +10,8 @@ import 'package:elrs_mobile/src/features/settings/presentation/settings_controll
 import 'package:elrs_mobile/src/features/flashing/domain/flashing_profile.dart';
 
 import '../../utils/regulatory_domain.dart';
+import '../flash_error_text.dart';
+import '../regulatory_domain_text.dart';
 
 class OptionsCard extends ConsumerStatefulWidget {
   const OptionsCard({super.key});
@@ -85,6 +87,9 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
     );
     final target = ref.watch(
       flashingControllerProvider.select((s) => s.selectedTarget),
+    );
+    final selectedVersion = ref.watch(
+      flashingControllerProvider.select((s) => s.selectedVersion),
     );
     final bindPhraseError = ref.watch(
       flashingControllerProvider.select((s) => s.bindPhraseError),
@@ -338,37 +343,25 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                             ),
                           ]
                         : [
-                            DropdownMenuItem(
-                              value: 0,
-                              child: Text(l10n.regDomainAu915),
-                            ),
-                            DropdownMenuItem(
-                              value: 1,
-                              child: Text(l10n.regDomainFcc915),
-                            ),
-                            DropdownMenuItem(
-                              value: 2,
-                              child: Text(l10n.regDomainEu868),
-                            ),
-                            DropdownMenuItem(
-                              value: 3,
-                              child: Text(l10n.regDomainIn866),
-                            ),
-                            DropdownMenuItem(
-                              value: 4,
-                              child: Text(l10n.regDomainAu433),
-                            ),
-                            DropdownMenuItem(
-                              value: 5,
-                              child: Text(l10n.regDomainEu433),
-                            ),
-                            DropdownMenuItem(
-                              value: 6,
-                              child: Text(l10n.regDomainUs433),
-                            ),
+                            // The current domain stays listed when the
+                            // version lacks it, with the reason below.
+                            for (final d in SubGhzDomain.values)
+                              if (d.isInVersion(selectedVersion) ||
+                                  d.index == currentDomainId)
+                                DropdownMenuItem(
+                                  value: d.index,
+                                  child: Text(d.label(l10n)),
+                                ),
                           ];
 
                     final isDualBand = target?.isDualBand ?? false;
+                    final missingDomain = target == null
+                        ? null
+                        : domainMissingFrom(
+                            selectedVersion,
+                            target,
+                            currentDomainId,
+                          );
                     final domainDropdown = DropdownButtonFormField<int>(
                       key: ValueKey('${target?.name}_$currentDomainId'),
                       isExpanded: true,
@@ -376,6 +369,10 @@ class _OptionsCardState extends ConsumerState<OptionsCard> {
                         labelText: isDualBand
                             ? l10n.regulatoryDomainSubGhzLabel
                             : l10n.regulatoryDomainLabel,
+                        errorText: missingDomain == null
+                            ? null
+                            : DomainNotInVersion(missingDomain).message(l10n),
+                        errorMaxLines: 4,
                       ),
                       initialValue: currentDomainId,
                       items: domainItems,

@@ -4,6 +4,7 @@ import '../../config/domain/device_identity.dart';
 import '../../config/presentation/device_kind_text.dart';
 import '../domain/flash_error.dart';
 import '../utils/device_target_match.dart';
+import 'regulatory_domain_text.dart';
 
 export '../domain/flash_error.dart';
 
@@ -20,6 +21,10 @@ extension FlashErrorText on FlashError {
         targetChip.toUpperCase(),
         deviceChip.toUpperCase(),
       ),
+    DomainNotInVersion(:final domain) => l10n.flashErrorDomainNeedsVersion(
+      domain.label(l10n),
+      domain.minVersion ?? '',
+    ),
     OfflineMissingFiles(duringFlash: true) => l10n.flashErrorOfflineFlash,
     OfflineMissingFiles(duringFlash: false) => l10n.flashErrorOfflineDownload,
     FlashFailed() => l10n.flashErrorFlashFailed,

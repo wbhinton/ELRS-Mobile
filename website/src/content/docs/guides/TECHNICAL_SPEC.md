@@ -65,6 +65,10 @@ Sub-GHz domains use these indices (`ElrsMappings.domains900`):
 | 5 | EU433 | Europe, 433 MHz |
 | 6 | US433 | North America, 433 MHz |
 | 7 | US433-Wide | North America, wide 433 MHz |
+| 8 | TH920 | Thailand, 920 MHz |
+| 9 | BR915 | Brazil, 915 MHz |
+
+US433 and US433-Wide need firmware 3.4.0 or newer, and TH920 and BR915 need 4.2.0 or newer. The app won't build an image whose firmware version doesn't have the selected domain.
 
 2.4 GHz targets have two options, ISM (2.4 GHz) and EU CE (2.4 GHz LBT). The choice selects the FCC or LBT build of the firmware rather than writing a field.
 

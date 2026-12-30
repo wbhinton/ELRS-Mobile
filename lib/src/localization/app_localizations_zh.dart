@@ -384,6 +384,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get regDomainUs433 => '美国 (433MHz)';
 
   @override
+  String get regDomainUs433Wide => 'US Wide (433MHz)';
+
+  @override
+  String get regDomainTh920 => 'TH (920MHz)';
+
+  @override
+  String get regDomainBr915 => 'BR (915MHz)';
+
+  @override
   String get flashingStatusSaved => '固件已保存';
 
   @override
@@ -394,6 +403,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get flashErrorNoDevice => '无法刷写：未连接ELRS设备。';
+
+  @override
+  String flashErrorDomainNeedsVersion(String domain, String version) {
+    return '$domain needs ExpressLRS $version or newer. Choose a newer firmware version or another regulatory domain.';
+  }
 
   @override
   String flashErrorChipMismatch(String targetChip, String deviceChip) {
