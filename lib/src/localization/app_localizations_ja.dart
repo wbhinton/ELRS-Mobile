@@ -938,4 +938,54 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get secureDataLostMessage =>
       '以前のバージョンからアップデートしたため、保存されていたフラッシングプロファイル、バインディングフレーズ、Wi-Fi設定が引き継がれませんでした。「設定」で再度入力してください。';
+
+  @override
+  String get flashLocalFileLabel => 'Flash Local File';
+
+  @override
+  String get localFlashConfirmTitle => 'Flash This File?';
+
+  @override
+  String localFlashFileSummary(String fileName, int sizeKb, String chip) {
+    return '$fileName\n$sizeKb KB · $chip';
+  }
+
+  @override
+  String get localFlashChipUnknown => 'Chip not detected';
+
+  @override
+  String get localFlashConfirmMessage =>
+      'The file is sent to the device exactly as it is. The app adds nothing to it: no binding phrase, Wi-Fi settings, regulatory domain or hardware layout, so anything the device needs must already be built into the file.\n\nOnly flash firmware you built or trust for this exact device. The wrong file can leave the device unusable until it is flashed again over USB or passthrough.';
+
+  @override
+  String get localFlashMismatchMessage =>
+      'The device reports that this file is built for a different target.\n\nIf you\'re sure the file is right for this hardware, Force Flash installs it anyway. If it\'s the wrong file, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.';
+
+  @override
+  String get localFirmwareUnreadable => 'Couldn\'t read the selected file.';
+
+  @override
+  String get localFirmwareEmpty => 'The selected file is empty.';
+
+  @override
+  String localFirmwareTooLarge(int maxMb) {
+    return 'The selected file is too large to be a firmware image (over $maxMb MB).';
+  }
+
+  @override
+  String get localFirmwareNotEspImage =>
+      'The selected file isn\'t an ESP firmware image (.bin or .bin.gz). STM32 devices can\'t be updated over Wi-Fi.';
+
+  @override
+  String get localFirmwareMergedImage =>
+      'This is a full flash image that includes the bootloader. Wi-Fi updates need just the firmware image: use the firmware.bin from your build.';
+
+  @override
+  String get localFirmwareGzipNotSupported =>
+      'This device only accepts uncompressed firmware. Select the .bin file instead of the .gz file.';
+
+  @override
+  String localFirmwareChipMismatch(String imageChip, String deviceChip) {
+    return 'Incompatible chip: this file is built for $imageChip, but the connected device is $deviceChip.';
+  }
 }

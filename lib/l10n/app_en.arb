@@ -1049,5 +1049,87 @@
   "secureDataLostMessage": "Your saved flashing profiles, binding phrase and Wi-Fi settings couldn't be carried over from the older version of the app you updated from. Please enter them again in Settings.",
   "@secureDataLostMessage": {
     "description": "Body of the notice shown once when an update from a much older app version could not keep the user's saved flashing profiles, binding phrase and Wi-Fi credentials."
+  },
+  "flashLocalFileLabel": "Flash Local File",
+  "@flashLocalFileLabel": {
+    "description": "Expert Mode button that picks a firmware file the user built themselves from the phone's storage and flashes it to the connected device without changes. Displayed in uppercase."
+  },
+  "localFlashConfirmTitle": "Flash This File?",
+  "@localFlashConfirmTitle": {
+    "description": "Title of the confirmation shown after the user picks a firmware file from the phone to flash as it is."
+  },
+  "localFlashFileSummary": "{fileName}\n{sizeKb} KB · {chip}",
+  "@localFlashFileSummary": {
+    "description": "First lines of the local file confirmation: the picked file's name, its size and the chip it is built for.",
+    "placeholders": {
+      "fileName": {
+        "type": "String",
+        "example": "firmware.bin"
+      },
+      "sizeKb": {
+        "type": "int",
+        "example": "1157"
+      },
+      "chip": {
+        "type": "String",
+        "example": "ESP32-C3"
+      }
+    }
+  },
+  "localFlashChipUnknown": "Chip not detected",
+  "@localFlashChipUnknown": {
+    "description": "Shown instead of a chip name in the local file confirmation when the file's header does not say which chip it is built for."
+  },
+  "localFlashConfirmMessage": "The file is sent to the device exactly as it is. The app adds nothing to it: no binding phrase, Wi-Fi settings, regulatory domain or hardware layout, so anything the device needs must already be built into the file.\n\nOnly flash firmware you built or trust for this exact device. The wrong file can leave the device unusable until it is flashed again over USB or passthrough.",
+  "@localFlashConfirmMessage": {
+    "description": "Body of the local file confirmation: explains that a self-built firmware file is uploaded without the app writing any settings into it, and warns about the risk."
+  },
+  "localFlashMismatchMessage": "The device reports that this file is built for a different target.\n\nIf you're sure the file is right for this hardware, Force Flash installs it anyway. If it's the wrong file, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.",
+  "@localFlashMismatchMessage": {
+    "description": "Body of the target mismatch dialog when the device rejected a firmware file the user picked from the phone, because the file names a different target."
+  },
+  "localFirmwareUnreadable": "Couldn't read the selected file.",
+  "@localFirmwareUnreadable": {
+    "description": "Error shown when a firmware file picked from the phone could not be read. The system's message is shown untranslated underneath."
+  },
+  "localFirmwareEmpty": "The selected file is empty.",
+  "@localFirmwareEmpty": {
+    "description": "Error shown when the firmware file picked from the phone has no content."
+  },
+  "localFirmwareTooLarge": "The selected file is too large to be a firmware image (over {maxMb} MB).",
+  "@localFirmwareTooLarge": {
+    "description": "Error shown when the file picked from the phone is far larger than any firmware image.",
+    "placeholders": {
+      "maxMb": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "localFirmwareNotEspImage": "The selected file isn't an ESP firmware image (.bin or .bin.gz). STM32 devices can't be updated over Wi-Fi.",
+  "@localFirmwareNotEspImage": {
+    "description": "Error shown when the file picked from the phone is not firmware for an ESP chip."
+  },
+  "localFirmwareMergedImage": "This is a full flash image that includes the bootloader. Wi-Fi updates need just the firmware image: use the firmware.bin from your build.",
+  "@localFirmwareMergedImage": {
+    "description": "Error shown when the picked file is a complete flash image for USB flashing rather than the firmware image a Wi-Fi update takes. 'firmware.bin' is a file name and stays untranslated."
+  },
+  "localFirmwareGzipNotSupported": "This device only accepts uncompressed firmware. Select the .bin file instead of the .gz file.",
+  "@localFirmwareGzipNotSupported": {
+    "description": "Error shown when the picked file is compressed (.gz) but the device's chip only accepts uncompressed firmware."
+  },
+  "localFirmwareChipMismatch": "Incompatible chip: this file is built for {imageChip}, but the connected device is {deviceChip}.",
+  "@localFirmwareChipMismatch": {
+    "description": "Error shown when the picked firmware file is for a different chip than the connected device's, e.g. ESP32 and ESP32-C3.",
+    "placeholders": {
+      "imageChip": {
+        "type": "String",
+        "example": "ESP32"
+      },
+      "deviceChip": {
+        "type": "String",
+        "example": "ESP32-C3"
+      }
+    }
   }
 }

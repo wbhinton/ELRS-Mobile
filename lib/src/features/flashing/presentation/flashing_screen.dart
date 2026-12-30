@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import 'flashing_controller.dart';
 import 'flash_error_text.dart';
+import 'widgets/local_firmware_confirm_dialog.dart';
 import '../utils/device_target_match.dart';
 import 'widgets/flash_mode_selector.dart';
 import '../domain/device_kind_guard.dart';
@@ -103,20 +104,23 @@ class FlashingScreen extends HookConsumerWidget {
             ),
             content: SingleChildScrollView(
               child: Text(
-                targetMismatchText(
-                  l10n,
-                  deviceProduct: ref
-                      .read(configViewModelProvider)
-                      .value
-                      ?.effectiveProductName,
-                  selectedProduct: next.selectedTarget == null
-                      ? null
-                      : targetProductName(next.selectedTarget!),
-                ),
+                next.localFirmwareName != null
+                    ? l10n.localFlashMismatchMessage
+                    : targetMismatchText(
+                        l10n,
+                        deviceProduct: ref
+                            .read(configViewModelProvider)
+                            .value
+                            ?.effectiveProductName,
+                        selectedProduct: next.selectedTarget == null
+                            ? null
+                            : targetProductName(next.selectedTarget!),
+                      ),
               ),
             ),
             actions: [
-              if (ref.read(connectedDeviceTargetProvider) != null)
+              if (next.localFirmwareName == null &&
+                  ref.read(connectedDeviceTargetProvider) != null)
                 TextButton(
                   onPressed: () {
                     Navigator.pop(dialogContext);
@@ -242,6 +246,13 @@ class _RxTxFlashForm extends ConsumerWidget {
 
     final selectedTarget = state.selectedTarget;
     final isStm32 = selectedTarget?.platform == 'stm32';
+    // Whether a flash or download may start: nothing is in progress.
+    final canStart =
+        state.status == FlashingStatus.idle ||
+        state.status == FlashingStatus.error ||
+        state.status == FlashingStatus.success ||
+        state.status == FlashingStatus.downloadSuccess ||
+        state.status == FlashingStatus.mismatch;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -373,6 +384,21 @@ class _RxTxFlashForm extends ConsumerWidget {
             ),
           ),
 
+        if (settings.expertMode)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12.0),
+            child: OutlinedButton.icon(
+              onPressed: isConnected && wrongKind == null && canStart
+                  ? () => _flashLocalFile(context, ref)
+                  : null,
+              icon: const Icon(Icons.file_open_outlined),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+              label: Text(l10n.flashLocalFileLabel.toUpperCase()),
+            ),
+          ),
+
         ElevatedButton(
           onPressed:
               (isConnected &&
@@ -419,6 +445,20 @@ class _RxTxFlashForm extends ConsumerWidget {
         ),
       ],
     );
+  }
+}
+
+/// Picks a firmware file, asks the pilot to confirm, and flashes it as it is.
+Future<void> _flashLocalFile(BuildContext context, WidgetRef ref) async {
+  final controller = ref.read(flashingControllerProvider.notifier);
+  final firmware = await controller.pickLocalFirmware();
+  if (firmware == null || !context.mounted) return;
+
+  final confirmed = await showLocalFirmwareConfirmDialog(context, firmware);
+  if (confirmed == true) {
+    // Clear any earlier outcome, e.g. a previous mismatch.
+    controller.resetStatus();
+    await controller.flashLocalFirmware();
   }
 }
 

@@ -1735,6 +1735,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your saved flashing profiles, binding phrase and Wi-Fi settings couldn\'t be carried over from the older version of the app you updated from. Please enter them again in Settings.'**
   String get secureDataLostMessage;
+
+  /// Expert Mode button that picks a firmware file the user built themselves from the phone's storage and flashes it to the connected device without changes. Displayed in uppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash Local File'**
+  String get flashLocalFileLabel;
+
+  /// Title of the confirmation shown after the user picks a firmware file from the phone to flash as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash This File?'**
+  String get localFlashConfirmTitle;
+
+  /// First lines of the local file confirmation: the picked file's name, its size and the chip it is built for.
+  ///
+  /// In en, this message translates to:
+  /// **'{fileName}\n{sizeKb} KB · {chip}'**
+  String localFlashFileSummary(String fileName, int sizeKb, String chip);
+
+  /// Shown instead of a chip name in the local file confirmation when the file's header does not say which chip it is built for.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip not detected'**
+  String get localFlashChipUnknown;
+
+  /// Body of the local file confirmation: explains that a self-built firmware file is uploaded without the app writing any settings into it, and warns about the risk.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is sent to the device exactly as it is. The app adds nothing to it: no binding phrase, Wi-Fi settings, regulatory domain or hardware layout, so anything the device needs must already be built into the file.\n\nOnly flash firmware you built or trust for this exact device. The wrong file can leave the device unusable until it is flashed again over USB or passthrough.'**
+  String get localFlashConfirmMessage;
+
+  /// Body of the target mismatch dialog when the device rejected a firmware file the user picked from the phone, because the file names a different target.
+  ///
+  /// In en, this message translates to:
+  /// **'The device reports that this file is built for a different target.\n\nIf you\'re sure the file is right for this hardware, Force Flash installs it anyway. If it\'s the wrong file, the device may not work properly until it is flashed again with the right one, which can need a USB or passthrough connection.'**
+  String get localFlashMismatchMessage;
+
+  /// Error shown when a firmware file picked from the phone could not be read. The system's message is shown untranslated underneath.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the selected file.'**
+  String get localFirmwareUnreadable;
+
+  /// Error shown when the firmware file picked from the phone has no content.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is empty.'**
+  String get localFirmwareEmpty;
+
+  /// Error shown when the file picked from the phone is far larger than any firmware image.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is too large to be a firmware image (over {maxMb} MB).'**
+  String localFirmwareTooLarge(int maxMb);
+
+  /// Error shown when the file picked from the phone is not firmware for an ESP chip.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file isn\'t an ESP firmware image (.bin or .bin.gz). STM32 devices can\'t be updated over Wi-Fi.'**
+  String get localFirmwareNotEspImage;
+
+  /// Error shown when the picked file is a complete flash image for USB flashing rather than the firmware image a Wi-Fi update takes. 'firmware.bin' is a file name and stays untranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a full flash image that includes the bootloader. Wi-Fi updates need just the firmware image: use the firmware.bin from your build.'**
+  String get localFirmwareMergedImage;
+
+  /// Error shown when the picked file is compressed (.gz) but the device's chip only accepts uncompressed firmware.
+  ///
+  /// In en, this message translates to:
+  /// **'This device only accepts uncompressed firmware. Select the .bin file instead of the .gz file.'**
+  String get localFirmwareGzipNotSupported;
+
+  /// Error shown when the picked firmware file is for a different chip than the connected device's, e.g. ESP32 and ESP32-C3.
+  ///
+  /// In en, this message translates to:
+  /// **'Incompatible chip: this file is built for {imageChip}, but the connected device is {deviceChip}.'**
+  String localFirmwareChipMismatch(String imageChip, String deviceChip);
 }
 
 class _AppLocalizationsDelegate

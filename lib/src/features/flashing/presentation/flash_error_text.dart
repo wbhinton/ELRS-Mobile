@@ -3,6 +3,7 @@ import 'package:elrs_mobile/src/localization/app_localizations.dart';
 import '../../config/domain/device_identity.dart';
 import '../../config/presentation/device_kind_text.dart';
 import '../domain/flash_error.dart';
+import '../utils/local_firmware.dart';
 import '../utils/device_target_match.dart';
 import 'regulatory_domain_text.dart';
 
@@ -35,6 +36,26 @@ extension FlashErrorText on FlashError {
     ImageRejectedByDevice() => l10n.flashErrorWrongMagicByte,
     ImageTooLargeForDevice() => l10n.flashErrorNotEnoughSpace,
     UploadInterrupted() => l10n.flashErrorUploadInterrupted,
+    LocalFirmwareUnreadable() => l10n.localFirmwareUnreadable,
+    LocalFirmwareRejected(
+      :final problem,
+      :final imageChip,
+      :final deviceChip,
+    ) =>
+      switch (problem) {
+        LocalFirmwareProblem.empty => l10n.localFirmwareEmpty,
+        LocalFirmwareProblem.tooLarge => l10n.localFirmwareTooLarge(
+          maxLocalFirmwareBytes ~/ (1024 * 1024),
+        ),
+        LocalFirmwareProblem.notEspImage => l10n.localFirmwareNotEspImage,
+        LocalFirmwareProblem.mergedImage => l10n.localFirmwareMergedImage,
+        LocalFirmwareProblem.gzipNotSupported =>
+          l10n.localFirmwareGzipNotSupported,
+        LocalFirmwareProblem.chipMismatch => l10n.localFirmwareChipMismatch(
+          (imageChip ?? '?').toUpperCase(),
+          (deviceChip ?? '?').toUpperCase(),
+        ),
+      },
     WrongDeviceKind(:final expected, :final found) => switch ((
       expected,
       found,
