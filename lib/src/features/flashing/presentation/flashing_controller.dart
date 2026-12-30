@@ -7,6 +7,8 @@ import '../application/firmware_patcher.dart';
 import '../domain/patch_configuration.dart';
 import '../data/firmware_repository.dart';
 import '../data/device_repository.dart';
+import '../data/local_firmware_source.dart';
+import '../utils/local_firmware.dart';
 import '../domain/flashing_profile.dart';
 
 import '../../../core/storage/firmware_cache_service.dart';
@@ -23,7 +25,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'dart:io';
 
-import 'package:wakelock_plus/wakelock_plus.dart';
+import '../../../core/utils/screen_wakelock.dart';
 
 import '../../settings/presentation/settings_controller.dart';
 import '../../../core/utils/validation_utils.dart';
@@ -89,6 +91,10 @@ abstract class FlashingState with _$FlashingState {
     FieldValidationError? bindPhraseError,
     FieldValidationError? wifiSsidError,
     FieldValidationError? wifiPasswordError,
+
+    /// Name of the local file being flashed (see
+    /// [FlashingController.flashLocalFirmware]); null for a catalog flash.
+    String? localFirmwareName,
   }) = _FlashingState;
 }
 
@@ -101,6 +107,9 @@ class FlashingController extends _$FlashingController {
 
   /// Upload retries in the current flash; see `DeviceRepository.flashFirmware`.
   int _uploadRetries = 0;
+
+  /// The last local file picked, kept so Force Flash can send it again.
+  LocalFirmware? _localFirmware;
 
   // The device write/verify/reboot that happens after the upload finishes
   // has no progress signal of its own, so the upload phase is capped below
@@ -829,6 +838,7 @@ class FlashingController extends _$FlashingController {
     bool force = false,
     bool ignoreMissingBindPhrase = false,
   }) async {
+    state = state.copyWith(localFirmwareName: null);
     final configState = ref.read(configViewModelProvider);
 
     // Kind Guard: RX/TX firmware on a Backpack would leave it unusable. A hard
@@ -921,6 +931,28 @@ class FlashingController extends _$FlashingController {
       return;
     }
 
+    await _runFlash(
+      device: configState.value!,
+      force: force,
+      isTx: state.selectedTarget?.deviceType == 'TX',
+      // Uncached firmware is downloaded over mobile data.
+      needsInternet: true,
+      buildPayload: _buildFinalPayload,
+    );
+  }
+
+  /// Uploads the payload [buildPayload] returns to [device], with the wake
+  /// lock held and background polling paused, and reports the outcome in
+  /// [state]. [needsInternet] frees the connection for mobile data while the
+  /// payload is built.
+  Future<void> _runFlash({
+    required RuntimeConfig device,
+    required bool force,
+    required bool isTx,
+    required bool needsInternet,
+    required Future<({Uint8List bytes, String filename})> Function()
+    buildPayload,
+  }) async {
     _uploadRetries = 0;
     ref.read(analyticsServiceProvider).trackEvent('Flash Started', {
       ..._flashEventProps(),
@@ -934,7 +966,7 @@ class FlashingController extends _$FlashingController {
     );
 
     // Keep the screen on while flashing — released unconditionally in finally.
-    await WakelockPlus.enable();
+    await ref.read(screenWakelockProvider).enable();
 
     // Silence UI heartbeat
     ref.read(isFlashingProvider.notifier).setFlashing(true);
@@ -946,9 +978,9 @@ class FlashingController extends _$FlashingController {
       final connectivity = ref.read(connectivityServiceProvider.notifier);
 
       // 1. Unbind process to allow firmware download via mobile data if needed
-      await connectivity.unbind();
+      if (needsInternet) await connectivity.unbind();
 
-      final payload = await _buildFinalPayload();
+      final payload = await buildPayload();
 
       state = state.copyWith(
         status: FlashingStatus.uploading,
@@ -959,11 +991,10 @@ class FlashingController extends _$FlashingController {
       await connectivity.bindToWiFi();
 
       // 3. Upload
-      if (!_ensureDeviceAddress(configState.value!.activeIp)) {
+      if (!_ensureDeviceAddress(device.activeIp)) {
         throw const _DeviceAddressLost();
       }
       final deviceRepo = ref.read(deviceRepositoryProvider);
-      final isTx = state.selectedTarget?.deviceType == 'TX';
 
       try {
         await deviceRepo.flashFirmware(
@@ -1014,7 +1045,7 @@ class FlashingController extends _$FlashingController {
           ? FlashUnconfirmed(e.cause)
           : e is UploadInterruptedException
           ? UploadInterrupted(e.cause)
-          : failedBeforeUpload && _isOffline(e)
+          : needsInternet && failedBeforeUpload && _isOffline(e)
           ? const OfflineMissingFiles(duringFlash: true)
           : switch (failureCode(e)) {
               'no_host' => const DeviceAddressMissing(),
@@ -1038,8 +1069,108 @@ class FlashingController extends _$FlashingController {
     } finally {
       // Restore connectivity binding and release wake lock.
       await ref.read(connectivityServiceProvider.notifier).ensureBound();
-      await WakelockPlus.disable();
+      await ref.read(screenWakelockProvider).disable();
     }
+  }
+
+  /// Lets the pilot pick a firmware file they built themselves, and checks
+  /// it. Returns null when they cancel or the file can't be flashed; the
+  /// reason is then in [state]. Expert Mode only.
+  Future<LocalFirmware?> pickLocalFirmware() async {
+    final PickedFirmwareFile? picked;
+    try {
+      picked = await ref.read(localFirmwareSourceProvider).pick();
+    } on LocalFirmwareException catch (e) {
+      _rejectLocalFirmware(e);
+      return null;
+    } catch (e) {
+      _log.warning('Could not read the picked firmware file: $e');
+      state = state.copyWith(
+        status: FlashingStatus.error,
+        error: LocalFirmwareUnreadable(describeFailure(e)),
+        progress: 0.0,
+      );
+      return null;
+    }
+    if (picked == null) return null;
+
+    try {
+      final firmware = inspectLocalFirmware(picked.bytes, picked.name);
+      _localFirmware = firmware;
+      return firmware;
+    } on LocalFirmwareException catch (e) {
+      _rejectLocalFirmware(e);
+      return null;
+    }
+  }
+
+  /// Flashes the file [pickLocalFirmware] returned, exactly as it is: no
+  /// binding phrase, Wi-Fi or hardware settings are written into it.
+  ///
+  /// The target selection plays no part. The device's own target check
+  /// still applies, and a mismatch is offered as Force Flash like any other.
+  Future<void> flashLocalFirmware({bool force = false}) async {
+    final firmware = _localFirmware;
+    if (firmware == null) return;
+    state = state.copyWith(localFirmwareName: firmware.name, error: null);
+
+    final configState = ref.read(configViewModelProvider);
+    final wrongKind = wrongDeviceKindFor(
+      expected: DeviceKind.rxTx,
+      rxTxConnected: configState.value != null,
+      backpack: ref.read(connectedBackpackProvider),
+    );
+    if (wrongKind != null) {
+      state = state.copyWith(status: FlashingStatus.error, error: wrongKind);
+      return;
+    }
+    final device = configState.value;
+    if (device == null) {
+      state = state.copyWith(error: const NoDeviceConnected());
+      return;
+    }
+
+    final deviceChip = await _connectedDeviceChip(device);
+    if (!ref.mounted) return;
+    final ({Uint8List bytes, String filename}) payload;
+    try {
+      payload = localFirmwareUpload(firmware, deviceChip: deviceChip);
+    } on LocalFirmwareException catch (e) {
+      _rejectLocalFirmware(e);
+      return;
+    }
+
+    if (!_ensureDeviceAddress(device.activeIp)) {
+      state = state.copyWith(
+        status: FlashingStatus.error,
+        error: const DeviceAddressMissing(),
+      );
+      _trackFlashError(const DeviceAddressMissing(), 'No device address');
+      return;
+    }
+
+    _lastImageSize = payload.bytes.length;
+    await _runFlash(
+      device: device,
+      force: force,
+      isTx: false,
+      needsInternet: false,
+      buildPayload: () async => payload,
+    );
+  }
+
+  void _rejectLocalFirmware(LocalFirmwareException e) {
+    final error = LocalFirmwareRejected.from(e);
+    state = state.copyWith(
+      status: FlashingStatus.error,
+      error: error,
+      progress: 0.0,
+    );
+    ref.read(analyticsServiceProvider).trackEvent('Local Firmware Rejected', {
+      'problem': e.problem.name,
+      'imageChip': e.imageChip ?? 'Unknown',
+      'deviceChip': e.deviceChip ?? 'Unknown',
+    });
   }
 
   /// Makes sure the stored device address is set before a device request,
@@ -1074,8 +1205,18 @@ class FlashingController extends _$FlashingController {
   /// Properties every flash event carries, so the dashboard can attribute
   /// attempts, successes and errors to the target without guessing.
   Map<String, Object> _flashEventProps() {
+    if (state.localFirmwareName != null) {
+      return {
+        'target': 'Local file',
+        'version': 'Local file',
+        'platform': _localFirmware?.chip ?? 'Unknown',
+        'isTx': false,
+        'source': 'local',
+      };
+    }
     final target = state.selectedTarget;
     return {
+      'source': 'catalog',
       'target': target?.name ?? 'Unknown',
       'version': state.selectedVersion ?? 'Unknown',
       'platform': target?.platform ?? 'Unknown',
@@ -1126,8 +1267,11 @@ class FlashingController extends _$FlashingController {
   /// device's OTA buffer to confirm — the image must be sent again with the
   /// `force` arg. The bind-phrase guard was already passed on the first
   /// attempt.
-  Future<void> forceUpdate() =>
-      flash(force: true, ignoreMissingBindPhrase: true);
+  ///
+  /// After a local file flash, the same file is sent again.
+  Future<void> forceUpdate() => state.localFirmwareName != null
+      ? flashLocalFirmware(force: true)
+      : flash(force: true, ignoreMissingBindPhrase: true);
 }
 
 /// The device address was lost between the pre-flight check and the upload.

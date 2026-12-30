@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import '../../config/domain/device_identity.dart';
+import '../utils/local_firmware.dart';
 import '../utils/regulatory_domain.dart';
 
 /// What went wrong during a flash or firmware download.
@@ -159,6 +160,42 @@ final class DownloadFailed extends FlashError {
 /// The connected device runs a different firmware family than the one being
 /// flashed (RX/TX vs Backpack, or one Backpack type vs another). Never
 /// forceable: the wrong image leaves the device unusable.
+/// A firmware file picked from local storage that can't be flashed; see
+/// [LocalFirmwareProblem].
+final class LocalFirmwareRejected extends FlashError {
+  const LocalFirmwareRejected(
+    this.problem, {
+    this.imageChip,
+    this.deviceChip,
+    this.detail,
+  });
+
+  factory LocalFirmwareRejected.from(LocalFirmwareException e) =>
+      LocalFirmwareRejected(
+        e.problem,
+        imageChip: e.imageChip,
+        deviceChip: e.deviceChip,
+        detail: e.detail,
+      );
+
+  final LocalFirmwareProblem problem;
+  final String? imageChip;
+  final String? deviceChip;
+  @override
+  final String? detail;
+  @override
+  String get code => 'local_file_rejected';
+}
+
+/// The picked firmware file could not be read.
+final class LocalFirmwareUnreadable extends FlashError {
+  const LocalFirmwareUnreadable(this.detail);
+  @override
+  final String detail;
+  @override
+  String get code => 'local_file_unreadable';
+}
+
 final class WrongDeviceKind extends FlashError {
   const WrongDeviceKind({required this.expected, this.found});
 
