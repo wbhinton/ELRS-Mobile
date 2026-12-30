@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +16,72 @@ class PersistenceService {
   final SharedPreferences _prefs;
   final FlutterSecureStorage _secure;
 
-  PersistenceService(this._prefs, this._secure);
+  static final _log = Logger('PersistenceService');
+
+  /// Runs the startup check and migrations without letting a secure-storage
+  /// failure escape. A broken Android Keystore or a locked iPhone must not
+  /// take the whole service down: device discovery waits on this provider
+  /// (for the manual IP, which lives in SharedPreferences), as do the
+  /// disclaimer and update checks. Reads of secure data still fail where
+  /// they are made, and the migrations run again the next time the provider
+  /// is built (SettingsController rebuilds it on resume after a failure).
+  Future<void> runStartupMigrations() async {
+    await checkSecureStorageUpgrade();
+    try {
+      await migrateIfNeeded();
+      await migrateKeychainAccessibility();
+    } catch (e, st) {
+      _log.warning('Secure storage unavailable at startup; continuing', e, st);
+    }
+  }
+
+  /// Waits between retries of a secure-storage call the Android Keystore
+  /// failed. Tests pass shorter ones.
+  final List<Duration> _keystoreRetryDelays;
+
+  PersistenceService(
+    this._prefs,
+    this._secure, {
+    this._keystoreRetryDelays = const [
+      Duration(milliseconds: 200),
+      Duration(milliseconds: 600),
+      Duration(milliseconds: 1500),
+    ],
+  });
+
+  /// True for the Android Keystore's own failures, such as "Failed to
+  /// generate key pair" with a binder TRANSACTION_FAILED. The Keystore
+  /// daemon on some devices fails briefly (often just after boot), and the
+  /// same call usually succeeds a moment later.
+  static bool _isTransientKeystoreError(Object e) {
+    if (e is! PlatformException) return false;
+    final text = '${e.message} ${e.details}';
+    return text.contains('KeyStoreException') ||
+        text.contains('Failed to generate key pair');
+  }
+
+  /// Runs a secure-storage call, retrying transient Keystore failures.
+  /// Anything else, or a Keystore failure that outlasts the retries, is
+  /// rethrown as before.
+  Future<T> _withKeystoreRetry<T>(Future<T> Function() call) async {
+    for (var attempt = 0; ; attempt++) {
+      try {
+        return await call();
+      } catch (e) {
+        if (attempt >= _keystoreRetryDelays.length ||
+            !_isTransientKeystoreError(e)) {
+          rethrow;
+        }
+        await Future.delayed(_keystoreRetryDelays[attempt]);
+      }
+    }
+  }
+
+  Future<String?> _read(String key) =>
+      _withKeystoreRetry(() => _secure.read(key: key));
+
+  Future<void> _write(String key, String value) =>
+      _withKeystoreRetry(() => _secure.write(key: key, value: value));
 
   static const _keyBindPhrase = 'flashing_bind_phrase';
   static const _keyWifiSsid = 'flashing_wifi_ssid';
@@ -47,7 +114,7 @@ class PersistenceService {
   /// so this must run before anything reads or writes secure storage.
   Future<void> checkSecureStorageUpgrade() async {
     try {
-      final status = await _secure.checkUpgradeStatus();
+      final status = await _withKeystoreRetry(_secure.checkUpgradeStatus);
       if (!status.hasDataLoss) return;
       await _prefs.setBool(_keySecureDataLost, true);
       await Sentry.captureMessage(
@@ -76,13 +143,13 @@ class PersistenceService {
       final oldPass = _prefs.getString(_keyWifiPassword);
 
       if (oldPhrase != null) {
-        await _secure.write(key: _keyBindPhrase, value: oldPhrase);
+        await _write(_keyBindPhrase, oldPhrase);
       }
       if (oldSsid != null) {
-        await _secure.write(key: _keyWifiSsid, value: oldSsid);
+        await _write(_keyWifiSsid, oldSsid);
       }
       if (oldPass != null) {
-        await _secure.write(key: _keyWifiPassword, value: oldPass);
+        await _write(_keyWifiPassword, oldPass);
       }
 
       // Clean up old plain-text data
@@ -95,9 +162,9 @@ class PersistenceService {
 
     final existingProfiles = await getProfiles();
     if (existingProfiles.isEmpty) {
-      final legacyPhrase = await _secure.read(key: _keyBindPhrase) ?? '';
-      final legacySsid = await _secure.read(key: _keyWifiSsid) ?? '';
-      final legacyPass = await _secure.read(key: _keyWifiPassword) ?? '';
+      final legacyPhrase = await _read(_keyBindPhrase) ?? '';
+      final legacySsid = await _read(_keyWifiSsid) ?? '';
+      final legacyPass = await _read(_keyWifiPassword) ?? '';
 
       final defaultProfile = FlashingProfile(
         id: 'default',
@@ -125,8 +192,8 @@ class PersistenceService {
     if (defaultTargetPlatform != TargetPlatform.iOS) return;
     if (_prefs.getBool(_keyKeychainFirstUnlockDone) ?? false) return;
     for (final key in _secureKeys) {
-      final value = await _secure.read(key: key);
-      if (value != null) await _secure.write(key: key, value: value);
+      final value = await _read(key);
+      if (value != null) await _write(key, value);
     }
     await _prefs.setBool(_keyKeychainFirstUnlockDone, true);
   }
@@ -134,11 +201,11 @@ class PersistenceService {
   Future<void> saveProfiles(List<FlashingProfile> profiles) async {
     final jsonList = profiles.map((p) => p.toJson()).toList();
     final jsonString = json.encode(jsonList);
-    await _secure.write(key: _keyProfiles, value: jsonString);
+    await _write(_keyProfiles, jsonString);
   }
 
   Future<List<FlashingProfile>> getProfiles() async {
-    final jsonString = await _secure.read(key: _keyProfiles);
+    final jsonString = await _read(_keyProfiles);
     if (jsonString == null || jsonString.isEmpty) {
       return [];
     }
@@ -153,11 +220,11 @@ class PersistenceService {
   }
 
   Future<void> setActiveProfileId(String id) async {
-    await _secure.write(key: _keyActiveProfileId, value: id);
+    await _write(_keyActiveProfileId, id);
   }
 
   Future<String?> getActiveProfileId() async {
-    return await _secure.read(key: _keyActiveProfileId);
+    return await _read(_keyActiveProfileId);
   }
 
   Future<void> saveManualIp(String ip) async {
@@ -169,19 +236,19 @@ class PersistenceService {
   }
 
   Future<void> setBindPhrase(String value) async {
-    await _secure.write(key: _keyBindPhrase, value: value);
+    await _write(_keyBindPhrase, value);
   }
 
   Future<String> getBindPhrase() async {
-    return await _secure.read(key: _keyBindPhrase) ?? '';
+    return await _read(_keyBindPhrase) ?? '';
   }
 
   Future<void> setWifiSsid(String value) async {
-    await _secure.write(key: _keyWifiSsid, value: value);
+    await _write(_keyWifiSsid, value);
   }
 
   Future<void> setWifiPassword(String value) async {
-    await _secure.write(key: _keyWifiPassword, value: value);
+    await _write(_keyWifiPassword, value);
   }
 
   bool hasAcceptedDisclaimer() {
@@ -240,8 +307,6 @@ Future<PersistenceService> persistenceService(Ref ref) async {
     iOptions: secureStorageIOSOptions,
   );
   final service = PersistenceService(prefs, secure);
-  await service.checkSecureStorageUpgrade();
-  await service.migrateIfNeeded();
-  await service.migrateKeychainAccessibility();
+  await service.runStartupMigrations();
   return service;
 }
