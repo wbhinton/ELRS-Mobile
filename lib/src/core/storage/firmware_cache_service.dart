@@ -108,7 +108,7 @@ class FirmwareCacheService {
     }
 
     // Sort descending so newest versions appear at the top
-    versions.sort((a, b) => b.compareTo(a));
+    versions.sort((a, b) => compareVersions(b, a));
     return versions;
   }
 

@@ -14,6 +14,8 @@ import 'widgets/settings_master_detail.dart';
 import '../../../core/utils/lua_export_utils.dart';
 import '../../../core/utils/validation_utils.dart';
 import '../../flashing/domain/flashing_profile.dart';
+import '../../flashing/presentation/regulatory_domain_text.dart';
+import '../../flashing/utils/regulatory_domain.dart';
 
 class SettingsScreen extends HookConsumerWidget {
   const SettingsScreen({super.key});
@@ -396,32 +398,11 @@ class SettingsScreen extends HookConsumerWidget {
   /// identifiers, identical in every language; the translated descriptive
   /// label is shown as the subtitle.
   static const _domainCodes2400 = ['ISM', 'EU CE LBT'];
-  static const _domainCodes900 = [
-    'AU915',
-    'FCC915',
-    'EU868',
-    'IN866',
-    'AU433',
-    'EU433',
-    'US433',
-  ];
 
   String _getDomainLabel2400(AppLocalizations l10n, int value) =>
       switch (value) {
         0 => l10n.regDomainIsm,
         1 => l10n.regDomainEuLbt,
-        _ => l10n.regDomainUnknown,
-      };
-
-  String _getDomainLabel900(AppLocalizations l10n, int value) =>
-      switch (value) {
-        0 => l10n.regDomainAu915,
-        1 => l10n.regDomainFcc915,
-        2 => l10n.regDomainEu868,
-        3 => l10n.regDomainIn866,
-        4 => l10n.regDomainAu433,
-        5 => l10n.regDomainEu433,
-        6 => l10n.regDomainUs433,
         _ => l10n.regDomainUnknown,
       };
 
@@ -792,7 +773,8 @@ class SettingsScreen extends HookConsumerWidget {
                 ListTile(
                   title: Text(l10n.defaultSubGHzDomainLabel),
                   subtitle: Text(
-                    _getDomainLabel900(l10n, state.defaultDomain900),
+                    SubGhzDomain.at(state.defaultDomain900)?.label(l10n) ??
+                        l10n.regDomainUnknown,
                   ),
                   trailing: DropdownButton<int>(
                     value: state.defaultDomain900,
@@ -800,8 +782,8 @@ class SettingsScreen extends HookConsumerWidget {
                       if (val != null) controller.setDefaultDomain900(val);
                     },
                     items: [
-                      for (final (i, code) in _domainCodes900.indexed)
-                        DropdownMenuItem(value: i, child: Text(code)),
+                      for (final d in SubGhzDomain.values)
+                        DropdownMenuItem(value: d.index, child: Text(d.code)),
                     ],
                   ),
                 ),

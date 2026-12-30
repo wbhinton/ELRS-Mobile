@@ -328,6 +328,30 @@ class FlashingController extends _$FlashingController {
 
   void selectVersion(String? version) {
     state = state.copyWith(selectedVersion: version);
+    _clearDomainError();
+  }
+
+  /// Drops a "domain needs a newer version" error once the version or domain
+  /// it was about has changed.
+  void _clearDomainError() {
+    if (state.error is! DomainNotInVersion) return;
+    state = state.copyWith(status: FlashingStatus.idle, error: null);
+  }
+
+  /// Blocks building firmware whose version doesn't have the selected domain:
+  /// it would transmit on undefined frequencies. Returns whether it did.
+  bool _blockedByDomain() {
+    final missing = domainMissingFrom(
+      state.selectedVersion,
+      state.selectedTarget!,
+      state.regulatoryDomain,
+    );
+    if (missing == null) return false;
+    state = state.copyWith(
+      status: FlashingStatus.error,
+      error: DomainNotInVersion(missing),
+    );
+    return true;
   }
 
   Future<void> setBindPhrase(String value) async {
@@ -389,6 +413,7 @@ class FlashingController extends _$FlashingController {
 
   Future<void> setRegulatoryDomain(int id) async {
     state = state.copyWith(regulatoryDomain: id);
+    _clearDomainError();
     final is2G4 = state.selectedTarget?.is2400Mhz ?? true;
     final settings = ref.read(settingsControllerProvider);
     final activeProfile = settings.profiles.firstWhere(
@@ -475,6 +500,7 @@ class FlashingController extends _$FlashingController {
       );
       return;
     }
+    if (_blockedByDomain()) return;
 
     state = state.copyWith(
       status: FlashingStatus.locating,
@@ -830,6 +856,7 @@ class FlashingController extends _$FlashingController {
       state = state.copyWith(error: const NoDeviceConnected());
       return;
     }
+    if (_blockedByDomain()) return;
 
     // Chip Guard: firmware for a different chip can never boot, and the
     // device rejects it even with `force` ("Wrong Magic Byte"), so block it

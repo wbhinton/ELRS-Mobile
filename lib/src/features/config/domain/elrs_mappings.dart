@@ -9,5 +9,7 @@ class ElrsMappings {
     5: 'EU433',
     6: 'US433',
     7: 'US433-Wide',
+    8: 'TH920',
+    9: 'BR915',
   };
 }

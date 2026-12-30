@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:elrs_mobile/src/features/config/domain/runtime_config_model.dart';
 import 'package:elrs_mobile/src/features/config/presentation/config_view_model.dart';
 import 'package:elrs_mobile/src/features/flashing/data/targets_provider.dart';
+import 'package:elrs_mobile/src/features/flashing/domain/flash_error.dart';
 import 'package:elrs_mobile/src/features/flashing/domain/flashing_profile.dart';
 import 'package:elrs_mobile/src/features/flashing/domain/target_definition.dart';
 import 'package:elrs_mobile/src/features/flashing/presentation/flashing_controller.dart';
@@ -170,14 +171,46 @@ void main() {
       );
     });
 
+    test('reads the domains added in 3.4 and 4.2', () {
+      for (final (code, index) in [
+        ('US433', 6),
+        ('US433W', 7),
+        ('TH920', 8),
+        ('BR915', 9),
+      ]) {
+        final settings = ElrsSettings(regDomainLow: code);
+        expect(deviceDomainsFor(settings, _rx900).domain, index);
+        expect(deviceDomainsFor(settings, _dual).domain, index);
+      }
+    });
+
     test('unknown or missing domains are left alone', () {
       final d = deviceDomainsFor(
-        const ElrsSettings(regDomainLow: 'US433W', regDomainHigh: 'XYZ'),
+        const ElrsSettings(regDomainLow: 'ZZ999', regDomainHigh: 'XYZ'),
         _dual,
       );
       expect(d.domain, isNull);
       expect(d.region2400, isNull);
       expect(deviceDomainsFor(const ElrsSettings(), _rx900).domain, isNull);
+    });
+  });
+
+  group('domainMissingFrom', () {
+    test('needs a firmware version that has the domain', () {
+      const br915 = 9;
+      const us433w = 7;
+      expect(domainMissingFrom('4.1.0', _rx900, br915), SubGhzDomain.br915);
+      expect(domainMissingFrom('4.1.0', _dual, br915), SubGhzDomain.br915);
+      expect(domainMissingFrom('4.2.0-RC1', _rx900, br915), isNull);
+      expect(domainMissingFrom('4.2.0', _rx900, br915), isNull);
+      expect(domainMissingFrom('3.3.2', _rx900, us433w), SubGhzDomain.us433w);
+      expect(domainMissingFrom('3.4.0', _rx900, us433w), isNull);
+      expect(domainMissingFrom('3.3.0', _rx900, _eu868), isNull);
+      expect(domainMissingFrom(null, _rx900, br915), isNull);
+    });
+
+    test('never applies to 2.4GHz-only hardware', () {
+      expect(domainMissingFrom('3.3.0', _rx2400, 9), isNull);
     });
   });
 
@@ -239,5 +272,38 @@ void main() {
       expect(state().targetAutoSelected, isFalse);
       expect(state().regulatoryDomain, region2400Ism); // the profile default
     });
+
+    test(
+      'a domain the version lacks blocks the flash until one changes',
+      () async {
+        device.connect(
+          'BETAFPV SuperD 900MHz RX',
+          const ElrsSettings(regDomainLow: 'BR915'),
+        );
+        await controller().autoSelectFromConnectedDevice();
+        expect(state().regulatoryDomain, SubGhzDomain.br915.index);
+
+        Future<void> expectBlocked(Future<void> Function() action) async {
+          controller().selectVersion('4.1.0');
+          await action();
+          expect(state().status, FlashingStatus.error);
+          expect(
+            state().error,
+            isA<DomainNotInVersion>().having(
+              (e) => e.domain,
+              'domain',
+              SubGhzDomain.br915,
+            ),
+          );
+          controller().selectVersion('4.2.0');
+          expect(state().error, isNull);
+          expect(state().status, FlashingStatus.idle);
+        }
+
+        await expectBlocked(controller().flash);
+        await expectBlocked(controller().forceUpdate);
+        await expectBlocked(controller().downloadFirmware);
+      },
+    );
   });
 }

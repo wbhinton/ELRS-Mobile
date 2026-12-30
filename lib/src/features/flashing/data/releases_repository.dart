@@ -14,6 +14,7 @@ import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/storage/firmware_cache_service.dart';
+import '../../../core/utils/version_utils.dart';
 import 'release_index_repository.dart';
 
 part 'releases_repository.g.dart';
@@ -47,10 +48,7 @@ class ReleasesRepository {
         return true;
       }).toList();
 
-      // Sort using SemVer-ish logic
-      versions.sort((a, b) {
-        return _compareVersions(b, a); // Descending
-      });
+      versions.sort((a, b) => compareVersions(b, a)); // Descending
 
       return versions;
     } catch (e) {
@@ -59,22 +57,6 @@ class ReleasesRepository {
       );
       rethrow; // Provider will handle the error and fallback to cache
     }
-  }
-
-  int _compareVersions(String v1, String v2) {
-    // quick semver compare
-    final p1 = v1.startsWith('v') ? v1.substring(1) : v1;
-    final p2 = v2.startsWith('v') ? v2.substring(1) : v2;
-
-    final parts1 = p1.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-    final parts2 = p2.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-
-    for (var i = 0; i < 3; i++) {
-      final n1 = i < parts1.length ? parts1[i] : 0;
-      final n2 = i < parts2.length ? parts2[i] : 0;
-      if (n1 != n2) return n1.compareTo(n2);
-    }
-    return 0;
   }
 }
 
