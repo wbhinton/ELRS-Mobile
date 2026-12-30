@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Help de app te verbeteren door anonieme gebruiksgegevens te delen",
   "expertModeLabel": "Expertmodus",
   "expertModeSubtitle": "Schakel geavanceerde firmwareverwerking en downloads in",
-  "exportElrsLuaScriptLabel": "ELRS Lua-script exporteren",
-  "exportElrsLuaScriptSubtitle": "Sla elrs.lua op voor EdgeTX/OpenTX-radio's",
   "submitDebugReportLabel": "Debugrapport indienen bij Sentry",
   "submitDebugReportSubtitle": "Help ons bugs op te lossen door anonieme systeemlogs te delen",
   "clearFirmwareCacheTitle": "Firmwarecache wissen?",

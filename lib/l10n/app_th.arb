@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "ช่วยปรับปรุงแอปโดยการแชร์ข้อมูลการใช้งานที่ไม่ระบุตัวตน",
   "expertModeLabel": "โหมดผู้เชี่ยวชาญ",
   "expertModeSubtitle": "เปิดใช้งานการจัดการและดาวน์โหลดเฟิร์มแวร์ขั้นสูง",
-  "exportElrsLuaScriptLabel": "ส่งออกสคริปต์ ELRS Lua",
-  "exportElrsLuaScriptSubtitle": "บันทึก elrs.lua สำหรับวิทยุ EdgeTX/OpenTX",
   "submitDebugReportLabel": "ส่งรายงานข้อผิดพลาดไปยัง Sentry",
   "submitDebugReportSubtitle": "ช่วยเราแก้ไขข้อผิดพลาดโดยการแชร์บันทึกระบบที่ไม่ระบุตัวตน",
   "clearFirmwareCacheTitle": "ล้างแคชเฟิร์มแวร์?",

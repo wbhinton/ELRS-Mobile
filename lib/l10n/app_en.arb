@@ -156,8 +156,22 @@
     "description": "Setting that unlocks advanced features such as saving firmware binaries."
   },
   "expertModeSubtitle": "Enable advanced firmware handling and downloads",
-  "exportElrsLuaScriptLabel": "Export ELRS Lua Script",
-  "exportElrsLuaScriptSubtitle": "Save elrs.lua for EdgeTX/OpenTX radios",
+  "exportLuaPackageLabel": "Export ExpressLRS Lua Scripts",
+  "@exportLuaPackageLabel": {
+    "description": "Settings action that saves a zip with the current ExpressLRS scripts and widgets for the radio's SD card."
+  },
+  "exportLuaPackageSubtitle": "For EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer",
+  "@exportLuaPackageSubtitle": {
+    "description": "Radio and module versions the exported ExpressLRS Lua scripts need."
+  },
+  "exportLegacyLuaLabel": "Export Legacy elrs.lua",
+  "@exportLegacyLuaLabel": {
+    "description": "Settings action that saves the older single-file script. 'elrs.lua' is a file name and must not be translated."
+  },
+  "exportLegacyLuaSubtitle": "For older EdgeTX, OpenTX, or radios low on memory",
+  "@exportLegacyLuaSubtitle": {
+    "description": "Which radios should use the legacy elrs.lua script instead of the current scripts."
+  },
   "submitDebugReportLabel": "Submit Debug Report to Sentry",
   "submitDebugReportSubtitle": "Help us fix bugs by sharing anonymous system logs",
   "clearFirmwareCacheTitle": "Clear Firmware Cache?",
@@ -803,6 +817,10 @@
         "example": "Home WiFi SSID"
       }
     }
+  },
+  "luaPackageSavedSnackbar": "Scripts saved. Delete elrs.lua from SCRIPTS/TOOLS on the radio's SD card, then extract the zip to the root of the card.",
+  "@luaPackageSavedSnackbar": {
+    "description": "Shown after saving the ExpressLRS Lua scripts zip, with how to install it. 'elrs.lua' and 'SCRIPTS/TOOLS' are file and folder names and must not be translated."
   },
   "luaScriptSavedSnackbar": "elrs.lua saved to device!",
   "@luaScriptSavedSnackbar": {

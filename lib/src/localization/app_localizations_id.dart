@@ -184,11 +184,18 @@ class AppLocalizationsId extends AppLocalizations {
       'Aktifkan penanganan dan pengunduhan firmware lanjutan';
 
   @override
-  String get exportElrsLuaScriptLabel => 'Ekspor Skrip ELRS Lua';
+  String get exportLuaPackageLabel => 'Export ExpressLRS Lua Scripts';
 
   @override
-  String get exportElrsLuaScriptSubtitle =>
-      'Simpan elrs.lua untuk radio EdgeTX/OpenTX';
+  String get exportLuaPackageSubtitle =>
+      'For EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer';
+
+  @override
+  String get exportLegacyLuaLabel => 'Export Legacy elrs.lua';
+
+  @override
+  String get exportLegacyLuaSubtitle =>
+      'For older EdgeTX, OpenTX, or radios low on memory';
 
   @override
   String get submitDebugReportLabel => 'Kirim Laporan Debug ke Sentry';
@@ -799,6 +806,10 @@ class AppLocalizationsId extends AppLocalizations {
   String enterFieldHint(String field) {
     return 'Masukkan $field';
   }
+
+  @override
+  String get luaPackageSavedSnackbar =>
+      'Scripts saved. Delete elrs.lua from SCRIPTS/TOOLS on the radio\'s SD card, then extract the zip to the root of the card.';
 
   @override
   String get luaScriptSavedSnackbar =>

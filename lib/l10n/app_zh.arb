@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "通过分享匿名使用数据来帮助改进应用",
   "expertModeLabel": "专家模式",
   "expertModeSubtitle": "启用高级固件处理和下载",
-  "exportElrsLuaScriptLabel": "导出 ELRS Lua 脚本",
-  "exportElrsLuaScriptSubtitle": "保存 elrs.lua 文件以用于 EdgeTX/OpenTX 无线电",
   "submitDebugReportLabel": "向 Sentry 提交调试报告",
   "submitDebugReportSubtitle": "通过分享匿名系统日志来帮助我们修复错误",
   "clearFirmwareCacheTitle": "清除固件缓存？",

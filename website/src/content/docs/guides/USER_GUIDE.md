@@ -173,7 +173,8 @@ Turn on **Settings → Advanced & Debug → Expert Mode** to unlock:
 
 - **STM32 targets.** Older STM32-based hardware can't be flashed over Wi-Fi, and only ExpressLRS 3.3.x supports it. The app builds the firmware with your settings so you can flash it from a PC with an STLink or Betaflight passthrough.
 - **Download Binary.** Save the built firmware file instead of flashing it, for manual flashing or auditing.
-- **Export ELRS Lua Script.** Save `elrs.lua` for EdgeTX and OpenTX radios.
+- **Export ExpressLRS Lua Scripts.** Save the ExpressLRS tool, bind phrase manager and widgets as a zip, for EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer. Delete `elrs.lua` from `SCRIPTS/TOOLS` on the radio's SD card, then extract the zip to the root of the card.
+- **Export Legacy elrs.lua.** Save the older single-file script, for older EdgeTX, OpenTX, or radios low on memory.
 - **Submit Debug Report.** Send device information and app logs to help fix a bug. Binding phrases and Wi-Fi passwords are never included.
 
 ---
