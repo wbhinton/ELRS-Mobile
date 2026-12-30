@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Помогите улучшить приложение, делясь анонимными данными об использовании",
   "expertModeLabel": "Экспертный режим",
   "expertModeSubtitle": "Включить расширенную работу с прошивками и загрузками",
-  "exportElrsLuaScriptLabel": "Экспорт скрипта ELRS Lua",
-  "exportElrsLuaScriptSubtitle": "Сохранить elrs.lua для радиопередатчиков EdgeTX/OpenTX",
   "submitDebugReportLabel": "Отправить отчёт об отладке в Sentry",
   "submitDebugReportSubtitle": "Помогите нам исправить ошибки, делясь анонимными системными журналами",
   "clearFirmwareCacheTitle": "Очистить кэш прошивок?",

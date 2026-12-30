@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Pomóż ulepszyć aplikację, udostępniając anonimowe dane użytkowania",
   "expertModeLabel": "Tryb eksperta",
   "expertModeSubtitle": "Włącz zaawansowaną obsługę oprogramowania i pobierania",
-  "exportElrsLuaScriptLabel": "Eksportuj skrypt Lua ELRS",
-  "exportElrsLuaScriptSubtitle": "Zapisz elrs.lua dla radiotelefonów EdgeTX/OpenTX",
   "submitDebugReportLabel": "Wyślij raport debugowania do Sentry",
   "submitDebugReportSubtitle": "Pomóż nam naprawić błędy, udostępniając anonimowe logi systemowe",
   "clearFirmwareCacheTitle": "Wyczyścić pamięć podręczną oprogramowania?",

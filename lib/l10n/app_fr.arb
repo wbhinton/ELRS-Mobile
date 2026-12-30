@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Aidez à améliorer l'application en partageant des données d'utilisation anonymes",
   "expertModeLabel": "Mode expert",
   "expertModeSubtitle": "Activer la gestion et les téléchargements avancés de micrologiciels",
-  "exportElrsLuaScriptLabel": "Exporter le script Lua ELRS",
-  "exportElrsLuaScriptSubtitle": "Enregistrer elrs.lua pour les radios EdgeTX/OpenTX",
   "submitDebugReportLabel": "Envoyer un rapport de débogage à Sentry",
   "submitDebugReportSubtitle": "Aidez-nous à corriger les bugs en partageant des journaux système anonymes",
   "clearFirmwareCacheTitle": "Vider le cache des micrologiciels ?",

@@ -371,6 +371,27 @@ class SettingsScreen extends HookConsumerWidget {
     }
   }
 
+  Future<void> _exportLua(BuildContext context, LuaExport export) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      if (!await LuaExportUtils.save(export)) return;
+      messenger.showSnackBar(switch (export) {
+        LuaExport.package => SnackBar(
+          content: Text(l10n.luaPackageSavedSnackbar),
+          duration: const Duration(seconds: 10),
+        ),
+        LuaExport.legacy => SnackBar(
+          content: Text(l10n.luaScriptSavedSnackbar),
+        ),
+      });
+    } catch (e) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.luaScriptSaveFailed('$e'))),
+      );
+    }
+  }
+
   /// Regulatory domain codes, indexed by the stored domain value. Standard
   /// identifiers, identical in every language; the translated descriptive
   /// label is shown as the subtitle.
@@ -947,30 +968,18 @@ class SettingsScreen extends HookConsumerWidget {
                 if (state.expertMode) ...[
                   const Divider(),
                   ListTile(
-                    title: Text(l10n.exportElrsLuaScriptLabel),
-                    subtitle: Text(l10n.exportElrsLuaScriptSubtitle),
+                    title: Text(l10n.exportLuaPackageLabel),
+                    subtitle: Text(l10n.exportLuaPackageSubtitle),
                     leading: const Icon(Icons.code, color: Colors.blue),
                     trailing: const Icon(Icons.save_alt),
-                    onTap: () async {
-                      try {
-                        await LuaExportUtils.exportElrsLuaScript();
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.luaScriptSavedSnackbar),
-                            ),
-                          );
-                        }
-                      } catch (e) {
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.luaScriptSaveFailed('$e')),
-                            ),
-                          );
-                        }
-                      }
-                    },
+                    onTap: () => _exportLua(context, LuaExport.package),
+                  ),
+                  ListTile(
+                    title: Text(l10n.exportLegacyLuaLabel),
+                    subtitle: Text(l10n.exportLegacyLuaSubtitle),
+                    leading: const Icon(Icons.history, color: Colors.blue),
+                    trailing: const Icon(Icons.save_alt),
+                    onTap: () => _exportLua(context, LuaExport.legacy),
                   ),
                 ],
               ],

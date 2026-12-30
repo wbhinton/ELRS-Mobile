@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Ajude a melhorar a aplicação ao partilhar dados de utilização anónimos",
   "expertModeLabel": "Modo Especialista",
   "expertModeSubtitle": "Ativar gestão avançada de firmware e descargas",
-  "exportElrsLuaScriptLabel": "Exportar Script Lua ELRS",
-  "exportElrsLuaScriptSubtitle": "Guardar elrs.lua para rádios EdgeTX/OpenTX",
   "submitDebugReportLabel": "Enviar Relatório de Depuração para Sentry",
   "submitDebugReportSubtitle": "Ajude-nos a corrigir erros partilhando registos de sistema anónimos",
   "clearFirmwareCacheTitle": "Limpar Cache de Firmware?",

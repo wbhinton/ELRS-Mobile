@@ -186,11 +186,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Включить расширенную работу с прошивками и загрузками';
 
   @override
-  String get exportElrsLuaScriptLabel => 'Экспорт скрипта ELRS Lua';
+  String get exportLuaPackageLabel => 'Export ExpressLRS Lua Scripts';
 
   @override
-  String get exportElrsLuaScriptSubtitle =>
-      'Сохранить elrs.lua для радиопередатчиков EdgeTX/OpenTX';
+  String get exportLuaPackageSubtitle =>
+      'For EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer';
+
+  @override
+  String get exportLegacyLuaLabel => 'Export Legacy elrs.lua';
+
+  @override
+  String get exportLegacyLuaSubtitle =>
+      'For older EdgeTX, OpenTX, or radios low on memory';
 
   @override
   String get submitDebugReportLabel => 'Отправить отчёт об отладке в Sentry';
@@ -809,6 +816,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String enterFieldHint(String field) {
     return 'Введите $field';
   }
+
+  @override
+  String get luaPackageSavedSnackbar =>
+      'Scripts saved. Delete elrs.lua from SCRIPTS/TOOLS on the radio\'s SD card, then extract the zip to the root of the card.';
 
   @override
   String get luaScriptSavedSnackbar => 'elrs.lua сохранен на устройство!';

@@ -449,17 +449,29 @@ abstract class AppLocalizations {
   /// **'Enable advanced firmware handling and downloads'**
   String get expertModeSubtitle;
 
-  /// No description provided for @exportElrsLuaScriptLabel.
+  /// Settings action that saves a zip with the current ExpressLRS scripts and widgets for the radio's SD card.
   ///
   /// In en, this message translates to:
-  /// **'Export ELRS Lua Script'**
-  String get exportElrsLuaScriptLabel;
+  /// **'Export ExpressLRS Lua Scripts'**
+  String get exportLuaPackageLabel;
 
-  /// No description provided for @exportElrsLuaScriptSubtitle.
+  /// Radio and module versions the exported ExpressLRS Lua scripts need.
   ///
   /// In en, this message translates to:
-  /// **'Save elrs.lua for EdgeTX/OpenTX radios'**
-  String get exportElrsLuaScriptSubtitle;
+  /// **'For EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer'**
+  String get exportLuaPackageSubtitle;
+
+  /// Settings action that saves the older single-file script. 'elrs.lua' is a file name and must not be translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Legacy elrs.lua'**
+  String get exportLegacyLuaLabel;
+
+  /// Which radios should use the legacy elrs.lua script instead of the current scripts.
+  ///
+  /// In en, this message translates to:
+  /// **'For older EdgeTX, OpenTX, or radios low on memory'**
+  String get exportLegacyLuaSubtitle;
 
   /// No description provided for @submitDebugReportLabel.
   ///
@@ -1489,6 +1501,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter {field}'**
   String enterFieldHint(String field);
+
+  /// Shown after saving the ExpressLRS Lua scripts zip, with how to install it. 'elrs.lua' and 'SCRIPTS/TOOLS' are file and folder names and must not be translated.
+  ///
+  /// In en, this message translates to:
+  /// **'Scripts saved. Delete elrs.lua from SCRIPTS/TOOLS on the radio\'s SD card, then extract the zip to the root of the card.'**
+  String get luaPackageSavedSnackbar;
 
   /// Confirmation after exporting the ExpressLRS Lua script file. 'elrs.lua' is a file name and must not be translated.
   ///

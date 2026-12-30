@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Bantu tingkatkan aplikasi dengan membagikan data penggunaan anonim",
   "expertModeLabel": "Mode Ahli",
   "expertModeSubtitle": "Aktifkan penanganan dan pengunduhan firmware lanjutan",
-  "exportElrsLuaScriptLabel": "Ekspor Skrip ELRS Lua",
-  "exportElrsLuaScriptSubtitle": "Simpan elrs.lua untuk radio EdgeTX/OpenTX",
   "submitDebugReportLabel": "Kirim Laporan Debug ke Sentry",
   "submitDebugReportSubtitle": "Bantu kami memperbaiki bug dengan membagikan log sistem anonim",
   "clearFirmwareCacheTitle": "Hapus Cache Firmware?",

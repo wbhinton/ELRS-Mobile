@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "Pomozte vylepšit aplikaci sdílením anonymních dat o používání",
   "expertModeLabel": "Expertní režim",
   "expertModeSubtitle": "Povolit pokročilé zpracování a stahování firmwaru",
-  "exportElrsLuaScriptLabel": "Exportovat ELRS Lua Script",
-  "exportElrsLuaScriptSubtitle": "Uložit soubor elrs.lua pro rádia EdgeTX/OpenTX",
   "submitDebugReportLabel": "Odeslat zprávu o ladění do Sentry",
   "submitDebugReportSubtitle": "Pomozte nám opravit chyby sdílením anonymních systémových protokolů",
   "clearFirmwareCacheTitle": "Vyčistit mezipaměť firmwaru?",

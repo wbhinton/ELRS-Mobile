@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "匿名利用データを共有してアプリの改善にご協力ください",
   "expertModeLabel": "エキスパートモード",
   "expertModeSubtitle": "高度なファームウェア処理とダウンロードを有効にします",
-  "exportElrsLuaScriptLabel": "ELRS Luaスクリプトをエクスポート",
-  "exportElrsLuaScriptSubtitle": "EdgeTX/OpenTX無線機用にelrs.luaを保存します",
   "submitDebugReportLabel": "Sentryにデバッグレポートを送信",
   "submitDebugReportSubtitle": "匿名システムログを共有してバグ修正にご協力ください",
   "clearFirmwareCacheTitle": "ファームウェアキャッシュをクリアしますか？",

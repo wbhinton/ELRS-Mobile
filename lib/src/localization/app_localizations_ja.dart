@@ -179,10 +179,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get expertModeSubtitle => '高度なファームウェア処理とダウンロードを有効にします';
 
   @override
-  String get exportElrsLuaScriptLabel => 'ELRS Luaスクリプトをエクスポート';
+  String get exportLuaPackageLabel => 'Export ExpressLRS Lua Scripts';
 
   @override
-  String get exportElrsLuaScriptSubtitle => 'EdgeTX/OpenTX無線機用にelrs.luaを保存します';
+  String get exportLuaPackageSubtitle =>
+      'For EdgeTX 2.12.1 or newer and ExpressLRS 3.5.4 or newer';
+
+  @override
+  String get exportLegacyLuaLabel => 'Export Legacy elrs.lua';
+
+  @override
+  String get exportLegacyLuaSubtitle =>
+      'For older EdgeTX, OpenTX, or radios low on memory';
 
   @override
   String get submitDebugReportLabel => 'Sentryにデバッグレポートを送信';
@@ -778,6 +786,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String enterFieldHint(String field) {
     return '$fieldを入力';
   }
+
+  @override
+  String get luaPackageSavedSnackbar =>
+      'Scripts saved. Delete elrs.lua from SCRIPTS/TOOLS on the radio\'s SD card, then extract the zip to the root of the card.';
 
   @override
   String get luaScriptSavedSnackbar => 'elrs.luaをデバイスに保存しました！';

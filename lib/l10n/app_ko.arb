@@ -53,8 +53,6 @@
   "shareAnalyticsSubtitle": "익명 사용 데이터를 공유하여 앱 개선에 도움을 주세요",
   "expertModeLabel": "전문가 모드",
   "expertModeSubtitle": "고급 펌웨어 처리 및 다운로드 활성화",
-  "exportElrsLuaScriptLabel": "ELRS Lua 스크립트 내보내기",
-  "exportElrsLuaScriptSubtitle": "EdgeTX/OpenTX 라디오용 elrs.lua 저장",
   "submitDebugReportLabel": "Sentry에 디버그 보고서 제출",
   "submitDebugReportSubtitle": "익명 시스템 로그를 공유하여 버그 수정에 도움을 주세요",
   "clearFirmwareCacheTitle": "펌웨어 캐시를 지울까요?",
